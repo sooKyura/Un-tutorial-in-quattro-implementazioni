@@ -14,4 +14,3 @@ Davide Bilora
 
 Matricola n. 757011
 
-Introduzione
