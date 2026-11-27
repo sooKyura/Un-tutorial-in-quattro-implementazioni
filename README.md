@@ -15,4 +15,4 @@ Davide Bilora
 Matricola n. 757011
 
 ## Indice
-- [Introduzione](Un-tutorial-in-quattro-implementazioni/Tutorial/Introduzione.md) 
+- [Introduzione](./Tutorial/Introduzione.md) 
