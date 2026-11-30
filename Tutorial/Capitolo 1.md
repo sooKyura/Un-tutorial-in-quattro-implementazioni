@@ -97,6 +97,6 @@ $$Q(o \mid a) = \sum_{s_t} Q(o \mid s_t, a)\, Q(s_t \mid a)$$
 
 Quando lo spazio degli stati diventa grande questo calcolo è intrattabile. Per questo si introduce una distribuzione variazionale q(sₜ), più semplice (per esempio gaussiana o categorica), che fa da credenza dell'agente e approssima il posterior vero. L'obiettivo sarebbe rendere q il più vicina possibile al posterior Q, cioè minimizzare la divergenza di Kullback-Leibler:
 
-$$D_{KL}\big[q(s_t) \;\Vert\; Q(s_t \mid o, a)\big] = \mathbb{E}_q\left[\ln \frac{q(s_t)}{Q(s_t \mid o, a)}\right]$$$
+$$D_{KL}\big[q(s_t) \Vert\ Q(s_t \mid o, a)\big] = \mathbb{E}_q\left[\ln \frac{q(s_t)}{Q(s_t \mid o, a)}\right]$$$
 
 La KL vale zero quando le due distribuzioni coincidono, cresce quando si allontanano e non è simmetrica. Però contiene proprio il posterior che non sappiamo calcolare. Serve allora una quantità calcolabile che sia legata a questa divergenza: la VFE.
