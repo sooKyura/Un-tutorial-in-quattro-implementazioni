@@ -111,7 +111,7 @@ La KL ha tre proprietà importanti:
 
 $$D_{KL}\big[q \;\Vert\; Q\big] \neq D_{KL}\big[Q \;\Vert\; q\big]$$
 
-Il motivo si vede dalla formula: la media $\mathbb{E}_q$ è calcolata usando q, cioè gli stati vengono "pesati" in base a quanto ci crede q. Se si scambiano le due distribuzioni, i pesi li dà Q, e quindi si misura una cosa diversa. Per questo la KL non è una vera "distanza" (la distanza tra A e B è uguale a quella tra B e A), ma una **divergenza**.
+Il motivo si vede dalla formula: la media $\mathbb{E}_q$ è calcolata usando q, cioè gli stati vengono "pesati" in base a quanto ci crede q. Se si scambiano le due distribuzioni, i pesi li dà Q, e quindi si misura una cosa diversa. Per questo la KL non è una vera "distanza", ma una **divergenza**.
 
 Nel nostro caso usiamo $D_{KL}[q \;\Vert\; Q]$, con q al primo posto, perché la media viene fatta rispetto a q, la distribuzione che abbiamo scelto noi e che sappiamo gestire.
 
