@@ -227,3 +227,16 @@ Questo è anche ciò che rende possibile il passo successivo: se la VFE si può 
 
 ### 1.5 Expected Free Energy (EFE)
 
+Finora l'agente ha usato la VFE in modo retrospettivo, per spiegare ciò che è già successo. Ma un agente non si limita a osservare: con le sue azioni può influenzare le osservazioni future. L'idea dell'Active Inference è scegliere le azioni che minimizzano la free energy nel futuro. Questa VFE futura e attesa si chiama Expected Free Energy.
+
+Per una sequenza di azioni future a, l'EFE è una media della VFE sulle osservazioni e sugli stati futuri che il modello prevede:
+
+$$G(a) \approx \mathbb{E}_{Q(o, s \mid a)}\big[\ln q(s \mid a) - \ln Q(o, s \mid a)\big]$$
+
+Le preferenze: P(o | C). Per sopravvivere un agente deve restare in un insieme di stati "vitali", come un organismo che mantiene la temperatura vicina ai 37 °C. Questo si formalizza con una distribuzione di osservazioni preferite P(o | C), dove C indica la condizione "l'agente sta funzionando". Invece di definire ricompense a mano, come nel reinforcement learning, si codifica l'obiettivo come le osservazioni che l'agente vuole ricevere. Questo si chiama auto-evidenziazione. Sostituendo le preferenze al modello delle osservazioni si arriva alla forma finale:
+
+$$G(a) = -\underbrace{\mathbb{E}_{Q(o \mid a)}\Big[D_{KL}\big(Q(s \mid o, a) \,\|\, q(s \mid a)\big)\Big]}_{\text{valore epistemico (information gain)}} \;-\; \underbrace{\mathbb{E}_{Q(o \mid a)}\big[\ln P(o \mid C)\big]}_{\text{valore pragmatico}}$$
+Valore epistemico: quanto l'agente si aspetta che le osservazioni future gli facciano cambiare idea, cioè quanta informazione guadagnerà. È alto per le azioni che riducono l'incertezza ed è ciò che produce la curiosità dell'agente.
+Valore pragmatico: quanto le osservazioni future attese sono compatibili con le preferenze. È alto per le azioni che portano l'agente verso gli stati desiderati.
+
+Entrambi i termini hanno il segno meno davanti, quindi minimizzare l'EFE significa massimizzare informazione e raggiungimento degli obiettivi insieme. Il bilanciamento tra esplorazione e sfruttamento non va progettato a mano, perché nasce dalla formula.
