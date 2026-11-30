@@ -81,7 +81,7 @@ $$Q(s_t \mid o, a) = \frac{Q(o \mid s_t, a)\ Q(s_t \mid a)}{Q(o \mid a)}$$
 
 I tre elementi della formula escono tutti dal modello generativo visto nella sezione 1.2:
 
-- **Q(o | sₜ, a), likelihood**: quanto bene lo stato spiega ciò che l'agente ha osservato. È direttamente uno dei pezzi del modello generativo (sezione 1.2). Per la proprietà di Markov l'osservazione dipende solo dallo stato, quindi le azioni non aggiungono informazione e si può scrivere semplicemente Q(o | sₜ).
+- **Q(o | sₜ, a), likelihood**: quanto bene lo stato spiega ciò che l'agente ha osservato. È direttamente uno dei pezzi del modello generativo ([sezione 1.2](#12-processo-generativo-e-modello-generativo)). Per la proprietà di Markov l'osservazione dipende solo dallo stato, quindi le azioni non aggiungono informazione e si può scrivere semplicemente Q(o | sₜ).
 
 - **Q(sₜ | a), prior predittivo**: dove l'agente si aspetta di essere in base alle azioni fatte, prima di guardare l'osservazione. Si ottiene facendo avanzare di un passo la credenza dell'istante precedente con il modello di transizione:
 
