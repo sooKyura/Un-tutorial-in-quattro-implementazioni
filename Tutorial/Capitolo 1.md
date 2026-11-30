@@ -64,19 +64,19 @@ Il modello generativo dice "se sono nello stato s, che osservazione mi aspetto?"
 
 $$Q(s_t \mid o, a) = \frac{Q(o \mid s_t, a)\ Q(s_t \mid a)}{Q(o \mid a)}$$
 > [!NOTE]
-> Da dove viene questa formula. Il teorema di Bayes non è un oggetto nuovo: si ottiene dal modello completo della [Figura 1.2](#figura-12) guardando un solo istante t. La parte del modello che riguarda quell'istante è:
-
->$$Q(o, s_t \mid a) = Q(o \mid s_t, a) \cdot Q(s_t \mid a)$$
+> **Da dove viene questa formula.** Il teorema di Bayes non è un oggetto nuovo: si ottiene dal modello completo della [Figura 1.2](#figura-12) guardando un solo istante t. La parte del modello che riguarda quell'istante è:
 >
->La stessa probabilità congiunta si può scrivere anche "al contrario", partendo dall'osservazione: 
+> $$Q(o, s_t \mid a) = Q(s_t \mid a) \cdot Q(o \mid s_t, a)$$
 >
->$$Q(o, s_t \mid a) = Q(s_t \mid o, a) \cdot Q(o \mid a)$$
+> Per la regola del prodotto, la stessa probabilità congiunta si può scrivere anche partendo dall'osservazione:
 >
->Le due scritture calcolano la **stessa quantità**, cioè la probabilità che stato e osservazione si verifichino insieme, Q(o, sₜ | a). Se i lati sinistri sono identici, anche i lati destri devono essere uguali:
+> $$Q(o, s_t \mid a) = Q(o \mid a) \cdot Q(s_t \mid o, a)$$
 >
->$$Q(s_t \mid o, a) \cdot Q(o \mid a) = Q(o \mid s_t, a) \cdot Q(s_t \mid a)$$
+> Le due scritture calcolano la **stessa quantità**, cioè la probabilità che stato e osservazione si verifichino insieme. Se i lati sinistri sono identici, anche i lati destri devono essere uguali:
 >
->A noi interessa Q(sₜ | o, a), cioè la credenza sullo stato dopo aver osservato. In questa uguaglianza è moltiplicata per Q(o | a): per isolarla basta dividere entrambi i lati per Q(o | a).
+> $$Q(o \mid a) \cdot Q(s_t \mid o, a) = Q(s_t \mid a) \cdot Q(o \mid s_t, a)$$
+>
+> A noi interessa Q(sₜ | o, a), cioè la credenza sullo stato dopo aver osservato. Per isolarla basta dividere entrambi i lati per Q(o | a), e si ottiene proprio la formula di Bayes.
 
 
 - Q(o | sₜ, a), likelihood: quanto bene lo stato spiega ciò che ho osservato;
