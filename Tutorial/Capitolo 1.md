@@ -15,5 +15,12 @@ L'Active Inference affronta entrambi i problemi. L'agente mantiene una credenza 
 
 ![ciclo_active_inference](./Image/ciclo_active_inference.png)
 
+Come mostrato in Figura 1.1, il ciclo si compone di quattro passi:
+
+1. Osservazione: l'agente riceve dati dai sensori, spesso rumorosi o incompleti.
+2. Inferenza: aggiorna la sua credenza su quale sia lo stato nascosto del mondo (sezioni 1.3 e 1.4).
+3. EFE: per ogni azione possibile valuta quanta informazione otterrebbe e quanto si avvicinerebbe ai suoi obiettivi (sezione 1.5).
+4. Azione: esegue l'azione migliore, che cambia il mondo e quindi la prossima osservazione (sezione 1.6).
+
 ---
 
