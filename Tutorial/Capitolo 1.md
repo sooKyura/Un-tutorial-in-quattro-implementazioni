@@ -204,7 +204,7 @@ $$F = \mathbb{E}_q\big[\ln q(s_t)\big] - \mathbb{E}_q\big[\ln Q(o, s_t \mid a)\b
 
 Il primo termine è proprio l'entropia senza il segno meno davanti, cioè $\mathbb{E}_q[\ln q(s_t)] = -H[q]$. Sostituendo:
 
-$$F = \underbrace{-H[q]}_{-\ \text{entropia}} \-\ \underbrace{\mathbb{E}_q\big[\ln Q(o, s_t \mid a)\big]}_{\text{consistenza}}$$
+$$F = \underbrace{H[q]}_{-\ \text{entropia}} \-\ \underbrace{\mathbb{E}_q\big[\ln Q(o, s_t \mid a)\big]}_{\text{consistenza}}$$
 
 - **Entropia**: compare con il segno meno, quindi minimizzare F spinge ad **aumentare l'entropia**, cioè a **non sbilanciarsi più del necessario** e a non dare per certo ciò che i dati non dicono.
 - **Consistenza**: quanto gli stati in cui l'agente crede sono compatibili con il modello generativo e con l'osservazione ricevuta. Anche questa compare con il segno meno, quindi va **massimizzata**: spinge la credenza a **concentrarsi sugli stati che spiegano bene i dati**.
