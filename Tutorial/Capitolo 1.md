@@ -68,19 +68,20 @@ $$Q(s_t \mid o, a) = \frac{Q(o \mid s_t, a)\ Q(s_t \mid a)}{Q(o \mid a)}$$
 - Q(sₜ | a), prior predittivo: dove penso di essere in base alle azioni fatte, prima di guardare l'osservazione;
 - Q(o | a), evidenza: quanto era probabile l'osservazione considerando tutti gli stati in cui l'agente potrebbe trovarsi. Serve a normalizzare i punteggi likelihood × prior dei vari stati, cioè a trasformarli in probabilità che sommano a 1.
 
-Da dove viene questa formula. Il teorema di Bayes non è un oggetto nuovo: si ottiene dal modello completo della [Figura 1.2](#figura-12) guardando un solo istante t. La parte del modello che riguarda quell'istante è:
+> [!NOTE]
+> Da dove viene questa formula. Il teorema di Bayes non è un oggetto nuovo: si ottiene dal modello completo della [Figura 1.2](#figura-12) guardando un solo istante t. La parte del modello che riguarda quell'istante è:
 
-$$Q(o, s_t \mid a) = Q(o \mid s_t, a) \cdot Q(s_t \mid a)$$
-
-La stessa probabilità congiunta si può scrivere anche "al contrario", partendo dall'osservazione: 
-
-$$Q(o, s_t \mid a) = Q(s_t \mid o, a) \cdot Q(o \mid a)$$
-
-Le due scritture calcolano la **stessa quantità**, cioè la probabilità che stato e osservazione si verifichino insieme, Q(o, sₜ | a). Se i lati sinistri sono identici, anche i lati destri devono essere uguali:
-
-$$Q(s_t \mid o, a) \cdot Q(o \mid a) = Q(o \mid s_t, a) \cdot Q(s_t \mid a)$$
-
-A noi interessa Q(sₜ | o, a), cioè la credenza sullo stato dopo aver osservato. In questa uguaglianza è moltiplicata per Q(o | a): per isolarla basta dividere entrambi i lati per Q(o | a).
+>$$Q(o, s_t \mid a) = Q(o \mid s_t, a) \cdot Q(s_t \mid a)$$
+>
+>La stessa probabilità congiunta si può scrivere anche "al contrario", partendo dall'osservazione: 
+>
+>$$Q(o, s_t \mid a) = Q(s_t \mid o, a) \cdot Q(o \mid a)$$
+>
+>Le due scritture calcolano la **stessa quantità**, cioè la probabilità che stato e osservazione si verifichino insieme, Q(o, sₜ | a). Se i lati sinistri sono identici, anche i lati destri devono essere uguali:
+>
+>$$Q(s_t \mid o, a) \cdot Q(o \mid a) = Q(o \mid s_t, a) \cdot Q(s_t \mid a)$$
+>
+>A noi interessa Q(sₜ | o, a), cioè la credenza sullo stato dopo aver osservato. In questa uguaglianza è moltiplicata per Q(o | a): per isolarla basta dividere entrambi i lati per Q(o | a).
 
 
 Il problema è che l'evidenza richiede di sommare (o integrare) su tutti gli stati possibili:
