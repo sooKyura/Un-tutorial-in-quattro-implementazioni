@@ -52,4 +52,6 @@ Grazie a questa ipotesi il modello generativo si scompone in tre pezzi piccoli e
 
 Moltiplicando questi tre pezzi si ottiene il modello generativo completo, cioè la formula riportata in fondo alla [Figura 1.2](#figura-12). Per ora non serve entrare nei dettagli, ma conviene tenerla a mente: la riprenderemo nelle sezioni successive, quando vedremo come l'agente usa il modello per aggiornare le sue credenze e calcolare la VFE."
 
+I tre pezzi visti finora descrivono come funziona il mondo secondo l'agente. Per agire, però, all'agente serve anche sapere cosa vuole ottenere. Per questo al modello si aggiunge la distribuzione P(o | C), dove C indica la condizione "l'agente sta funzionando". Questa distribuzione non descrive il mondo, ma quali osservazioni l'agente deve ricevere per restare in vita, cioè in uno stato stabile: per esempio, un organismo deve mantenere la temperatura corporea vicina ai 37 °C. Per questo P(o | C) rappresenta anche le preferenze dell'agente, cioè le osservazioni che desidera. La vedremo nel dettaglio nella sezione 1.5."
 
+Grazie alla proprietà di Markov, quindi, tutto ciò che l'agente deve fare a ogni istante è mantenere aggiornata la propria credenza sullo stato attuale. Come si costruisce questa credenza a partire dalle osservazioni è proprio il tema della prossima sezione.
