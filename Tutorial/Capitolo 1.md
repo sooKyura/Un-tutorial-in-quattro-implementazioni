@@ -42,7 +42,7 @@ Per costruire un modello generativo gestibile si fa un'ipotesi semplificativa, l
 - L'osservazione di un istante dipende solo dallo stato di quell'istante: se conoscessimo lo stato attuale, sapere cosa è successo prima non aiuterebbe a prevedere cosa osserverà l'agente.
 
 ![modello_generativo](./Image/modello_generativo.png)
-*Figura 1.1 – Struttura del modello generativo: prior, transizioni e likelihood*
+*Figura 1.2 – Struttura del modello generativo: prior, transizioni e likelihood*
 
   Grazie a questa ipotesi il modello generativo si scompone in tre pezzi piccoli e semplici da gestire (Figura 1.2)(#figura-12):
 
