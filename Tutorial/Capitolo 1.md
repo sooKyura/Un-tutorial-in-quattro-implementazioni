@@ -143,7 +143,7 @@ Con qualche passaggio algebrico si ottiene:
 $$F = \underbrace{D_{KL}\big[q(s_t)\ \Vert\ Q(s_t \mid o, a)\big]}_{\text{errore di approssimazione} \ \geq\ 0}\ \underbrace{-\ \ln Q(o \mid a)}_{\text{sorpresa}}$$
 
 > [!NOTE]
-> **Da dove viene questa forma.** Per la regola del prodotto (vista nella sezione 1.3), la congiunta si può scrivere partendo dall'osservazione:
+> **Da dove viene questa forma.** Per la regola del prodotto, la congiunta si può scrivere partendo dall'osservazione:
 >
 > $$Q(o, s_t \mid a) = Q(s_t \mid o, a) \cdot Q(o \mid a)$$
 >
