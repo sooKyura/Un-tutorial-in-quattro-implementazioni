@@ -70,7 +70,7 @@ $$Q(s_t \mid o, a) = \frac{Q(o \mid s_t, a)\ Q(s_t \mid a)}{Q(o \mid a)}$$
 
 Da dove viene questa formula. Il teorema di Bayes non è un oggetto nuovo: si ottiene dal modello completo della [Figura 1.2](#figura-12) guardando un solo istante t. La parte del modello che riguarda quell'istante è:
 
-$$Q(o, s_t \mid a) = Q(o \mid s_t) \cdot Q(s_t \mid a)$$
+$$Q(o, s_t \mid a) = Q(o \mid s_t, a) \cdot Q(s_t \mid a)$$
 
 La stessa probabilità congiunta si può scrivere anche "al contrario", partendo dall'osservazione: 
 
