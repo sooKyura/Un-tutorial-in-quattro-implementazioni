@@ -82,11 +82,7 @@ Le due scritture calcolano la **stessa quantità**, cioè la probabilità che st
 
 $$Q(s_t \mid o, a) \cdot Q(o \mid a) = Q(o \mid s_t, a) \cdot Q(s_t \mid a)$$
 
-A noi interessa Q(sₜ | o, a), cioè la credenza sullo stato dopo aver osservato. In questa uguaglianza è moltiplicata per Q(o | a): per isolarla basta dividere entrambi i lati per Q(o | a). Il risultato è esattamente la formula di Bayes scritta all'inizio della sezione:
-
-$$Q(s_t \mid o, a) = \frac{Q(o \mid s_t, a)\; Q(s_t \mid a)}{Q(o \mid a)}$$
-
-
+A noi interessa Q(sₜ | o, a), cioè la credenza sullo stato dopo aver osservato. In questa uguaglianza è moltiplicata per Q(o | a): per isolarla basta dividere entrambi i lati per Q(o | a).
 
 
 Il problema è che l'evidenza richiede di sommare (o integrare) su tutti gli stati possibili:
