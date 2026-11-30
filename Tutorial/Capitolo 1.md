@@ -175,40 +175,28 @@ $$F \ \geq\ -\ln Q(o \mid a)$$
 
 La VFE fa quindi da "tetto" alla sorpresa: se la VFE è bassa, anche la sorpresa lo è. Nel machine learning la stessa relazione si scrive cambiando segno, $-F \leq \ln Q(o \mid a)$, e la quantità $-F$ prende il nome di **ELBO** (*Evidence Lower Bound*), perché fa da "pavimento" al logaritmo dell'evidenza.
 
+### 1.4.1 Due scomposizioni della VFE
 
-### Decomposizione complessità – accuratezza
+La forma vista sopra (errore di approssimazione + sorpresa) serve a capire *perché* minimizzare la VFE funziona, ma non a calcolarla, perché contiene il posterior vero e l'evidenza. Esistono però altri due modi di riscrivere la stessa VFE, che usano solo quantità note e che aiutano a interpretarla. Il valore di F è sempre lo stesso: cambia solo il modo di leggerlo.
 
-La forma appena vista è utile per capire *perché* minimizzare la VFE funziona, ma non per calcolarla: contiene il posterior vero e l'evidenza, che sono proprio le quantità che non sappiamo calcolare. Nella pratica si usa un'altra scomposizione, che contiene solo pezzi noti del modello generativo:
+#### Complessità – accuratezza
+
+Scomponendo la congiunta partendo dallo stato, $Q(o, s_t \mid a) = Q(s_t \mid a) \cdot Q(o \mid s_t)$, e sostituendo nella definizione si ottiene:
 
 $$F = \underbrace{D_{KL}\big[q(s_t) \;\Vert\; Q(s_t \mid a)\big]}_{\text{complessità}} \;-\; \underbrace{\mathbb{E}_q\big[\ln Q(o \mid s_t)\big]}_{\text{accuratezza}}$$
 
-> [!NOTE]
-> **Da dove viene questa forma.** Questa volta scomponiamo la congiunta partendo dallo stato, come nel modello generativo: $Q(o, s_t \mid a) = Q(s_t \mid a) \cdot Q(o \mid s_t)$. Prendendo il logaritmo e sostituendo nella definizione della VFE:
->
-> $$F = \mathbb{E}_q\big[\ln q(s_t) - \big(\ln Q(s_t \mid a) + \ln Q(o \mid s_t)\big)\big] = \mathbb{E}_q\big[\ln q(s_t) - \ln Q(s_t \mid a)\big] - \mathbb{E}_q\big[\ln Q(o \mid s_t)\big]$$
->
-> Il primo termine è una KL tra la credenza e il prior predittivo; il secondo è la media della log-likelihood.
+- **Complessità**: quanto la credenza aggiornata si allontana dal prior predittivo, cioè quanto l'agente **deve cambiare idea** rispetto a ciò che si aspettava prima di osservare;
+- **Accuratezza**: quanto gli stati in cui l'agente crede rendono probabile l'osservazione ricevuta. Compare con il segno meno, quindi va **massimizzata**.
 
-I due termini hanno un significato intuitivo:
+Minimizzare la VFE significa quindi **spiegare bene i dati cambiando idea il meno possibile**. È la forma che si usa di solito nel codice, perché richiede solo il prior predittivo e la likelihood.
 
-- **Complessità**: quanto la credenza aggiornata q si allontana dal prior predittivo, cioè da dove l'agente si aspettava di essere *prima* di osservare. Misura quanto l'agente **deve cambiare idea**. Se l'osservazione conferma le aspettative la complessità resta bassa; se l'agente deve spostare molto la sua credenza, cresce.
+#### Entropia – consistenza
 
-- **Accuratezza**: quanto gli stati in cui l'agente crede rendono probabile l'osservazione ricevuta. Se la credenza punta su stati che spiegano bene i dati l'accuratezza è alta, altrimenti è bassa. Nella formula compare con il segno meno, quindi per abbassare F l'accuratezza va **massimizzata**.
+Senza scomporre la congiunta, basta separare i due termini della definizione:
 
-Minimizzare la VFE significa quindi trovare un equilibrio: **spiegare bene i dati (accuratezza alta) cambiando idea il meno possibile (complessità bassa)**. Una credenza che ignora l'osservazione ha complessità bassa ma accuratezza scarsa; una che si sposta bruscamente solo per inseguire un dato rumoroso ha buona accuratezza ma complessità alta. La VFE penalizza entrambi gli estremi.
+$$F = \underbrace{\mathbb{E}_q\big[\ln q(s_t)\big]}_{-\,\text{entropia}} \;-\; \underbrace{\mathbb{E}_q\big[\ln Q(o, s_t \mid a)\big]}_{\text{consistenza}}$$
 
-Questa è anche la forma che si calcola nel codice: richiede solo il prior predittivo e la likelihood, due pezzi del modello generativo che l'agente conosce.
+- **Entropia** $H[q] = -\mathbb{E}_q[\ln q(s_t)]$: misura quanto la credenza è "diffusa". È alta quando l'agente distribuisce la probabilità su molti stati, bassa quando la concentra su uno solo. Nella VFE compare con il segno meno, quindi minimizzare F spinge ad **aumentare l'entropia**, cioè a **non sbilanciarsi più del necessario** e a non dare per certo ciò che i dati non dicono.
+- **Consistenza**: quanto gli stati in cui l'agente crede sono compatibili con il modello generativo e con l'osservazione ricevuta. Anche questa va **massimizzata**: spinge la credenza a **concentrarsi sugli stati che spiegano bene i dati**.
 
-### VFE passo per passo
-
-La VFE non richiede di considerare tutta la storia. Grazie alla fattorizzazione markoviana, la VFE di una sequenza è la somma delle VFE dei singoli istanti, quindi si può calcolare e minimizzare a ogni step:
-
-$$F_t = D_{KL}\big[q(s_t) \;\Vert\; Q(s_t \mid a_{t-1})\big] - \mathbb{E}_q\big[\ln Q(o_t \mid s_t)\big]$$
-
-Questo è anche ciò che rende possibile il passo successivo: se la VFE si può valutare in un singolo istante, si può valutare anche in istanti futuri e ipotetici.
-
-VFE passo per passo. La VFE non richiede di considerare tutta la storia. Grazie alla fattorizzazione markoviana, la VFE di una sequenza è la somma delle VFE dei singoli istanti. Si può quindi calcolare e minimizzare a ogni step:
-
-$$F_t = D_{KL}\big(q(s_t) \,\|\, Q(s_t \mid a_{t-1})\big) - \mathbb{E}_q\big[\ln Q(o_t \mid s_t)\big]$$
-
-Questo è anche ciò che rende possibile il passo successivo: se la VFE si può valutare in un singolo istante, si può valutare anche in istanti futuri e ipotetici.
+Le due spinte sono in tensione: l'entropia vuole una credenza aperta, la consistenza la vuole concentrata. Il minimo della VFE è il punto di equilibrio tra le due.
