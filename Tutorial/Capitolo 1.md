@@ -33,3 +33,18 @@ Bisogna distinguere due oggetti:
 
 - Il processo generativo P è il mondo reale, cioè ciò che produce davvero gli stati e le osservazioni. L'agente non vi ha accesso diretto;
 - Il modello generativo Q è la rappresentazione interna che l'agente ha del mondo, cioè la sua ipotesi su come funziona. Ha una struttura che rispecchia quella del processo, ma è soggettivo: può essere sbagliato e va migliorato con l'esperienza.
+
+L'agente vive nel processo generativo, ma ragiona e agisce solo attraverso il suo modello generativo.
+
+Per costruire un modello generativo gestibile si fa un'ipotesi semplificativa, la proprietà di Markov: il futuro dipende solo dal presente, non da tutto il passato. In pratica:
+
+- Per prevedere lo stato successivo bastano lo stato attuale e l'azione appena compiuta, senza conoscere tutta la storia precedente;
+- L'osservazione di un istante dipende solo dallo stato di quell'istante: se conoscessimo lo stato attuale, sapere cosa è successo prima non aiuterebbe a prevedere cosa osserverà l'agente.
+
+  ![ciclo_active_inference](./Image/ciclo_active_inference.png)
+
+  Grazie a questa ipotesi il modello generativo si scompone in tre pezzi piccoli e semplici da gestire (Figura 1.2)(#figura-12):
+
+- Q(s₀): prior iniziale, cioè cosa crede l'agente sullo stato prima di osservare qualsiasi cosa;
+- Q(sₜ₊₁ | sₜ, aₜ): modello di transizione, cioè come crede che il mondo evolva quando compie un'azione;
+- Q(oₜ | sₜ): likelihood, cioè quali osservazioni si aspetta di ricevere in ciascuno stato.
