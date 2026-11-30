@@ -175,6 +175,8 @@ $$F \ \geq\ -\ln Q(o \mid a)$$
 
 La VFE fa quindi da "tetto" alla sorpresa: se la VFE è bassa, anche la sorpresa lo è. Nel machine learning la stessa relazione si scrive cambiando segno, $-F \leq \ln Q(o \mid a)$, e la quantità $-F$ prende il nome di **ELBO** (*Evidence Lower Bound*), perché fa da "pavimento" al logaritmo dell'evidenza.
 
+---
+
 ### 1.4.1 Due scomposizioni della VFE
 
 La forma vista sopra (errore di approssimazione + sorpresa) serve a capire *perché* minimizzare la VFE funziona, ma non a calcolarla, perché contiene il posterior vero e l'evidenza. Esistono però altri due modi di riscrivere la stessa VFE, che usano solo quantità note e che aiutano a interpretarla. Il valore di F è sempre lo stesso: cambia solo il modo di leggerlo.
@@ -210,3 +212,14 @@ $$F = \underbrace{H[q]}_{-\ \text{entropia}} \-\ \underbrace{\mathbb{E}_q\big[\l
 - **Consistenza**: quanto gli stati in cui l'agente crede sono compatibili con il modello generativo e con l'osservazione ricevuta. Anche questa compare con il segno meno, quindi va **massimizzata**: spinge la credenza a **concentrarsi sugli stati che spiegano bene i dati**.
 
 Le due spinte sono in tensione: l'entropia vuole una credenza aperta, la consistenza la vuole concentrata. Il minimo della VFE è il punto di equilibrio tra le due.
+
+---
+
+### 1.4.2 VFE passo per passo
+
+La VFE non richiede di considerare tutta la storia. Grazie alla fattorizzazione markoviana, la VFE di una sequenza è la somma delle VFE dei singoli istanti, quindi si può calcolare e minimizzare a ogni step:
+
+$$F_t = D_{KL}\big[q(s_t) \;\Vert\; Q(s_t \mid a_{t-1})\big] - \mathbb{E}_q\big[\ln Q(o_t \mid s_t)\big]$$
+
+Questo è anche ciò che rende possibile il passo successivo: se la VFE si può valutare in un singolo istante, si può valutare anche in istanti futuri e ipotetici.
+
