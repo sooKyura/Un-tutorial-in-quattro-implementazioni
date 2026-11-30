@@ -238,6 +238,7 @@ Le preferenze: P(o | C). Per sopravvivere un agente deve restare in un insieme d
 $$G(a) = -\underbrace{\mathbb{E}_{Q(o \mid a)}\Big[D_{KL}\big(Q(s \mid o, a) \,\|\, q(s \mid a)\big)\Big]}_{\text{valore epistemico (information gain)}} \;-\; \underbrace{\mathbb{E}_{Q(o \mid a)}\big[\ln P(o \mid C)\big]}_{\text{valore pragmatico}}$$
 
 Valore epistemico: quanto l'agente si aspetta che le osservazioni future gli facciano cambiare idea, cioè quanta informazione guadagnerà. È alto per le azioni che riducono l'incertezza ed è ciò che produce la curiosità dell'agente.
+
 Valore pragmatico: quanto le osservazioni future attese sono compatibili con le preferenze. È alto per le azioni che portano l'agente verso gli stati desiderati.
 
 Entrambi i termini hanno il segno meno davanti, quindi minimizzare l'EFE significa massimizzare informazione e raggiungimento degli obiettivi insieme. Il bilanciamento tra esplorazione e sfruttamento non va progettato a mano, perché nasce dalla formula.
