@@ -103,10 +103,19 @@ $$D_{KL}\big[q(s_t) \ \Vert\ Q(s_t \mid o, a)\big] = \mathbb{E}_q\left[\ln \frac
 >
 > $$D_{KL}\big[q(s_t) \\Vert\ Q(s_t \mid o, a)\big] = \mathbb{E}_q\big[\ln q(s_t) - \ln Q(s_t \mid o, a)\big]$$
 
-La KL vale zero quando le due distribuzioni coincidono, cresce quando si allontanano e non è simmetrica: in generale D_KL[q ‖ Q] ≠ D_KL[Q ‖ q].
+La KL ha tre proprietà importanti:
+
+- **vale zero** quando le due distribuzioni coincidono;
+- **cresce** man mano che si allontanano;
+- **non è simmetrica**: scambiare l'ordine delle due distribuzioni cambia il risultato,
+
+$$D_{KL}\big[q \;\Vert\; Q\big] \neq D_{KL}\big[Q \;\Vert\; q\big]$$
+
+Il motivo si vede dalla formula: la media $\mathbb{E}_q$ è calcolata usando q, cioè gli stati vengono "pesati" in base a quanto ci crede q. Se si scambiano le due distribuzioni, i pesi li dà Q, e quindi si misura una cosa diversa. Per questo la KL non è una vera "distanza" (la distanza tra A e B è uguale a quella tra B e A), ma una **divergenza**.
+
+Nel nostro caso usiamo $D_{KL}[q \;\Vert\; Q]$, con q al primo posto, perché la media viene fatta rispetto a q, la distribuzione che abbiamo scelto noi e che sappiamo gestire.
 
 Il primo termine, ln q(sₜ), non è un problema, perché q l'abbiamo scelta noi e la conosciamo. Il secondo termine, invece, contiene il posterior vero Q(sₜ | o, a), che per il teorema di Bayes ha al denominatore proprio l'evidenza Q(o | a): la quantità che abbiamo appena visto essere intrattabile. In altre parole, per minimizzare questa KL dovremmo già conoscere il posterior, che è proprio ciò che stiamo cercando di approssimare.
 
 Serve allora una quantità che si possa calcolare senza conoscere l'evidenza, ma che sia legata a questa divergenza in modo da poterla minimizzare indirettamente: la **Variational Free Energy (VFE)**.
 
-La KL vale zero quando le due distribuzioni coincidono, cresce quando si allontanano e non è simmetrica. Però contiene proprio il posterior che non sappiamo calcolare. Serve allora una quantità calcolabile che sia legata a questa divergenza: la VFE.
