@@ -143,17 +143,17 @@ Con qualche passaggio algebrico si ottiene:
 $$F = \underbrace{D_{KL}\big[q(s_t)\ \Vert\ Q(s_t \mid o, a)\big]}_{\text{errore di approssimazione} \ \geq\ 0}\ \underbrace{-\ \ln Q(o \mid a)}_{\text{sorpresa}}$$
 
 > [!NOTE]
-> **Da dove viene questa forma.** Per la regola del prodotto, la congiunta si può scrivere partendo dall'osservazione:
->
+> **Da dove viene questa forma.** Partiamo dalla definizione della VFE:
+> 
+> $$F = \mathbb{E}_q\big[\ln q(s_t) - \ln Q(o, s_t \mid a)\big]$$
+> 
+> Per la regola del prodotto, la congiunta si può scrivere partendo dall'osservazione:
+> 
 > $$Q(o, s_t \mid a) = Q(s_t \mid o, a) \cdot Q(o \mid a)$$
 >
 > Prendendo il logaritmo, il prodotto diventa una somma:
 >
 > $$\ln Q(o, s_t \mid a) = \ln Q(s_t \mid o, a) + \ln Q(o \mid a)$$
->
-> Partiamo dalla definizione della VFE:
->
-> $$F = \mathbb{E}_q\big[\ln q(s_t) - \ln Q(o, s_t \mid a)\big]$$
 >
 > e sostituiamo $\ln Q(o, s_t \mid a)$ con la sua scomposizione $\ln Q(s_t \mid o, a) + \ln Q(o \mid a)$:
 >
