@@ -62,7 +62,7 @@ Grazie alla proprietà di Markov, quindi, tutto ciò che l'agente deve fare a og
 
 Il modello generativo dice "se sono nello stato s, che osservazione mi aspetto?", cioè Q(o | s). All'agente però serve la domanda inversa non vedendo lo stato ma solo l'osservazione: "dato quello che ho osservato, in che stato sono?", cioè Q(s | o). Passare dall'una all'altra si chiama inversione del modello e si fa con il teorema di Bayes:
 
-$$Q(s_t \mid o, a) = \frac{Q(o \mid s_t, a)\; Q(s_t \mid a)}{Q(o \mid a)}$$
+$$Q(s_t \mid o, a) = \frac{Q(o \mid s_t, a)\ Q(s_t \mid a)}{Q(o \mid a)}$$
 
 - Q(o | sₜ, a), likelihood: quanto bene lo stato spiega ciò che ho osservato;
 - Q(sₜ | a), prior predittivo: dove penso di essere in base alle azioni fatte, prima di guardare l'osservazione;
