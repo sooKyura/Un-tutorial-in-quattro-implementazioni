@@ -78,6 +78,14 @@ $$Q(o, s_t \mid a) = Q(s_t \mid o, a) \cdot Q(o \mid a)$$
 
 Uguagliando le due scritture e dividendo per Q(o | a) si ritrova proprio la formula di Bayes scritta sopra.
 
+Le due scritture calcolano la **stessa quantità**, cioè la probabilità che stato e osservazione si verifichino insieme, Q(o, sₜ | a). Se i lati sinistri sono identici, anche i lati destri devono essere uguali:
+
+$$Q(s_t \mid o, a) \cdot Q(o \mid a) = Q(o \mid s_t, a) \cdot Q(s_t \mid a)$$
+
+A noi interessa Q(sₜ | o, a), cioè la credenza sullo stato dopo aver osservato. In questa uguaglianza è moltiplicata per Q(o | a): per isolarla basta dividere entrambi i lati per Q(o | a). Il risultato è esattamente la formula di Bayes scritta all'inizio della sezione:
+
+$$Q(s_t \mid o, a) = \frac{Q(o \mid s_t, a)\; Q(s_t \mid a)}{Q(o \mid a)}$$
+
 
 
 
