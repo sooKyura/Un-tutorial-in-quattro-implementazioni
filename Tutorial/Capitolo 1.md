@@ -194,7 +194,7 @@ Minimizzare la VFE significa quindi **spiegare bene i dati cambiando idea il men
 
 Senza scomporre la congiunta, basta separare i due termini della definizione:
 
-$$F = \underbrace{\mathbb{E}_q\big[\ln q(s_t)\big]}_{-\,\text{entropia}} \ -\ \underbrace{\mathbb{E}_q\big[\ln Q(o, s_t \mid a)\big]}_{\text{consistenza}}$$
+$$F = \underbrace{\mathbb{E}_q\big[\ln q(s_t)\big]}_{-\ \text{entropia}} \ -\ \underbrace{\mathbb{E}_q\big[\ln Q(o, s_t \mid a)\big]}_{\text{consistenza}}$$
 
 - **Entropia** $H[q] = -\mathbb{E}_q[\ln q(s_t)]$: misura quanto la credenza è "diffusa". È alta quando l'agente distribuisce la probabilità su molti stati, bassa quando la concentra su uno solo. Nella VFE compare con il segno meno, quindi minimizzare F spinge ad **aumentare l'entropia**, cioè a **non sbilanciarsi più del necessario** e a non dare per certo ciò che i dati non dicono.
 - **Consistenza**: quanto gli stati in cui l'agente crede sono compatibili con il modello generativo e con l'osservazione ricevuta. Anche questa va **massimizzata**: spinge la credenza a **concentrarsi sugli stati che spiegano bene i dati**.
