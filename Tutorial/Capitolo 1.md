@@ -174,3 +174,19 @@ Questa forma ci dice due cose importanti.
 $$F \ \geq\ -\ln Q(o \mid a)$$
 
 La VFE fa quindi da "tetto" alla sorpresa: se la VFE è bassa, anche la sorpresa lo è. Nel machine learning la stessa relazione si scrive cambiando segno, $-F \leq \ln Q(o \mid a)$, e la quantità $-F$ prende il nome di **ELBO** (*Evidence Lower Bound*), perché fa da "pavimento" al logaritmo dell'evidenza.
+
+Decomposizione complessità – accuratezza. La forma più utile nella pratica è:
+
+$$F = \underbrace{D_{KL}\big(q(s_t) \,\|\, Q(s_t \mid a)\big)}_{\text{complessità}} \;-\; \underbrace{\mathbb{E}_q\big[\ln Q(o \mid s_t)\big]}_{\text{accuratezza}}$$
+Complessità: quanto la credenza aggiornata si allontana dal prior predittivo, cioè quanto l'agente "deve cambiare idea" rispetto a ciò che si aspettava;
+Accuratezza: quanto gli stati in cui l'agente crede spiegano bene le osservazioni.
+
+Minimizzare la VFE significa quindi spiegare bene i dati cambiando idea il meno possibile.
+
+Una forma equivalente scrive la VFE come entropia negativa di q meno la "consistenza" con il modello. L'entropia spinge a non sbilanciarsi più del necessario, la consistenza a concentrarsi sugli stati che spiegano i dati.
+
+VFE passo per passo. La VFE non richiede di considerare tutta la storia. Grazie alla fattorizzazione markoviana, la VFE di una sequenza è la somma delle VFE dei singoli istanti. Si può quindi calcolare e minimizzare a ogni step:
+
+$$F_t = D_{KL}\big(q(s_t) \,\|\, Q(s_t \mid a_{t-1})\big) - \mathbb{E}_q\big[\ln Q(o_t \mid s_t)\big]$$
+
+Questo è anche ciò che rende possibile il passo successivo: se la VFE si può valutare in un singolo istante, si può valutare anche in istanti futuri e ipotetici.
