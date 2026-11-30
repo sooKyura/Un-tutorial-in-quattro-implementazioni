@@ -44,8 +44,12 @@ Per costruire un modello generativo gestibile si fa un'ipotesi semplificativa, l
 ![modello_generativo](./Image/modello_generativo.png)
 *Figura 1.2 – Struttura del modello generativo: prior, transizioni e likelihood*
 
-  Grazie a questa ipotesi il modello generativo si scompone in tre pezzi piccoli e semplici da gestire [Figura 1.2](#figura-12):
+Grazie a questa ipotesi il modello generativo si scompone in tre pezzi piccoli e semplici da gestire [Figura 1.2](#figura-12):
 
 - Q(s₀): prior iniziale, cioè cosa crede l'agente sullo stato prima di osservare qualsiasi cosa;
 - Q(sₜ₊₁ | sₜ, aₜ): modello di transizione, cioè come crede che il mondo evolva quando compie un'azione;
 - Q(oₜ | sₜ): likelihood, cioè quali osservazioni si aspetta di ricevere in ciascuno stato.
+
+Moltiplicando questi tre pezzi si ottiene il modello generativo completo, cioè la formula riportata in fondo alla Figura 1.2(#figura-12). Per ora non serve entrare nei dettagli, ma conviene tenerla a mente: la riprenderemo nelle sezioni successive, quando vedremo come l'agente usa il modello per aggiornare le sue credenze e calcolare la VFE."
+
+
