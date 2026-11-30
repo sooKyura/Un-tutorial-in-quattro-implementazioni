@@ -183,7 +183,7 @@ La forma vista sopra (errore di approssimazione + sorpresa) serve a capire *perc
 
 Scomponendo la congiunta partendo dallo stato, $Q(o, s_t \mid a) = Q(s_t \mid a) \cdot Q(o \mid s_t)$, e sostituendo nella definizione si ottiene:
 
-$$F = \underbrace{D_{KL}\big[q(s_t) \;\Vert\; Q(s_t \mid a)\big]}_{\text{complessità}} \;-\; \underbrace{\mathbb{E}_q\big[\ln Q(o \mid s_t)\big]}_{\text{accuratezza}}$$
+$$F = \underbrace{D_{KL}\big[q(s_t) \ \Vert\ Q(s_t \mid a)\big]}_{\text{complessità}} \ -\ \underbrace{\mathbb{E}_q\big[\ln Q(o \mid s_t)\big]}_{\text{accuratezza}}$$
 
 - **Complessità**: quanto la credenza aggiornata si allontana dal prior predittivo, cioè quanto l'agente **deve cambiare idea** rispetto a ciò che si aspettava prima di osservare;
 - **Accuratezza**: quanto gli stati in cui l'agente crede rendono probabile l'osservazione ricevuta. Compare con il segno meno, quindi va **massimizzata**.
