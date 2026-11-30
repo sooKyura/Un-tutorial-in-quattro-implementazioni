@@ -74,7 +74,7 @@ $$Q(o, s_t \mid a) = Q(o \mid s_t) \cdot Q(s_t \mid a)$$
 
 La stessa probabilità congiunta si può scrivere anche "al contrario", partendo dall'osservazione: 
 
-$$Q(o, s_t \mid a) = Q(mid s_t | o, a) \cdot Q(o \mid a)$$
+$$Q(o, s_t \mid a) = Q(\mid s_t | o, a) \cdot Q(o \mid a)$$
 
 Uguagliando le due scritture e dividendo per Q(o | a) si ritrova proprio la formula di Bayes scritta sopra.
 
