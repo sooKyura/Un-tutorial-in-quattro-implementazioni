@@ -179,12 +179,36 @@ Decomposizione complessità – accuratezza. La forma più utile nella pratica �
 
 $$F = \underbrace{D_{KL}\big(q(s_t) \,\|\, Q(s_t \mid a)\big)}_{\text{complessità}} \;-\; \underbrace{\mathbb{E}_q\big[\ln Q(o \mid s_t)\big]}_{\text{accuratezza}}$$
 
-Complessità: quanto la credenza aggiornata si allontana dal prior predittivo, cioè quanto l'agente "deve cambiare idea" rispetto a ciò che si aspettava;
-Accuratezza: quanto gli stati in cui l'agente crede spiegano bene le osservazioni.
+### Decomposizione complessità – accuratezza
 
-Minimizzare la VFE significa quindi spiegare bene i dati cambiando idea il meno possibile.
+La forma appena vista è utile per capire *perché* minimizzare la VFE funziona, ma non per calcolarla: contiene il posterior vero e l'evidenza, che sono proprio le quantità che non sappiamo calcolare. Nella pratica si usa un'altra scomposizione, che contiene solo pezzi noti del modello generativo:
 
-Una forma equivalente scrive la VFE come entropia negativa di q meno la "consistenza" con il modello. L'entropia spinge a non sbilanciarsi più del necessario, la consistenza a concentrarsi sugli stati che spiegano i dati.
+$$F = \underbrace{D_{KL}\big[q(s_t) \;\Vert\; Q(s_t \mid a)\big]}_{\text{complessità}} \;-\; \underbrace{\mathbb{E}_q\big[\ln Q(o \mid s_t)\big]}_{\text{accuratezza}}$$
+
+> [!NOTE]
+> **Da dove viene questa forma.** Questa volta scomponiamo la congiunta partendo dallo stato, come nel modello generativo: $Q(o, s_t \mid a) = Q(s_t \mid a) \cdot Q(o \mid s_t)$. Prendendo il logaritmo e sostituendo nella definizione della VFE:
+>
+> $$F = \mathbb{E}_q\big[\ln q(s_t) - \big(\ln Q(s_t \mid a) + \ln Q(o \mid s_t)\big)\big] = \mathbb{E}_q\big[\ln q(s_t) - \ln Q(s_t \mid a)\big] - \mathbb{E}_q\big[\ln Q(o \mid s_t)\big]$$
+>
+> Il primo termine è una KL tra la credenza e il prior predittivo; il secondo è la media della log-likelihood.
+
+I due termini hanno un significato intuitivo:
+
+- **Complessità**: quanto la credenza aggiornata q si allontana dal prior predittivo, cioè da dove l'agente si aspettava di essere *prima* di osservare. Misura quanto l'agente **deve cambiare idea**. Se l'osservazione conferma le aspettative la complessità resta bassa; se l'agente deve spostare molto la sua credenza, cresce.
+
+- **Accuratezza**: quanto gli stati in cui l'agente crede rendono probabile l'osservazione ricevuta. Se la credenza punta su stati che spiegano bene i dati l'accuratezza è alta, altrimenti è bassa. Nella formula compare con il segno meno, quindi per abbassare F l'accuratezza va **massimizzata**.
+
+Minimizzare la VFE significa quindi trovare un equilibrio: **spiegare bene i dati (accuratezza alta) cambiando idea il meno possibile (complessità bassa)**. Una credenza che ignora l'osservazione ha complessità bassa ma accuratezza scarsa; una che si sposta bruscamente solo per inseguire un dato rumoroso ha buona accuratezza ma complessità alta. La VFE penalizza entrambi gli estremi.
+
+Questa è anche la forma che si calcola nel codice: richiede solo il prior predittivo e la likelihood, due pezzi del modello generativo che l'agente conosce.
+
+### VFE passo per passo
+
+La VFE non richiede di considerare tutta la storia. Grazie alla fattorizzazione markoviana, la VFE di una sequenza è la somma delle VFE dei singoli istanti, quindi si può calcolare e minimizzare a ogni step:
+
+$$F_t = D_{KL}\big[q(s_t) \;\Vert\; Q(s_t \mid a_{t-1})\big] - \mathbb{E}_q\big[\ln Q(o_t \mid s_t)\big]$$
+
+Questo è anche ciò che rende possibile il passo successivo: se la VFE si può valutare in un singolo istante, si può valutare anche in istanti futuri e ipotetici.
 
 VFE passo per passo. La VFE non richiede di considerare tutta la storia. Grazie alla fattorizzazione markoviana, la VFE di una sequenza è la somma delle VFE dei singoli istanti. Si può quindi calcolare e minimizzare a ogni step:
 
