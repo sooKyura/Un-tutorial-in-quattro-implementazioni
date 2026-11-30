@@ -156,8 +156,6 @@ $$F = \underbrace{D_{KL}\big[q(s_t)\ \Vert\ Q(s_t \mid o, a)\big]}_{\text{errore
 > $$F = \mathbb{E}_q\big[\ln q(s_t) - \ln Q(s_t \mid o, a) - \ln Q(o \mid a)\big]$$
 >
 > L'ultimo termine, $\ln Q(o \mid a)$, non dipende dallo stato, quindi la media non lo cambia e può uscire dalla parentesi. Quello che resta dentro è esattamente la KL tra la credenza e il posterior vero:
->
-> $$F = \underbrace{\mathbb{E}_q\big[\ln q(s_t) - \ln Q(s_t \mid o, a)\big]}_{D_{KL}[q(s_t) \;\Vert\; Q(s_t \mid o, a)]} - \ln Q(o \mid a)$$
 
 Questa forma dice due cose importanti:
 
