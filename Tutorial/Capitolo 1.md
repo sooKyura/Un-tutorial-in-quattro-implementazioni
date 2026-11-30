@@ -79,7 +79,7 @@ $$Q(s_t \mid o, a) = \frac{Q(o \mid s_t, a)\ Q(s_t \mid a)}{Q(o \mid a)}$$
 > A noi interessa Q(sₜ | o, a), cioè la credenza sullo stato dopo aver osservato. Per isolarla basta dividere entrambi i lati per Q(o | a), e si ottiene proprio la formula di Bayes.
 
 
-I tre elementi della formula escono tutti dal modello generativo visto nella sezione 1.2:
+I tre elementi della formula escono tutti dal modello generativo visto nella sezione ([sezione 1.2](#12-processo-generativo-e-modello-generativo)):
 
 - **Q(o | sₜ, a), likelihood**: quanto bene lo stato spiega ciò che l'agente ha osservato. È direttamente uno dei pezzi del modello generativo ([sezione 1.2](#12-processo-generativo-e-modello-generativo)). Per la proprietà di Markov l'osservazione dipende solo dallo stato, quindi le azioni non aggiungono informazione e si può scrivere semplicemente Q(o | sₜ).
 
