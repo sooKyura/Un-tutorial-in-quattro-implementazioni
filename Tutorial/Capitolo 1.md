@@ -171,6 +171,6 @@ Questa forma ci dice due cose importanti.
 
 **2. La VFE è un limite superiore della sorpresa.** L'errore di approssimazione è una KL, quindi non è mai negativo. Ne segue che la VFE è sempre maggiore o uguale alla sorpresa:
 
-$$F \;\geq\; -\ln Q(o \mid a)$$
+$$F \;\geq\ -\ln Q(o \mid a)$$
 
 La VFE fa quindi da "tetto" alla sorpresa: se la VFE è bassa, anche la sorpresa lo è. Nel machine learning la stessa relazione si scrive cambiando segno, $-F \leq \ln Q(o \mid a)$, e la quantità $-F$ prende il nome di **ELBO** (*Evidence Lower Bound*), perché fa da "pavimento" al logaritmo dell'evidenza.
