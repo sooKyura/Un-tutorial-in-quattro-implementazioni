@@ -60,7 +60,7 @@ Grazie alla proprietà di Markov, quindi, tutto ciò che l'agente deve fare a og
 
 # 1.3 Inferenza: dalla likelihood alla credenza
 
-Il modello generativo dice "se sono nello stato s, che osservazione mi aspetto?", cioè Q(o | s). All'agente però serve la domanda inversa non vedendo lo stato ma solo l'osservazione. : "dato quello che ho osservato, in che stato sono?", cioè Q(s | o). Passare dall'una all'altra si chiama inversione del modello e si fa con il teorema di Bayes:
+Il modello generativo dice "se sono nello stato s, che osservazione mi aspetto?", cioè Q(o | s). All'agente però serve la domanda inversa non vedendo lo stato ma solo l'osservazione: "dato quello che ho osservato, in che stato sono?", cioè Q(s | o). Passare dall'una all'altra si chiama inversione del modello e si fa con il teorema di Bayes:
 
 $$Q(s_t \mid o, a) = \frac{Q(o \mid s_t, a)\; Q(s_t \mid a)}{Q(o \mid a)}$$
 
