@@ -99,4 +99,14 @@ Quando lo spazio degli stati diventa grande questo calcolo è intrattabile. Per 
 
 $$D_{KL}\big[q(s_t) \ \Vert\ Q(s_t \mid o, a)\big] = \mathbb{E}_q\left[\ln \frac{q(s_t)}{Q(s_t \mid o, a)}\right]$$
 
+Per la proprietà dei logaritmi, ln(a/b) = ln a − ln b, la frazione dentro il logaritmo si può spezzare in una differenza:
+
+$$D_{KL}\big[q(s_t) \;\Vert\; Q(s_t \mid o, a)\big] = \mathbb{E}_q\big[\ln q(s_t) - \ln Q(s_t \mid o, a)\big]$$
+
+La KL vale zero quando le due distribuzioni coincidono, cresce quando si allontanano e non è simmetrica: in generale D_KL[q ‖ Q] ≠ D_KL[Q ‖ q].
+
+Il primo termine, ln q(sₜ), non è un problema, perché q l'abbiamo scelta noi e la conosciamo. Il secondo termine, invece, contiene il posterior vero Q(sₜ | o, a), che per il teorema di Bayes ha al denominatore proprio l'evidenza Q(o | a): la quantità che abbiamo appena visto essere intrattabile. In altre parole, per minimizzare questa KL dovremmo già conoscere il posterior, che è proprio ciò che stiamo cercando di approssimare.
+
+Serve allora una quantità che si possa calcolare senza conoscere l'evidenza, ma che sia legata a questa divergenza in modo da poterla minimizzare indirettamente: la **Variational Free Energy (VFE)**.
+
 La KL vale zero quando le due distribuzioni coincidono, cresce quando si allontanano e non è simmetrica. Però contiene proprio il posterior che non sappiamo calcolare. Serve allora una quantità calcolabile che sia legata a questa divergenza: la VFE.
