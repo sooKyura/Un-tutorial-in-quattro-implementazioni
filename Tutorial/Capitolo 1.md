@@ -79,9 +79,17 @@ $$Q(s_t \mid o, a) = \frac{Q(o \mid s_t, a)\ Q(s_t \mid a)}{Q(o \mid a)}$$
 > A noi interessa Q(sₜ | o, a), cioè la credenza sullo stato dopo aver osservato. Per isolarla basta dividere entrambi i lati per Q(o | a), e si ottiene proprio la formula di Bayes.
 
 
-- Q(o | sₜ, a), likelihood: quanto bene lo stato spiega ciò che ho osservato;
-- Q(sₜ | a), prior predittivo: dove penso di essere in base alle azioni fatte, prima di guardare l'osservazione;
-- Q(o | a), evidenza: quanto era probabile l'osservazione considerando tutti gli stati in cui l'agente potrebbe trovarsi. Serve a normalizzare i punteggi likelihood × prior dei vari stati, cioè a trasformarli in probabilità che sommano a 1.
+I tre elementi della formula escono tutti dal modello generativo visto nella sezione 1.2:
+
+- **Q(o | sₜ, a), likelihood**: quanto bene lo stato spiega ciò che l'agente ha osservato. È direttamente uno dei pezzi del modello generativo (sezione 1.2). Per la proprietà di Markov l'osservazione dipende solo dallo stato, quindi le azioni non aggiungono informazione e si può scrivere semplicemente Q(o | sₜ).
+
+- **Q(sₜ | a), prior predittivo**: dove l'agente si aspetta di essere in base alle azioni fatte, prima di guardare l'osservazione. Si ottiene facendo avanzare di un passo la credenza dell'istante precedente con il modello di transizione:
+
+  $$Q(s_t \mid a) = \sum_{s_{t-1}} Q(s_t \mid s_{t-1}, a_{t-1})\; q(s_{t-1})$$
+
+  Per ogni stato in cui l'agente poteva trovarsi prima, si guarda dove lo porta l'azione compiuta e lo si pesa con quanto ci credeva. Al primo istante, quando non c'è ancora una credenza precedente, si usa il prior iniziale Q(s₀).
+
+- **Q(o | a), evidenza**: quanto era probabile l'osservazione considerando tutti gli stati in cui l'agente potrebbe trovarsi. Serve a normalizzare i punteggi likelihood × prior dei vari stati, cioè a trasformarli in probabilità che sommano a 1.
 
 
 Il problema è che l'evidenza richiede di sommare (o integrare) su tutti gli stati possibili:
