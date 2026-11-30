@@ -151,9 +151,13 @@ $$F = \underbrace{D_{KL}\big[q(s_t)\ \Vert\ Q(s_t \mid o, a)\big]}_{\text{errore
 >
 > $$\ln Q(o, s_t \mid a) = \ln Q(s_t \mid o, a) + \ln Q(o \mid a)$$
 >
-> Nella VFE, come nella KL, compare una differenza di logaritmi: ln q − ln Q. Il termine ln Q(o, sₜ | a) ha quindi il segno meno davanti e, avendolo scomposto in due pezzi, il meno passa a entrambi:
+> Partiamo dalla definizione della VFE:
 >
-> $$-\ln Q(o, s_t \mid a) = -\ln Q(s_t \mid o, a) - \ln Q(o \mid a)$$
+> $$F = \mathbb{E}_q\big[\ln q(s_t) - \ln Q(o, s_t \mid a)\big]$$
+>
+> e sostituiamo $\ln Q(o, s_t \mid a)$ con la sua scomposizione $\ln Q(s_t \mid o, a) + \ln Q(o \mid a)$:
+>
+> $$F = \mathbb{E}_q\big[\ln q(s_t) - \big(\ln Q(s_t \mid o, a) + \ln Q(o \mid a)\big)\big] = \mathbb{E}_q\big[\ln q(s_t) - \ln Q(s_t \mid o, a) - \ln Q(o \mid a)\big]$$
 >
 > Sostituendo nella definizione della VFE:
 >
