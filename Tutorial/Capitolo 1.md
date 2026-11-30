@@ -99,7 +99,7 @@ Quando lo spazio degli stati diventa grande questo calcolo è intrattabile. Per 
 
 $$D_{KL}\big[q(s_t) \ \Vert\ Q(s_t \mid o, a)\big] = \mathbb{E}_q\left[\ln \frac{q(s_t)}{Q(s_t \mid o, a)}\right]$$
 > [!NOTE]
-> Per la proprietà dei logaritmi, ln(a/b) = ln a − ln b, la frazione dentro il logaritmo si può spezzare in una differenza:
+> Per la proprietà dei logaritmi, $$\ln \frac{a}{b} = \ln a - \ln b$$, la frazione dentro il logaritmo si può spezzare in una differenza:
 >
 > $$D_{KL}\big[q(s_t) \\Vert\ Q(s_t \mid o, a)\big] = \mathbb{E}_q\big[\ln q(s_t) - \ln Q(s_t \mid o, a)\big]$$
 
