@@ -192,11 +192,21 @@ Minimizzare la VFE significa quindi **spiegare bene i dati cambiando idea il men
 
 #### Entropia – consistenza
 
-Senza scomporre la congiunta, basta separare i due termini della definizione:
+Per questa scomposizione serve prima un nuovo concetto: l'**entropia** di una distribuzione, che misura quanto è "diffusa":
 
-$$F = \underbrace{\mathbb{E}_q\big[\ln q(s_t)\big]}_{-\ \text{entropia}} \ -\ \underbrace{\mathbb{E}_q\big[\ln Q(o, s_t \mid a)\big]}_{\text{consistenza}}$$
+$$H[q] = -\mathbb{E}_q\big[\ln q(s_t)\big]$$
 
-- **Entropia** $H[q] = -\mathbb{E}_q[\ln q(s_t)]$: misura quanto la credenza è "diffusa". È alta quando l'agente distribuisce la probabilità su molti stati, bassa quando la concentra su uno solo. Nella VFE compare con il segno meno, quindi minimizzare F spinge ad **aumentare l'entropia**, cioè a **non sbilanciarsi più del necessario** e a non dare per certo ciò che i dati non dicono.
-- **Consistenza**: quanto gli stati in cui l'agente crede sono compatibili con il modello generativo e con l'osservazione ricevuta. Anche questa va **massimizzata**: spinge la credenza a **concentrarsi sugli stati che spiegano bene i dati**.
+Il segno meno ha lo stesso ruolo che aveva nella sorpresa: poiché q è una probabilità compresa tra 0 e 1, il suo logaritmo è negativo, e il meno rende l'entropia un numero positivo. L'entropia è alta quando l'agente distribuisce la probabilità su molti stati, bassa quando la concentra su uno solo.
+
+Ora guardiamo la definizione della VFE e separiamo i due termini:
+
+$$F = \mathbb{E}_q\big[\ln q(s_t)\big] - \mathbb{E}_q\big[\ln Q(o, s_t \mid a)\big]$$
+
+Il primo termine è proprio l'entropia senza il segno meno davanti, cioè $\mathbb{E}_q[\ln q(s_t)] = -H[q]$. Sostituendo:
+
+$$F = \underbrace{-H[q]}_{-\ \text{entropia}} \-\ \underbrace{\mathbb{E}_q\big[\ln Q(o, s_t \mid a)\big]}_{\text{consistenza}}$$
+
+- **Entropia**: compare con il segno meno, quindi minimizzare F spinge ad **aumentare l'entropia**, cioè a **non sbilanciarsi più del necessario** e a non dare per certo ciò che i dati non dicono.
+- **Consistenza**: quanto gli stati in cui l'agente crede sono compatibili con il modello generativo e con l'osservazione ricevuta. Anche questa compare con il segno meno, quindi va **massimizzata**: spinge la credenza a **concentrarsi sugli stati che spiegano bene i dati**.
 
 Le due spinte sono in tensione: l'entropia vuole una credenza aperta, la consistenza la vuole concentrata. Il minimo della VFE è il punto di equilibrio tra le due.
