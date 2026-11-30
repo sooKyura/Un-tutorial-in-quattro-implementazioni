@@ -85,7 +85,7 @@ I tre elementi della formula escono tutti dal modello generativo visto nella sez
 
 - **Q(sₜ | a), prior predittivo**: dove l'agente si aspetta di essere in base alle azioni fatte, prima di guardare l'osservazione. Si ottiene facendo avanzare di un passo la credenza dell'istante precedente con il modello di transizione:
 
-  $$Q(s_t \mid a) = \sum_{s_{t-1}} Q(s_t \mid s_{t-1}, a_{t-1})\; q(s_{t-1})$$
+  $$Q(s_t \mid a) = \sum_{s_{t-1}} Q(s_t \mid s_{t-1}, a_{t-1})\ q(s_{t-1})$$
 
   Per ogni stato in cui l'agente poteva trovarsi prima, si guarda dove lo porta l'azione compiuta e lo si pesa con quanto ci credeva. Al primo istante, quando non c'è ancora una credenza precedente, si usa il prior iniziale Q(s₀).
 
