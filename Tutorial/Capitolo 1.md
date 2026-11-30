@@ -165,8 +165,12 @@ $$F = \underbrace{D_{KL}\big[q(s_t)\ \Vert\ Q(s_t \mid o, a)\big]}_{\text{errore
 >
 > L'ultimo termine, $\ln Q(o \mid a)$, non dipende dallo stato, quindi la media non lo cambia e può uscire dalla parentesi. Quello che resta dentro è esattamente la KL tra la credenza e il posterior vero.
 
-Questa forma dice due cose importanti:
+Questa forma ci dice due cose importanti.
 
-- La sorpresa non dipende da q. Quindi, se abbassiamo F modificando q, abbassiamo l'errore di approssimazione: minimizzare la VFE avvicina la credenza al posterior vero, senza mai calcolare l'evidenza;
+**1. Minimizzare la VFE avvicina la credenza al posterior vero.** Una volta arrivata l'osservazione, la sorpresa $-\ln Q(o \mid a)$ è un numero fisso: dipende dall'osservazione e dal modello, ma **non dalla credenza q**. Quando l'agente modifica q per abbassare F, l'unico termine che può scendere è quindi l'errore di approssimazione. Abbassare la VFE equivale ad avvicinare q al posterior vero, e lo si può fare **senza mai calcolare l'evidenza**. Nel caso migliore l'errore si annulla, q coincide con il posterior vero e la VFE è uguale alla sorpresa.
 
-- Poiché la KL è sempre ≥ 0, la VFE è un limite superiore della sorpresa. Minimizzarla significa anche rendere le osservazioni meno sorprendenti per il modello. Il suo negativo è noto nel machine learning come ELBO (Evidence Lower Bound).
+**2. La VFE è un limite superiore della sorpresa.** L'errore di approssimazione è una KL, quindi non è mai negativo. Ne segue che la VFE è sempre maggiore o uguale alla sorpresa:
+
+$$F \;\geq\; -\ln Q(o \mid a)$$
+
+La VFE fa quindi da "tetto" alla sorpresa: se la VFE è bassa, anche la sorpresa lo è. Nel machine learning la stessa relazione si scrive cambiando segno, $-F \leq \ln Q(o \mid a)$, e la quantità $-F$ prende il nome di **ELBO** (*Evidence Lower Bound*), perché fa da "pavimento" al logaritmo dell'evidenza.
