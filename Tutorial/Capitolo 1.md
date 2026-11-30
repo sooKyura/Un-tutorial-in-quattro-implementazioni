@@ -91,7 +91,6 @@ I tre elementi della formula escono tutti dal modello generativo visto nella sez
 
 - **Q(o | a), evidenza**: quanto era probabile l'osservazione considerando tutti gli stati in cui l'agente potrebbe trovarsi. Serve a normalizzare i punteggi likelihood × prior dei vari stati, cioè a trasformarli in probabilità che sommano a 1.
 
-
 Il problema è che l'evidenza richiede di sommare (o integrare) su tutti gli stati possibili:
 
 $$Q(o \mid a) = \sum_{s_t} Q(o \mid s_t, a)\, Q(s_t \mid a)$$
