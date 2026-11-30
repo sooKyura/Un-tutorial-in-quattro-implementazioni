@@ -68,6 +68,7 @@ Da dove viene questa formula. Il teorema di Bayes non è un oggetto nuovo: si ot
 
 $$Q(o, s_t \mid a) = Q(o \mid s_t) \cdot Q(s_t \mid a)$$
 
+La stessa probabilità congiunta si può scrivere anche "al contrario", partendo dall'osservazione: Q(o, sₜ | a) = Q(sₜ | o, a) · Q(o | a). Uguagliando le due scritture e dividendo per Q(o | a) si ritrova proprio la formula di Bayes scritta sopra.
 
 
 
