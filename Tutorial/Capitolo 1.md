@@ -81,7 +81,6 @@ Uguagliando le due scritture e dividendo per Q(o | a) si ritrova proprio la form
 
 
 
-
 Il problema è che l'evidenza richiede di sommare (o integrare) su tutti gli stati possibili:
 
 $$Q(o \mid a) = \sum_{s_t} Q(o \mid s_t, a)\, Q(s_t \mid a)$$
