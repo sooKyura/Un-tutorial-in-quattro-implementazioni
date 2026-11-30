@@ -20,7 +20,7 @@ Come mostrato in [Figura 1.1](#figura-11), il ciclo si compone di quattro passi:
 
 1. Osservazione: il mondo (processo generativo) produce dati rumorosi o incompleti, che l'agente interpreta attraverso il proprio modello generativo ([sezione 1.2](#12-processo-generativo-e-modello-generativo));
 2. Inferenza: aggiorna la sua credenza su quale sia lo stato nascosto del mondo ([sezioni 1.3](#13-inferenza-dalla-likelihood-alla-credenza) e [1.4](#14-variational-free-energy-vfe));
-3. EFE: per ogni azione possibile valuta quanta informazione otterrebbe e quanto si avvicinerebbe ai suoi obiettivi (sezione 1.5);
+3. EFE: per ogni azione possibile valuta quanta informazione otterrebbe e quanto si avvicinerebbe ai suoi obiettivi ([sezione 1.5](#15-expected-free-energy-efe)); 
 4. Azione: esegue l'azione migliore, che cambia il mondo e quindi la prossima osservazione (sezione 1.6).
 
 Nelle sezioni seguenti analizzeremo i quattro passi uno alla volta, introducendo man mano i concetti necessari per capirli
@@ -222,4 +222,8 @@ La VFE non richiede di considerare tutta la storia. Grazie alla fattorizzazione 
 $$F_t = D_{KL}\big[q(s_t) \;\Vert\; Q(s_t \mid a_{t-1})\big] - \mathbb{E}_q\big[\ln Q(o_t \mid s_t)\big]$$
 
 Questo è anche ciò che rende possibile il passo successivo: se la VFE si può valutare in un singolo istante, si può valutare anche in istanti futuri e ipotetici.
+
+---
+
+### 1.5 Expected Free Energy (EFE)
 
