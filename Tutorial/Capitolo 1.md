@@ -143,7 +143,7 @@ Con qualche passaggio algebrico si ottiene:
 $$F = \underbrace{D_{KL}\big[q(s_t)\ \Vert\ Q(s_t \mid o, a)\big]}_{\text{errore di approssimazione} \ \geq\ 0}\ \underbrace{-\ \ln Q(o \mid a)}_{\text{sorpresa}}$$
 
 > [!NOTE]
-> **Da dove viene questa forma.** Per la regola del prodotto, la congiunta si può scrivere partendo dall'osservazione:
+> **Da dove viene questa forma.** Per la regola del prodotto (vista nella sezione 1.3), la congiunta si può scrivere partendo dall'osservazione:
 >
 > $$Q(o, s_t \mid a) = Q(s_t \mid o, a) \cdot Q(o \mid a)$$
 >
@@ -151,11 +151,15 @@ $$F = \underbrace{D_{KL}\big[q(s_t)\ \Vert\ Q(s_t \mid o, a)\big]}_{\text{errore
 >
 > $$\ln Q(o, s_t \mid a) = \ln Q(s_t \mid o, a) + \ln Q(o \mid a)$$
 >
+> Nella definizione della VFE questo termine compare con il segno **meno** davanti. Il meno vale per tutta la somma, quindi cambia segno a entrambi i pezzi:
+>
+> $$-\ln Q(o, s_t \mid a) = -\big(\ln Q(s_t \mid o, a) + \ln Q(o \mid a)\big) = -\ln Q(s_t \mid o, a) - \ln Q(o \mid a)$$
+>
 > Sostituendo nella definizione della VFE:
 >
 > $$F = \mathbb{E}_q\big[\ln q(s_t) - \ln Q(s_t \mid o, a) - \ln Q(o \mid a)\big]$$
 >
-> L'ultimo termine, $\ln Q(o \mid a)$, non dipende dallo stato, quindi la media non lo cambia e può uscire dalla parentesi. Quello che resta dentro è esattamente la KL tra la credenza e il posterior vero:
+> L'ultimo termine, $\ln Q(o \mid a)$, non dipende dallo stato, quindi la media non lo cambia e può uscire dalla parentesi. Quello che resta dentro è esattamente la KL tra la credenza e il posterior vero.
 
 Questa forma dice due cose importanti:
 
