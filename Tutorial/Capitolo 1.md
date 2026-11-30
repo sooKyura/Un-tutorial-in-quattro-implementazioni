@@ -124,6 +124,22 @@ Serve allora una quantità che si possa calcolare senza conoscere l'evidenza, ma
 
 # 1.4 Variational Free Energy (VFE)
 
+La **Variational Free Energy (VFE)** è la quantità che permette di aggirare il problema dell'evidenza. È una funzione della credenza q(sₜ): dato un modello generativo e un'osservazione, restituisce un numero che dice **quanto bene quella credenza spiega ciò che l'agente ha osservato**. Più la VFE è bassa, migliore è la credenza.
+
+La sua caratteristica fondamentale è che, a differenza della KL vista sopra, **si può calcolare**. Per farlo non serve né il posterior vero né l'evidenza: basta la distribuzione congiunta Q(o, sₜ | a), cioè il prodotto likelihood × prior predittivo, che il modello generativo fornisce direttamente (sezione 1.2). La definizione è:
+
+$$F = \mathbb{E}_q\big[\ln q(s_t) - \ln Q(o, s_t \mid a)\big]$$
+
+dove la media $\mathbb{E}_q$ è fatta rispetto alla credenza q, cioè ogni stato pesa in base a quanto l'agente ci crede. Dentro la media compaiono solo due cose:
+
+- **q(sₜ)**: la credenza dell'agente, che conosciamo perché l'abbiamo scelta noi;
+- **Q(o, sₜ | a)**: il modello generativo valutato sull'osservazione reale, che conosciamo perché è il modello dell'agente.
+
+Il nome viene dalla fisica statistica, dove la "free energy" ha una struttura matematica identica. Per i nostri scopi basta ricordare che è un numero da **minimizzare**: l'agente aggiorna la propria credenza q in modo da rendere la VFE il più piccola possibile.
+
+Resta da capire perché minimizzare proprio questa quantità sia la cosa giusta. Lo si vede riscrivendola in un'altra forma.
+
+
 La VFE si definisce usando solo la congiunta Q(o, s), cioè likelihood per prior, che il modello generativo fornisce:
 
 $$F = \mathbb{E}_q\big[\ln q(s_t) - \ln Q(o, s_t \mid a)\big]$$
