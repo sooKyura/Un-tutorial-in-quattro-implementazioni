@@ -95,7 +95,7 @@ Il problema è che l'evidenza richiede di sommare (o integrare) su tutti gli sta
 
 $$Q(o \mid a) = \sum_{s_t} Q(o \mid s_t, a)\, Q(s_t \mid a)$$
 
-Quando lo spazio degli stati diventa grande questo calcolo è intrattabile. Per questo si introduce una distribuzione variazionale q(sₜ), più semplice (per esempio gaussiana o categorica), che fa da credenza dell'agente e approssima il posterior vero. L'obiettivo sarebbe rendere q il più vicina possibile al posterior, cioè minimizzare la divergenza di Kullback-Leibler:
+Quando lo spazio degli stati diventa grande questo calcolo è intrattabile. Per questo si introduce una distribuzione variazionale q(sₜ), più semplice (per esempio gaussiana o categorica), che fa da credenza dell'agente e approssima il posterior vero. L'obiettivo sarebbe rendere q il più vicina possibile al posterior Q, cioè minimizzare la divergenza di Kullback-Leibler:
 
 $$D_{KL}\big(q(s_t) \,\|\, Q(s_t \mid o, a)\big) = \mathbb{E}_q\!\left[\ln \frac{q(s_t)}{Q(s_t \mid o, a)}\right]$$
 
