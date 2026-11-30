@@ -113,8 +113,6 @@ $$D_{KL}\big[q \;\Vert\; Q\big] \neq D_{KL}\big[Q \;\Vert\; q\big]$$
 
 Il motivo si vede dalla formula: la media $\mathbb{E}_q$ è calcolata usando q, cioè gli stati vengono "pesati" in base a quanto ci crede q. Se si scambiano le due distribuzioni, i pesi li dà Q, e quindi si misura una cosa diversa. Per questo la KL non è una vera "distanza", ma una **divergenza**.
 
-Nel nostro caso usiamo $D_{KL}[q \;\Vert\; Q]$, con q al primo posto, perché la media viene fatta rispetto a q, la distribuzione che abbiamo scelto noi e che sappiamo gestire.
-
 Il primo termine, ln q(sₜ), non è un problema, perché q l'abbiamo scelta noi e la conosciamo. Il secondo termine, invece, contiene il posterior vero Q(sₜ | o, a), che per il teorema di Bayes ha al denominatore proprio l'evidenza Q(o | a): la quantità che abbiamo appena visto essere intrattabile. In altre parole, per minimizzare questa KL dovremmo già conoscere il posterior, che è proprio ciò che stiamo cercando di approssimare.
 
 Serve allora una quantità che si possa calcolare senza conoscere l'evidenza, ma che sia legata a questa divergenza in modo da poterla minimizzare indirettamente: la **Variational Free Energy (VFE)**.
