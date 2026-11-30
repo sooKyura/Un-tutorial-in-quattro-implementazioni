@@ -130,20 +130,14 @@ La sua caratteristica fondamentale è che, a differenza della KL vista sopra, **
 
 $$F = \mathbb{E}_q\big[\ln q(s_t) - \ln Q(o, s_t \mid a)\big]$$
 
-dove la media $\mathbb{E}_q$ è fatta rispetto alla credenza q, cioè ogni stato pesa in base a quanto l'agente ci crede. Dentro la media compaiono solo due cose:
+Dove la media $\mathbb{E}_q$ è fatta rispetto alla credenza q, cioè ogni stato pesa in base a quanto l'agente ci crede. Dentro la media compaiono solo due cose:
 
 - **q(sₜ)**: la credenza dell'agente, che conosciamo perché l'abbiamo scelta noi;
 - **Q(o, sₜ | a)**: il modello generativo valutato sull'osservazione reale, che conosciamo perché è il modello dell'agente.
 
-Il nome viene dalla fisica statistica, dove la "free energy" ha una struttura matematica identica. Per i nostri scopi basta ricordare che è un numero da **minimizzare**: l'agente aggiorna la propria credenza q in modo da rendere la VFE il più piccola possibile.
+Questa è una quantità da **minimizzare**: a ogni istante l'agente aggiorna la propria credenza q in modo da rendere la VFE il più bassa possibile.
 
-Resta da capire perché minimizzare proprio questa quantità sia la cosa giusta. Lo si vede riscrivendola in un'altra forma.
-
-
-La VFE si definisce usando solo la congiunta Q(o, s), cioè likelihood per prior, che il modello generativo fornisce:
-
-$$F = \mathbb{E}_q\big[\ln q(s_t) - \ln Q(o, s_t \mid a)\big]$$
-
+Ma perché proprio questa quantità? A prima vista la definizione non sembra avere nulla a che fare con la KL che volevamo minimizzare. Il collegamento diventa evidente riscrivendo la VFE in una forma equivalente, come vediamo di seguito.
 Con qualche passaggio algebrico si ottiene:
 
 $$F = \underbrace{D_{KL}\big(q(s_t) \,\|\, Q(s_t \mid o, a)\big)}_{\text{errore di approssimazione} \;\geq\; 0} \;\; \underbrace{-\, \ln Q(o \mid a)}_{\text{sorpresa}}$$
