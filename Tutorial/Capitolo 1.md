@@ -123,3 +123,16 @@ Serve allora una quantità che si possa calcolare senza conoscere l'evidenza, ma
 ---
 
 # 1.4 Variational Free Energy (VFE)
+
+La VFE si definisce usando solo la congiunta Q(o, s), cioè likelihood per prior, che il modello generativo fornisce:
+
+$$F = \mathbb{E}_q\big[\ln q(s_t) - \ln Q(o, s_t \mid a)\big]$$
+
+Con qualche passaggio algebrico si ottiene:
+
+$$F = \underbrace{D_{KL}\big(q(s_t) \,\|\, Q(s_t \mid o, a)\big)}_{\text{errore di approssimazione} \;\geq\; 0} \;\; \underbrace{-\, \ln Q(o \mid a)}_{\text{sorpresa}}$$
+
+Questa forma dice due cose importanti:
+
+la sorpresa non dipende da q. Quindi, se abbassiamo F modificando q, abbassiamo l'errore di approssimazione: minimizzare la VFE avvicina la credenza al posterior vero, senza mai calcolare l'evidenza;
+poiché la KL è sempre ≥ 0, la VFE è un limite superiore della sorpresa. Minimizzarla significa anche rendere le osservazioni meno sorprendenti per il modello. Il suo negativo è noto nel machine learning come ELBO (Evidence Lower Bound).
