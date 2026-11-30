@@ -13,7 +13,7 @@ Il modo più semplice di costruire un agente è fargli decidere con regole fissa
 
 L'Active Inference affronta entrambi i problemi. L'agente mantiene una credenza probabilistica sullo stato del mondo e sceglie le azioni con un unico criterio, che tiene conto sia dell'informazione sia degli obiettivi. A ogni istante t l'agente ripete questo ciclo:
 
-![ciclo_active_inference](./Tutorial/Image/ciclo_active_inference.png)
+![ciclo_active_inference](./Image/ciclo_active_inference.png)
 
 ---
 
