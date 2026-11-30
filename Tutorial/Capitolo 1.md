@@ -236,6 +236,7 @@ $$G(a) \approx \mathbb{E}_{Q(o, s \mid a)}\big[\ln q(s \mid a) - \ln Q(o, s \mid
 Le preferenze: P(o | C). Per sopravvivere un agente deve restare in un insieme di stati "vitali", come un organismo che mantiene la temperatura vicina ai 37 °C. Questo si formalizza con una distribuzione di osservazioni preferite P(o | C), dove C indica la condizione "l'agente sta funzionando". Invece di definire ricompense a mano, come nel reinforcement learning, si codifica l'obiettivo come le osservazioni che l'agente vuole ricevere. Questo si chiama auto-evidenziazione. Sostituendo le preferenze al modello delle osservazioni si arriva alla forma finale:
 
 $$G(a) = -\underbrace{\mathbb{E}_{Q(o \mid a)}\Big[D_{KL}\big(Q(s \mid o, a) \,\|\, q(s \mid a)\big)\Big]}_{\text{valore epistemico (information gain)}} \;-\; \underbrace{\mathbb{E}_{Q(o \mid a)}\big[\ln P(o \mid C)\big]}_{\text{valore pragmatico}}$$
+
 Valore epistemico: quanto l'agente si aspetta che le osservazioni future gli facciano cambiare idea, cioè quanta informazione guadagnerà. È alto per le azioni che riducono l'incertezza ed è ciò che produce la curiosità dell'agente.
 Valore pragmatico: quanto le osservazioni future attese sono compatibili con le preferenze. È alto per le azioni che portano l'agente verso gli stati desiderati.
 
