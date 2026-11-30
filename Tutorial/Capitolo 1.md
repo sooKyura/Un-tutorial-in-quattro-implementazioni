@@ -97,9 +97,16 @@ $$Q(s_t \mid a) = \sum_{s_{t-1}} Q(s_t \mid s_{t-1}, a_{t-1}) \; q(s_{t-1})$$
 
 In parole: per ogni stato in cui l'agente poteva trovarsi prima, si chiede *"se ero lì e ho fatto questa azione, con che probabilità sono finito in sₜ?"*, e pesa la risposta con quanto credeva di essere davvero in quello stato. Sommando su tutti gli stati precedenti si ottiene la previsione.
 
-*Esempio.* L'agente credeva di essere in stato normale con probabilità 0.8 e anomalo con 0.2. Secondo il modello di transizione, da normale si resta normali il 90% delle volte, mentre da anomalo si resta anomali il 70% delle volte. La probabilità di essere **anomalo adesso** è:
+*Esempio.* L'agente credeva di essere in stato normale con probabilità 0.8 e anomalo con 0.2. Il modello di transizione dice che:
 
-$$Q(\text{anomalo}) = \underbrace{0.1 \cdot 0.8}_{\text{da normale}} + \underbrace{0.7 \cdot 0.2}_{\text{da anomalo}} = 0.08 + 0.14 = 0.22$$
+- da **normale** si passa ad **anomalo** con probabilità 0.1;
+- da **anomalo** si resta **anomalo** con probabilità 0.7.
+
+La probabilità di essere anomalo adesso somma i due modi per arrivarci:
+
+$$Q(\text{anomalo}) = \underbrace{0.1 \cdot 0.8}_{\text{ero normale}} + \underbrace{0.7 \cdot 0.2}_{\text{ero anomalo}} = 0.08 + 0.14 = 0.22$$
+
+Il prior predittivo è quindi 0.22 per anomalo e, di conseguenza, 0.78 per normale.
 
 Al primo istante, quando non c'è ancora una credenza precedente, si usa direttamente il prior iniziale Q(s₀).
 
