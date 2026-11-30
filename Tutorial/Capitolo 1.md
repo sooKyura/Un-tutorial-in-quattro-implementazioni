@@ -18,13 +18,18 @@ L'Active Inference affronta entrambi i problemi. L'agente mantiene una credenza 
 
 Come mostrato in [Figura 1.1](#figura-11), il ciclo si compone di quattro passi:
 
-1. Osservazione: il mondo (processo generativo) produce dati rumorosi o incompleti, che l'agente interpreta attraverso il proprio modello generativo (sezione 1.2).
-2. Inferenza: aggiorna la sua credenza su quale sia lo stato nascosto del mondo (sezioni 1.3 e 1.4).
-3. EFE: per ogni azione possibile valuta quanta informazione otterrebbe e quanto si avvicinerebbe ai suoi obiettivi (sezione 1.5).
+1. Osservazione: il mondo (processo generativo) produce dati rumorosi o incompleti, che l'agente interpreta attraverso il proprio modello generativo (sezione 1.2);
+2. Inferenza: aggiorna la sua credenza su quale sia lo stato nascosto del mondo (sezioni 1.3 e 1.4);
+3. EFE: per ogni azione possibile valuta quanta informazione otterrebbe e quanto si avvicinerebbe ai suoi obiettivi (sezione 1.5);
 4. Azione: esegue l'azione migliore, che cambia il mondo e quindi la prossima osservazione (sezione 1.6).
 
 Nelle sezioni seguenti analizzeremo i quattro passi uno alla volta, introducendo man mano i concetti necessari per capirli
 
 ---
 
+# 1.2 Processo generativo e modello generativo
 
+Bisogna distinguere due oggetti:
+
+- Il processo generativo P è il mondo reale, cioè ciò che produce davvero gli stati e le osservazioni. L'agente non vi ha accesso diretto;
+- Il modello generativo Q è la rappresentazione interna che l'agente ha del mondo, cioè la sua ipotesi su come funziona. Ha una struttura che rispecchia quella del processo, ma è soggettivo: può essere sbagliato e va migliorato con l'esperienza.
