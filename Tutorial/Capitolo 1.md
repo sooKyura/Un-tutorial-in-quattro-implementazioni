@@ -84,19 +84,15 @@ I tre elementi della formula escono tutti dal modello generativo visto nella sez
 - **Q(o | sₜ, a), likelihood**: quanto bene lo stato spiega ciò che l'agente ha osservato. È direttamente uno dei pezzi del modello generativo. Per la proprietà di Markov l'osservazione dipende solo dallo stato, quindi le azioni non aggiungono informazione e si può scrivere semplicemente Q(o | sₜ).
 
 - **Q(sₜ | a), prior predittivo**: dove l'agente si aspetta di essere adesso, in base a ciò che credeva prima e all'azione che ha compiuto, *prima* di guardare la nuova osservazione.
-
-  **Come si calcola il prior predittivo.** L'agente prende la credenza che aveva all'istante precedente, q(sₜ₋₁), e la "fa avanzare" di un passo usando il modello di transizione:
-
-  $$Q(s_t \mid a) = \sum_{s_{t-1}} Q(s_t \mid s_{t-1}, a_{t-1}) \; q(s_{t-1})$$
-
-  In parole: per ogni stato in cui l'agente poteva trovarsi prima, si chiede *"se ero lì e ho fatto questa azione, con che probabilità sono finito in sₜ?"*, e pesa la risposta con quanto credeva di essere davvero in quello stato. Sommando su   tutti gli stati precedenti si ottiene la previsione.
-
-  Per ogni stato in cui l'agente poteva trovarsi prima, si guarda dove lo porta l'azione compiuta e lo si pesa con quanto ci credeva. Al primo istante, quando non c'è ancora una credenza precedente, si usa il prior iniziale Q(s₀).
+  > [!NOTE]
+  > **Come si calcola il prior predittivo.** L'agente prende la credenza che aveva all'istante precedente, q(sₜ₋₁), e la "fa avanzare" di un passo usando il modello di transizione:
+  >
+  > $$Q(s_t \mid a) = \sum_{s_{t-1}} Q(s_t \mid s_{t-1}, a_{t-1}) \; q(s_{t-1})$$
+  > 
+  > In parole: per ogni stato in cui l'agente poteva trovarsi prima, si chiede *"se ero lì e ho fatto questa azione, con che probabilità sono finito in sₜ ?"*, e pesa la risposta con quanto credeva di essere davvero in quello stato. Sommando
+  > su tutti gli stati precedenti si ottiene la previsione. Al primo istante, quando non c'è ancora una credenza precedente, si usa il prior iniziale Q(s₀).
 
 - **Q(o | a), evidenza**: quanto era probabile l'osservazione considerando tutti gli stati in cui l'agente potrebbe trovarsi. Serve a normalizzare i punteggi likelihood × prior dei vari stati, cioè a trasformarli in probabilità che sommano a 1.
-
- 
-Al primo istante, quando non c'è ancora una credenza precedente, si usa direttamente il prior iniziale Q(s₀).
 
 Il problema è che l'evidenza richiede di sommare (o integrare) su tutti gli stati possibili:
 
