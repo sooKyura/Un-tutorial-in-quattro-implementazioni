@@ -19,7 +19,7 @@ L'Active Inference affronta entrambi i problemi. L'agente mantiene una credenza 
 Come mostrato in [Figura 1.1](#figura-11), il ciclo si compone di quattro passi:
 
 1. Osservazione: il mondo (processo generativo) produce dati rumorosi o incompleti, che l'agente interpreta attraverso il proprio modello generativo ([sezione 1.2](#12-processo-generativo-e-modello-generativo));
-2. Inferenza: aggiorna la sua credenza su quale sia lo stato nascosto del mondo (sezioni 1.3 e 1.4);
+2. Inferenza: aggiorna la sua credenza su quale sia lo stato nascosto del mondo ([sezioni 1.3](#13-inferenza-dalla-likelihood-alla-credenza) e [1.4](#14-titolo-della-sezione-14));
 3. EFE: per ogni azione possibile valuta quanta informazione otterrebbe e quanto si avvicinerebbe ai suoi obiettivi (sezione 1.5);
 4. Azione: esegue l'azione migliore, che cambia il mondo e quindi la prossima osservazione (sezione 1.6).
 
@@ -55,3 +55,8 @@ Moltiplicando questi tre pezzi si ottiene il modello generativo completo, cioè 
 I tre pezzi visti finora descrivono come funziona il mondo secondo l'agente. Per agire, però, all'agente serve anche sapere cosa vuole ottenere. Per questo al modello si aggiunge la distribuzione P(o | C), dove C indica la condizione "l'agente sta funzionando". Questa distribuzione non descrive il mondo, ma quali osservazioni l'agente deve ricevere per restare in vita, cioè in uno stato stabile: per esempio, un organismo deve mantenere la temperatura corporea vicina ai 37 °C. Per questo P(o | C) rappresenta anche le preferenze dell'agente, cioè le osservazioni che desidera. Nonostante la lettera P, questa distribuzione appartiene all'agente e non al mondo reale: si indica così per convenzione, perché non descrive come l'agente crede che sia il mondo, ma come vorrebbe che fosse. La vedremo nel dettaglio nella sezione 1.5.
 
 Grazie alla proprietà di Markov, quindi, tutto ciò che l'agente deve fare a ogni istante è mantenere aggiornata la propria credenza sullo stato attuale. Come si costruisce questa credenza a partire dalle osservazioni è proprio il tema della prossima sezione.
+
+---
+
+# 1.3 Inferenza: dalla likelihood alla credenza
+
