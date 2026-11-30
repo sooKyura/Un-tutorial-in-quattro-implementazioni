@@ -134,5 +134,6 @@ $$F = \underbrace{D_{KL}\big(q(s_t) \,\|\, Q(s_t \mid o, a)\big)}_{\text{errore 
 
 Questa forma dice due cose importanti:
 
-la sorpresa non dipende da q. Quindi, se abbassiamo F modificando q, abbassiamo l'errore di approssimazione: minimizzare la VFE avvicina la credenza al posterior vero, senza mai calcolare l'evidenza;
-poiché la KL è sempre ≥ 0, la VFE è un limite superiore della sorpresa. Minimizzarla significa anche rendere le osservazioni meno sorprendenti per il modello. Il suo negativo è noto nel machine learning come ELBO (Evidence Lower Bound).
+- La sorpresa non dipende da q. Quindi, se abbassiamo F modificando q, abbassiamo l'errore di approssimazione: minimizzare la VFE avvicina la credenza al posterior vero, senza mai calcolare l'evidenza;
+
+- Poiché la KL è sempre ≥ 0, la VFE è un limite superiore della sorpresa. Minimizzarla significa anche rendere le osservazioni meno sorprendenti per il modello. Il suo negativo è noto nel machine learning come ELBO (Evidence Lower Bound).
