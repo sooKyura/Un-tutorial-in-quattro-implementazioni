@@ -140,7 +140,7 @@ Questa è una quantità da **minimizzare**: a ogni istante l'agente aggiorna la 
 Ma perché proprio questa quantità? A prima vista la definizione non sembra avere nulla a che fare con la KL che volevamo minimizzare. Il collegamento diventa evidente riscrivendo la VFE in una forma equivalente, come vediamo di seguito.
 Con qualche passaggio algebrico si ottiene:
 
-$$F = \underbrace{D_{KL}\big[q(s_t) \\Vert\ Q(s_t \mid o, a)\big]}_{\text{errore di approssimazione} \ \geq\; 0} \;\; \underbrace{-\, \ln Q(o \mid a)}_{\text{sorpresa}}$$
+$$F = \underbrace{D_{KL}\big[q(s_t)\ \Vert\ Q(s_t \mid o, a)\big]}_{\text{errore di approssimazione} \ \geq\; 0} \;\; \underbrace{-\, \ln Q(o \mid a)}_{\text{sorpresa}}$$
 
 Questa forma dice due cose importanti:
 
