@@ -175,9 +175,6 @@ $$F \ \geq\ -\ln Q(o \mid a)$$
 
 La VFE fa quindi da "tetto" alla sorpresa: se la VFE è bassa, anche la sorpresa lo è. Nel machine learning la stessa relazione si scrive cambiando segno, $-F \leq \ln Q(o \mid a)$, e la quantità $-F$ prende il nome di **ELBO** (*Evidence Lower Bound*), perché fa da "pavimento" al logaritmo dell'evidenza.
 
-Decomposizione complessità – accuratezza. La forma più utile nella pratica è:
-
-$$F = \underbrace{D_{KL}\big(q(s_t) \,\|\, Q(s_t \mid a)\big)}_{\text{complessità}} \;-\; \underbrace{\mathbb{E}_q\big[\ln Q(o \mid s_t)\big]}_{\text{accuratezza}}$$
 
 ### Decomposizione complessità – accuratezza
 
