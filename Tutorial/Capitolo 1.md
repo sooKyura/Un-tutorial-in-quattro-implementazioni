@@ -227,9 +227,11 @@ Questo è anche ciò che rende possibile il passo successivo: se la VFE si può 
 
 ### 1.5 Expected Free Energy (EFE)
 
-Finora l'agente ha usato la VFE in modo retrospettivo, per spiegare ciò che è già successo. Ma un agente non si limita a osservare: con le sue azioni può influenzare le osservazioni future. L'idea dell'Active Inference è scegliere le azioni che minimizzano la free energy nel futuro. Questa VFE futura e attesa si chiama Expected Free Energy.
+Finora l'agente ha usato la VFE in modo **retrospettivo**: arriva un'osservazione e l'agente aggiorna la credenza per spiegarla nel modo migliore. Ma un agente non si limita a osservare passivamente: con le sue azioni può influenzare quali osservazioni riceverà in futuro. Questo apre una domanda nuova: *quale azione conviene compiere adesso?*
 
-Per una sequenza di azioni future a, l'EFE è una media della VFE sulle osservazioni e sugli stati futuri che il modello prevede:
+L'idea dell'Active Inference è usare lo stesso strumento anche in avanti: scegliere le azioni che porteranno a una free energy bassa **nel futuro**. Il problema è che le osservazioni future non sono ancora arrivate, quindi la VFE non si può calcolare direttamente. L'agente può però usare il suo modello generativo per **prevedere** quali stati e osservazioni seguiranno a ciascuna azione e calcolare la VFE **in media** su tutte queste possibilità. Questa VFE futura e attesa si chiama **Expected Free Energy (EFE)** e si indica con G.
+
+Per un'azione (o una sequenza di azioni) a, l'EFE è:
 
 $$G(a) \approx \mathbb{E}_{Q(o, s \mid a)}\big[\ln q(s \mid a) - \ln Q(o, s \mid a)\big]$$
 
@@ -248,13 +250,7 @@ Entrambi i termini hanno il segno meno davanti, quindi minimizzare l'EFE signifi
 
 ### 1.5.1 Dal passato al futuro
 
-Finora l'agente ha usato la VFE in modo **retrospettivo**: arriva un'osservazione e l'agente aggiorna la credenza per spiegarla nel modo migliore. Ma un agente non si limita a osservare passivamente: con le sue azioni può influenzare quali osservazioni riceverà in futuro. Questo apre una domanda nuova: *quale azione conviene compiere adesso?*
 
-L'idea dell'Active Inference è usare lo stesso strumento anche in avanti: scegliere le azioni che porteranno a una free energy bassa **nel futuro**. Il problema è che le osservazioni future non sono ancora arrivate, quindi la VFE non si può calcolare direttamente. L'agente può però usare il suo modello generativo per **prevedere** quali stati e osservazioni seguiranno a ciascuna azione e calcolare la VFE **in media** su tutte queste possibilità. Questa VFE futura e attesa si chiama **Expected Free Energy (EFE)** e si indica con G.
-
-Per un'azione (o una sequenza di azioni) a, l'EFE è:
-
-$$G(a) \approx \mathbb{E}_{Q(o, s \mid a)}\big[\ln q(s \mid a) - \ln Q(o, s \mid a)\big]$$
 
 La struttura è la stessa della VFE, con due differenze:
 
