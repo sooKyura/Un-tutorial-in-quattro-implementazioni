@@ -315,6 +315,12 @@ I valori di G(a) sono numeri qualsiasi: possono essere positivi o negativi e non
 
 $$P(a) = \sigma\big(-\gamma\ G(a)\big) = \frac{e^{-\gamma\ G(a)}}{\sum_{a'} e^{-\gamma\, G(a')}}$$
 
+Questa formula fa tre cose:
+
+- il **segno meno** davanti a G(a) serve perché l'EFE va *minimizzata*: un'azione con G basso deve ricevere una probabilità *alta*;
+- l'**esponenziale** rende tutti i valori positivi;
+- la **divisione per la somma** li normalizza, così le probabilità di tutte le azioni sommano a 1. È lo stesso principio della normalizzazione vista con l'evidenza nella sezione 1.3.
+
 
 Poi sceglie l'azione più probabile, cioè quella con EFE minima. Più γ è alto, più la scelta è decisa. L'azione viene eseguita, il mondo cambia, arriva una nuova osservazione e il ciclo ricomincia.
 
