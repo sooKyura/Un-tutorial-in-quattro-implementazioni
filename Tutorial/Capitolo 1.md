@@ -497,6 +497,10 @@ I metodi sono presentati in ordine di difficoltà di implementazione crescente:
 > [!TIP]
 > **Per approfondire.** Questo capitolo non ha la pretesa di essere una trattazione completa dell'Active Inference. L'obiettivo è stato rendere i concetti principali il più chiari e accessibili possibile, anche a chi li incontra per la prima volta, concentrandosi solo su ciò che serve per seguire le implementazioni dei capitoli successivi. Per questo motivo alcuni passaggi sono stati semplificati e alcuni argomenti, come le interpretazioni della probabilità, i processi decisionali di Markov (MDP e POMDP), il Markov blanket e la derivazione completa dell'Expected Free Energy, sono stati solo accennati o lasciati fuori.
 >
-> Per una visione più rigorosa e completa, con tutti i passaggi matematici in dettaglio, si consiglia la lettura del [tutorial sull'Active Inference](https://github.com/QwertyJacob/deep_active_inference_tutorial/blob/main/esp_undergrad.ipynb) da cui questo capitolo prende spunto.
+> Per una visione più rigorosa e completa, con tutti i passaggi matematici in dettaglio, si consiglia la lettura del tutorial sull'Active Inference da cui questo capitolo prende spunto, disponibile in tre lingue:
+>
+> - ES [Español](https://github.com/QwertyJacob/deep_active_inference_tutorial/blob/main/esp_undergrad.ipynb)
+> - IT [Italiano](https://colab.research.google.com/drive/1XM32URyTvesfIjQ2EZPCR0KnzjAAzlul#scrollTo=4f4fb729)
+> - GB [English](https://colab.research.google.com/github/QwertyJacob/deep_active_inference_tutorial/blob/main/main.ipynb#scrollTo=c734f41)
 
 
