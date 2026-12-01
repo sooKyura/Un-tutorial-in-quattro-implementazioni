@@ -18,4 +18,4 @@ Questo tutorial presenta quattro implementazioni di un agente di Active Inferenc
 Il tutorial è organizzato così: 
 
 Capitolo 1. Introduzione del ciclo osservazione → inferenza → EFE → azione e i concetti di base: modello generativo, credenza, Variational Free Energy ed Expected Free Energy.
-I capitoli successivi descrivono i quattro metodi seguendo sempre la stessa struttura: idea di fondo, collocazione nel ciclo, formule principali, codice essenziale, difficoltà di implementazione e risultati. L'ultimo capitolo confronta i metodi su complessità, interpretabilità e costo computazionale, e discute quando conviene usare ciascuno, anche in prospettiva di soluzioni ibride.
+
