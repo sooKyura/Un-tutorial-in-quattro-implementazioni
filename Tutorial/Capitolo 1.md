@@ -406,17 +406,38 @@ Il nome "precisione" si può leggere anche così: γ esprime **quanto l'agente s
 
 ### 1.6.3 La scelta dell'azione
 
-Dalla distribuzione P(a) l'azione si può scegliere in due modi:
+A questo punto l'agente ha una probabilità P(a) per ogni azione. Resta da decidere quale eseguire, e ci sono due modi per farlo.
 
-- **in modo deterministico**, prendendo l'azione più probabile, cioè quella con EFE minima:
+#### Scelta deterministica
 
-  $$a_t = \arg\max_a P(a) = \arg\min_a G(a)$$
+Il modo più semplice è prendere sempre l'azione con la **probabilità più alta**:
 
-  È la scelta più semplice e rende il comportamento riproducibile e facile da analizzare;
+$$a_t = \arg\max_a P(a) = \arg\min_a G(a)$$
 
-- **in modo stocastico**, estraendo l'azione a caso secondo le probabilità P(a). Così anche le azioni non ottimali hanno qualche possibilità di essere scelte, e γ decide quanto spesso succede.
+La notazione $\arg\max_a P(a)$ si legge "l'azione a che rende P(a) massima". Non indica il valore massimo della probabilità, ma **quale azione** lo raggiunge. Siccome la softmax assegna la probabilità più alta all'azione con l'EFE più bassa, scegliere la più probabile equivale a scegliere quella con **EFE minima**, cioè $\arg\min_a G(a)$.
 
-Nelle implementazioni di questo tutorial si usa la scelta deterministica. La softmax resta comunque utile, perché le probabilità P(a) mostrano quanto l'agente era convinto della sua scelta e si possono registrare per analizzarne il comportamento.
+Nell'esempio, con le probabilità 0.33, 0.55 e 0.12, l'agente sceglie **sempre** di attivare il sensore, qualunque sia il valore di γ: γ cambia le probabilità, ma non quale azione è la più probabile.
+
+- **Vantaggi**: è semplice e **riproducibile**. A parità di situazione l'agente fa sempre la stessa scelta, e questo rende il comportamento facile da analizzare e confrontare tra metodi diversi.
+- **Svantaggi**: l'agente non prova mai le alternative. Se le sue stime di EFE sono sbagliate, ad esempio perché il modello è ancora impreciso, continuerà a ripetere la stessa scelta senza accorgersene.
+
+#### Scelta stocastica
+
+In alternativa, l'azione si può **estrarre a caso** secondo le probabilità P(a), come lanciando un dado "truccato" in cui ogni faccia ha una probabilità diversa di uscire. Nell'esempio con γ = 1:
+
+- nel 55% dei casi l'agente attiva il sensore;
+- nel 33% dei casi non fa nulla;
+- nel 12% dei casi interviene.
+
+L'azione migliore resta la più frequente, ma anche le altre hanno qualche possibilità di essere scelte. **Quanto spesso** succede dipende da γ: con γ = 5 il sensore verrebbe scelto nel 92% dei casi e le alternative quasi mai.
+
+- **Vantaggi**: l'agente ogni tanto prova azioni diverse, e questo può aiutarlo a scoprire che le sue stime erano sbagliate.
+- **Svantaggi**: il comportamento è meno prevedibile. Due esecuzioni nella stessa situazione possono dare scelte diverse, e questo rende più difficile analizzare i risultati.
+
+#### Il legame tra le due scelte
+
+Le due modalità non sono indipendenti: la scelta deterministica è il **caso limite** di quella stocastica. Come visto nella sezione 1.6.2, per γ → ∞ tutta la probabilità si concentra sull'azione con EFE minima, quindi estrarre a caso dà sempre la stessa azione, esattamente come l'argmax.
+
 
 ---
 
