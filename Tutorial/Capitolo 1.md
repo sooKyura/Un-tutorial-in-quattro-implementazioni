@@ -319,7 +319,7 @@ Questi valori però non sono probabilità: possono essere positivi o negativi, n
 
 La funzione che li soddisfa si chiama **softmax**. Costruiamola un passo alla volta, seguendo un esempio con tre azioni: non fare nulla (G = 2.0), attivare il sensore (G = 1.5) e intervenire (G = 3.0).
 
-**Passo 1: cambiare segno.** Prendendo −G(a), l'ordine si inverte: l'azione migliore diventa quella con il valore più *alto*.
+**Passo 1: cambiare segno.** Prendendo −G(a), l'ordine si inverte: l'azione migliore diventa quella con il valore più *alto* ossia -1.5.
 
 | azione | G(a) | −G(a) |
 |---|---|---|
