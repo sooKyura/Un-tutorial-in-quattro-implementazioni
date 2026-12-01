@@ -270,7 +270,7 @@ $$G(a) = -\underbrace{\mathbb{E}_{Q(o \mid a)}\Big[D_{KL}\big[Q(s \mid o, a) \ \
 >
 > Il primo termine, invece, è una KL con le due distribuzioni scambiate e il segno cambiato. Siccome $\ln q - \ln Q = -(\ln Q - \ln q)$, si ottiene:
 >
-> $$\mathbb{E}_{Q(o, s \mid a)}\big[\ln q(s \mid a) - \ln Q(s \mid o, a)\big] = -\,\mathbb{E}_{Q(o \mid a)}\Big[D_{KL}\big[Q(s \mid o, a) \;\Vert\; q(s \mid a)\big]\Big]$$
+> $$\mathbb{E}_{Q(o, s \mid a)}\big[\ln q(s \mid a) - \ln Q(s \mid o, a)\big] = -\ \mathbb{E}_{Q(o \mid a)}\Big[D_{KL}\big[Q(s \mid o, a) \ \Vert\  q(s \mid a)\big]\Big]$$
 >
 > Mettendo insieme i due pezzi si arriva alla forma finale.
 
