@@ -277,3 +277,20 @@ $$G(a) = -\underbrace{\mathbb{E}_{Q(o \mid a)}\Big[D_{KL}\big[Q(s \mid o, a) \ \
 I due termini hanno un significato preciso.
 
 - **Valore epistemico (information gain)**: confronta la credenza *prima* di osservare, $q(s \mid a)$, con quella *dopo* aver osservato, $Q(s \mid o, a)$, e fa la media su tutte le osservazioni che l'azione potrebbe produrre. Misura quanto l'agente si aspetta di **cambiare idea**, cioè quanta informazione guadagnerà. È alto per le azioni che riducono l'incertezza
+- - **Valore pragmatico**: misura quanto le osservazioni che l'azione produrrà sono **compatibili con le preferenze** P(o | C). È alto per le azioni che portano l'agente verso gli stati desiderati.
+
+Entrambi i termini hanno il segno meno davanti, quindi **minimizzare l'EFE significa massimizzare insieme informazione e raggiungimento degli obiettivi**.
+
+### 1.5.4 Esplorazione e sfruttamento
+
+Il vantaggio principale dell'EFE è che il bilanciamento tra **esplorare** (raccogliere informazione) e **sfruttare** (agire verso l'obiettivo) non va progettato a mano: nasce dalla formula, in base allo stato della credenza.
+
+Per esempio, un agente che monitora un sistema può scegliere tra tre azioni: non fare nulla, attivare un sensore aggiuntivo o intervenire per correggere un'anomalia.
+
+| situazione | valore epistemico | valore pragmatico | azione scelta |
+|---|---|---|---|
+| l'agente è sicuro che tutto è normale | basso per tutte le azioni | già alto senza fare nulla | **non fare nulla** |
+| l'agente è incerto: normale o anomalo? | alto per il sensore aggiuntivo | simile per tutte le azioni | **attivare il sensore** |
+| l'agente è sicuro che c'è un'anomalia | basso (non c'è più nulla da scoprire) | alto per l'intervento correttivo | **intervenire** |
+
+Lo stesso criterio produce comportamenti diversi a seconda di quanto l'agente sa: prima si informa, poi agisce. Una regola a soglie fissa, come quella vista nella sezione 1.1, non ha questa capacità.
