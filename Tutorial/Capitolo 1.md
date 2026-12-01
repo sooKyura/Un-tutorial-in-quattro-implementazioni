@@ -347,7 +347,13 @@ La funzione che li soddisfa si chiama **softmax**. Costruiamola un passo alla vo
 
 $$P(a) = \sigma\big(-\gamma\ G(a)\big) = \frac{e^{-\gamma\ G(a)}}{\sum_{a'} e^{-\gamma\ G(a')}}$$
 
-Il numeratore applica i passi 1, 2 e 4 all'azione a. Il denominatore somma lo stesso valore su tutte le azioni possibili al passo 3.
+Da notare che:
+
+- Il numeratore applica i passi 1, 2 e 4 all'azione a. Il denominatore somma lo stesso valore su tutte le azioni possibili al passo 3;
+  
+- L'apice serve a distinguere due ruoli diversi della lettera "a" dove:
+      - Nel numeratore, a è l'azione specifica di cui stai calcolando la probabilità;
+      - Nel denominatore, a′ è una variabile che scorre su tutte le azioni possibili, una dopo l'altra, per sommarle.
 
 > [!NOTE]
 > **Perché proprio l'esponenziale?** Per rendere i valori positivi si potrebbero usare anche altre funzioni, ma l'esponenziale ha una proprietà comoda: il rapporto tra le probabilità di due azioni dipende solo dalla **differenza** tra le loro EFE,
@@ -355,15 +361,6 @@ Il numeratore applica i passi 1, 2 e 4 all'azione a. Il denominatore somma lo st
 > $$\frac{P(a_1)}{P(a_2)} = e^{-\gamma\ (G(a_1) - G(a_2))}$$
 >
 > Conta quindi solo quanto un'azione è migliore dell'altra, non il valore assoluto di G. Inoltre, piccole differenze di EFE producono differenze di probabilità moderate, mentre differenze grandi le amplificano molto. Il nome *softmax* viene proprio da qui: è una versione "morbida" del massimo, che invece di scegliere solo il migliore assegna a ciascuna azione una probabilità proporzionale a quanto è buona.
-
-
-
-
-Questa formula fa tre cose:
-
-- il **segno meno** davanti a G(a) serve perché l'EFE va *minimizzata*: un'azione con G basso deve ricevere una probabilità *alta*;
-- l'**esponenziale** rende tutti i valori positivi;
-- la **divisione per la somma** li normalizza, così le probabilità di tutte le azioni sommano a 1. È lo stesso principio della normalizzazione vista con l'evidenza nella sezione [sezioni 1.3](#13-inferenza-dalla-likelihood-alla-credenza).
 
 ---
 
