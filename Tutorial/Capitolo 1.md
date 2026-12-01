@@ -456,12 +456,12 @@ In altre parole, scegliere in modo deterministico equivale a usare la scelta sto
 
 L'azione scelta viene eseguita e modifica il mondo. Può farlo in due modi diversi, che corrispondono a due pezzi diversi del modello generativo:
 
-- **azioni che cambiano lo stato**, come un intervento correttivo: modificano il modo in cui il mondo evolve, quindi agiscono sul **modello di transizione** Q(sₜ₊₁ | sₜ, aₜ);
-- **azioni che cambiano le osservazioni**, come l'attivazione di un sensore: non modificano lo stato del mondo, ma cambiano quali informazioni l'agente riceverà, quindi agiscono sulla **likelihood** Q(oₜ | sₜ).
+- **Azioni che cambiano lo stato**, come un intervento correttivo: modificano il modo in cui il mondo evolve, quindi agiscono sul **modello di transizione** Q(sₜ₊₁ | sₜ, aₜ);
+- **Azioni che cambiano le osservazioni**, come l'attivazione di un sensore: non modificano lo stato del mondo, ma cambiano quali informazioni l'agente riceverà, quindi agiscono sulla **likelihood** Q(oₜ | sₜ).
 
 Le prime sono le azioni che portano verso gli obiettivi (valore pragmatico), le seconde quelle che servono a raccogliere informazione (valore epistemico).
 
-Dopo l'azione, il mondo produce una nuova osservazione e il ciclo della [Figura 1.1](#figura-11) ricomincia dal passo 1. L'azione appena eseguita però non viene dimenticata: all'istante successivo entra nel **prior predittivo** (sezione 1.3), perché l'agente la usa con il modello di transizione per prevedere dove si trova il mondo *prima* di guardare la nuova osservazione.
+Dopo l'azione, il mondo produce una nuova osservazione e il ciclo della [Figura 1.1](#figura-11) ricomincia dal passo 1. L'azione appena eseguita però non viene dimenticata: all'istante successivo entra nel **prior predittivo** ([sezione 1.3](#13-inferenza-dalla-likelihood-alla-credenza)), perché l'agente la usa con il modello di transizione per prevedere dove si trova il mondo *prima* di guardare la nuova osservazione.
 
 #### Un giro completo del ciclo
 
