@@ -364,7 +364,7 @@ Da notare che:
 
 ### 1.6.2 Il ruolo della precisione γ
 
-Il parametro **γ (precisione)** controlla quanto l'agente è "deciso" nella scelta. Per capire come, ricordiamo dalla sezione 1.6.1 che il rapporto tra le probabilità di due azioni dipende dalla differenza tra le loro EFE, **moltiplicata per γ**:
+Il parametro **γ (precisione)** controlla quanto l'agente è "deciso" nella scelta. Per capire come, ricordiamo dalla sezione [sezione 1.6.1](#161-Dall-'-EFE-all-'-azione) che il rapporto tra le probabilità di due azioni dipende dalla differenza tra le loro EFE, **moltiplicata per γ**:
 
 $$\frac{P(a_1)}{P(a_2)} = e^{-\gamma\,(G(a_1) - G(a_2))}$$
 
