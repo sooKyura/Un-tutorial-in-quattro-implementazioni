@@ -343,7 +343,7 @@ La funzione che li soddisfa si chiama **softmax**. Costruiamola un passo alla vo
 | attivare il sensore | 0.223 | 0.223 / 0.408 = **0.55** |
 | intervenire | 0.050 | 0.050 / 0.408 = 0.12 |
 
-**Passo 4: aggiungere la precisione γ.** Infine si moltiplica G(a) per un parametro γ, che regola quanto la scelta è decisa (sezione 1.6.2). Mettendo insieme i quattro passi si ottiene la formula completa:
+**Passo 4: aggiungere la precisione γ.** Infine si moltiplica G(a) per un parametro γ, che regola quanto la scelta è decisa [sezione 1.6.2](#162-Il-ruolo-della-precisione-γ). Mettendo insieme i quattro passi si ottiene la formula completa:
 
 $$P(a) = \sigma\big(-\gamma\ G(a)\big) = \frac{e^{-\gamma\ G(a)}}{\sum_{a'} e^{-\gamma\ G(a')}}$$
 
