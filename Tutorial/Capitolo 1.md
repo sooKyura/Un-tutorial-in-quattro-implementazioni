@@ -313,7 +313,7 @@ Alla fine del passo 3 l'agente ha un valore G(a) per ogni azione candidata. Rest
 
 I valori di G(a) sono numeri qualsiasi: possono essere positivi o negativi e non sommano a 1. Per confrontarli in modo ordinato l'agente li trasforma in una **distribuzione di probabilità sulle azioni** con una funzione chiamata **softmax**:
 
-$$P(a) = \sigma\big(-\gamma\ G(a)\big) = \frac{e^{-\gamma\ G(a)}}{\sum_{a'} e^{-\gamma\, G(a')}}$$
+$$P(a) = \sigma\big(-\gamma\ G(a)\big) = \frac{e^{-\gamma\ G(a)}}{\sum_{a'} e^{-\gamma\ G(a')}}$$
 
 Questa formula fa tre cose:
 
