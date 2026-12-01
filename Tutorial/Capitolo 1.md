@@ -495,6 +495,8 @@ I metodi sono presentati in ordine di difficoltà di implementazione crescente:
 ---
 
 > [!TIP]
-> **Per approfondire.** Questo capitolo ha introdotto solo i concetti necessari a seguire le implementazioni. Chi vuole approfondire la teoria trova una trattazione più completa nel tutorial [*Titolo del tutorial*](LINK), su cui si basa questo capitolo. Lì sono trattati in dettaglio anche argomenti che qui abbiamo solo accennato o tralasciato: le diverse interpretazioni della probabilità, i Markov Decision Process (MDP e POMDP), il Markov blanket e la derivazione completa dell'Expected Free Energy.
+> **Per approfondire.** Questo capitolo non ha la pretesa di essere una trattazione completa dell'Active Inference. L'obiettivo è stato rendere i concetti principali il più chiari e accessibili possibile, anche a chi li incontra per la prima volta, concentrandosi solo su ciò che serve per seguire le implementazioni dei capitoli successivi. Per questo motivo alcuni passaggi sono stati semplificati e alcuni argomenti, come le interpretazioni della probabilità, i processi decisionali di Markov (MDP e POMDP), il Markov blanket e la derivazione completa dell'Expected Free Energy, sono stati solo accennati o lasciati fuori.
+>
+> Per una visione più rigorosa e completa, con tutti i passaggi matematici in dettaglio, si consiglia la lettura del [tutorial sull'Active Inference](https://github.com/QwertyJacob/deep_active_inference_tutorial/blob/main/esp_undergrad.ipynb) da cui questo capitolo prende spunto.
 
 
