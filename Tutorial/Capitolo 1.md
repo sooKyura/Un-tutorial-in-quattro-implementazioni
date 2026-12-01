@@ -335,7 +335,7 @@ La funzione che li soddisfa si chiama **softmax**. Costruiamola un passo alla vo
 | attivare il sensore | −1.5 | **0.223** |
 | intervenire | −3.0 | 0.050 |
 
-**Passo 3: normalizzare.** I valori sono positivi ma sommano a 0.408, non a 1. Dividendo ciascuno per la somma si ottengono probabilità vere. È lo stesso principio della normalizzazione vista con l'evidenza nella [sezione 1.3](#13-inferenza-dalla-likelihood-alla-credenza).
+**Passo 3: normalizzare.** I valori sono positivi ma sommano a 0.408 (0.135 + 0.223 + 0.050 = 0.408 la somma della colonna $e^{-G(a)}$), non a 1. Dividendo ciascuno per la somma si ottengono probabilità vere. È lo stesso principio della normalizzazione vista con l'evidenza nella [sezione 1.3](#13-inferenza-dalla-likelihood-alla-credenza).
 
 | azione | $e^{-G(a)}$ | P(a) |
 |---|---|---|
@@ -347,7 +347,7 @@ La funzione che li soddisfa si chiama **softmax**. Costruiamola un passo alla vo
 
 $$P(a) = \sigma\big(-\gamma\ G(a)\big) = \frac{e^{-\gamma\ G(a)}}{\sum_{a'} e^{-\gamma\ G(a')}}$$
 
-Il numeratore applica i passi 1, 2 e 4 all'azione a. Il denominatore somma lo stesso valore su tutte le azioni possibili a (passo 3).
+Il numeratore applica i passi 1, 2 e 4 all'azione a. Il denominatore somma lo stesso valore su tutte le azioni possibili al passo 3.
 
 > [!NOTE]
 > **Perché proprio l'esponenziale?** Per rendere i valori positivi si potrebbero usare anche altre funzioni, ma l'esponenziale ha una proprietà comoda: il rapporto tra le probabilità di due azioni dipende solo dalla **differenza** tra le loro EFE,
