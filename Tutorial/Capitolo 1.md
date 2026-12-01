@@ -280,7 +280,7 @@ $$G(a) = -\underbrace{\mathbb{E}_{Q(o \mid a)}\Big[D_{KL}\big[Q(s \mid o, a) \ \
 
 I due termini hanno un significato preciso.
 
-- **Valore epistemico (information gain)**: confronta la credenza *prima* di osservare, $q(s \mid a)$, con quella *dopo* aver osservato, $Q(s \mid o, a)$, e fa la media su tutte le osservazioni che l'azione potrebbe produrre. Misura quanto l'agente si aspetta di **cambiare idea**, cioè quanta informazione guadagnerà. È alto per le azioni che riducono l'incertezza
+- **Valore epistemico (information gain)**: confronta la credenza *prima* di osservare, $q(s \mid a)$, con quella *dopo* aver osservato, $Q(s \mid o, a)$, e fa la media su tutte le osservazioni che l'azione potrebbe produrre. Misura quanto l'agente si aspetta di **cambiare idea**, cioè quanta informazione guadagnerà. È alto per le azioni che riducono l'incertezza;
 - **Valore pragmatico**: misura quanto le osservazioni che l'azione produrrà sono **compatibili con le preferenze** P(o | C). È alto per le azioni che portano l'agente verso gli stati desiderati.
 
 Entrambi i termini hanno il segno meno davanti, quindi **minimizzare l'EFE significa massimizzare insieme informazione e raggiungimento degli obiettivi**.
