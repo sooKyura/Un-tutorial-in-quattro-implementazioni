@@ -352,7 +352,7 @@ Il numeratore applica i passi 1, 2 e 4 all'azione a. Il denominatore somma lo st
 > [!NOTE]
 > **Perché proprio l'esponenziale?** Per rendere i valori positivi si potrebbero usare anche altre funzioni, ma l'esponenziale ha una proprietà comoda: il rapporto tra le probabilità di due azioni dipende solo dalla **differenza** tra le loro EFE,
 >
-> $$\frac{P(a_1)}{P(a_2)} = e^{-\gamma\,(G(a_1) - G(a_2))}$$
+> $$\frac{P(a_1)}{P(a_2)} = e^{-\gamma\ (G(a_1) - G(a_2))}$$
 >
 > Conta quindi solo quanto un'azione è migliore dell'altra, non il valore assoluto di G. Inoltre, piccole differenze di EFE producono differenze di probabilità moderate, mentre differenze grandi le amplificano molto. Il nome *softmax* viene proprio da qui: è una versione "morbida" del massimo, che invece di scegliere solo il migliore assegna a ciascuna azione una probabilità proporzionale a quanto è buona.
 
