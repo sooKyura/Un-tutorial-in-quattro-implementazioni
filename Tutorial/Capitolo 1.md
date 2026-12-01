@@ -242,3 +242,57 @@ Valore epistemico: quanto l'agente si aspetta che le osservazioni future gli fac
 Valore pragmatico: quanto le osservazioni future attese sono compatibili con le preferenze. È alto per le azioni che portano l'agente verso gli stati desiderati.
 
 Entrambi i termini hanno il segno meno davanti, quindi minimizzare l'EFE significa massimizzare informazione e raggiungimento degli obiettivi insieme. Il bilanciamento tra esplorazione e sfruttamento non va progettato a mano, perché nasce dalla formula.
+
+
+## 1.5 Expected Free Energy (EFE)
+
+### 1.5.1 Dal passato al futuro
+
+Finora l'agente ha usato la VFE in modo **retrospettivo**: arriva un'osservazione e l'agente aggiorna la credenza per spiegarla nel modo migliore. Ma un agente non si limita a osservare passivamente: con le sue azioni può influenzare quali osservazioni riceverà in futuro. Questo apre una domanda nuova: *quale azione conviene compiere adesso?*
+
+L'idea dell'Active Inference è usare lo stesso strumento anche in avanti: scegliere le azioni che porteranno a una free energy bassa **nel futuro**. Il problema è che le osservazioni future non sono ancora arrivate, quindi la VFE non si può calcolare direttamente. L'agente può però usare il suo modello generativo per **prevedere** quali stati e osservazioni seguiranno a ciascuna azione e calcolare la VFE **in media** su tutte queste possibilità. Questa VFE futura e attesa si chiama **Expected Free Energy (EFE)** e si indica con G.
+
+Per un'azione (o una sequenza di azioni) a, l'EFE è:
+
+$$G(a) \approx \mathbb{E}_{Q(o, s \mid a)}\big[\ln q(s \mid a) - \ln Q(o, s \mid a)\big]$$
+
+La struttura è la stessa della VFE, con due differenze:
+
+| | VFE | EFE |
+|---|---|---|
+| guarda | il passato (osservazione già ricevuta) | il futuro (osservazioni previste) |
+| osservazione | fissa, quella reale | incerta, quindi si fa una media su tutte quelle possibili |
+| serve a | aggiornare la credenza (passo 2 del ciclo) | scegliere l'azione (passo 3 del ciclo) |
+
+Il simbolo ≈ indica che questa non è ancora la forma definitiva: è il punto di partenza, che verrà completato introducendo le preferenze dell'agente.
+
+### 1.5.2 Le preferenze: P(o | C)
+
+La formula precedente da sola non basta: un agente che minimizza solo quella cercherebbe di rendere il futuro *prevedibile*, ma non avrebbe nessun obiettivo. Serve qualcosa che dica **quali osservazioni sono desiderabili**.
+
+È qui che entra la distribuzione P(o | C) introdotta nella sezione 1.2. Per sopravvivere, un agente deve restare in un insieme di stati "vitali": un organismo deve mantenere la temperatura corporea vicina ai 37 °C, un pesce deve stare nell'acqua. P(o | C) descrive proprio le osservazioni compatibili con questa condizione: è alta per le osservazioni che l'agente vuole ricevere e bassa per quelle da evitare.
+
+A differenza del reinforcement learning, dove l'obiettivo si definisce con ricompense progettate a mano, in Active Inference l'obiettivo si codifica come **le osservazioni che l'agente si aspetta di ricevere se sta funzionando bene**. L'agente agisce per rendere vere queste aspettative, cioè per raccogliere evidenza a favore del proprio "essere in vita". Per questo si parla di **auto-evidenziazione** (*self-evidencing*).
+
+### 1.5.3 La forma finale dell'EFE
+
+Inserendo le preferenze nella formula si arriva alla forma con cui l'EFE viene usata nella pratica:
+
+$$G(a) = -\underbrace{\mathbb{E}_{Q(o \mid a)}\Big[D_{KL}\big[Q(s \mid o, a) \;\Vert\; q(s \mid a)\big]\Big]}_{\text{valore epistemico}} \;-\; \underbrace{\mathbb{E}_{Q(o \mid a)}\big[\ln P(o \mid C)\big]}_{\text{valore pragmatico}}$$
+
+> [!NOTE]
+> **Da dove viene questa forma.** Si parte dalla definizione e si scompone la congiunta partendo dall'osservazione, come per la VFE: $Q(o, s \mid a) = Q(s \mid o, a) \cdot Q(o \mid a)$. Prendendo il logaritmo e sostituendo:
+>
+> $$G(a) = \mathbb{E}_{Q(o, s \mid a)}\big[\ln q(s \mid a) - \ln Q(s \mid o, a)\big] - \mathbb{E}_{Q(o \mid a)}\big[\ln Q(o \mid a)\big]$$
+>
+> A questo punto si fa la scelta chiave dell'Active Inference: nell'ultimo termine, le osservazioni *previste* $Q(o \mid a)$ vengono sostituite con le osservazioni *desiderate* $P(o \mid C)$. In questo modo l'agente non valuta solo quanto le osservazioni future sono probabili, ma quanto sono **compatibili con le sue preferenze**.
+>
+> Il primo termine, invece, è una KL con le due distribuzioni scambiate e il segno cambiato. Siccome $\ln q - \ln Q = -(\ln Q - \ln q)$, si ottiene:
+>
+> $$\mathbb{E}_{Q(o, s \mid a)}\big[\ln q(s \mid a) - \ln Q(s \mid o, a)\big] = -\,\mathbb{E}_{Q(o \mid a)}\Big[D_{KL}\big[Q(s \mid o, a) \;\Vert\; q(s \mid a)\big]\Big]$$
+>
+> Mettendo insieme i due pezzi si arriva alla forma finale.
+
+I due termini hanno un significato preciso.
+
+- **Valore epistemico (information gain)**: confronta la credenza *prima* di osservare, $q(s \mid a)$, con quella *dopo* aver osservato, $Q(s \mid o, a)$, e fa la media su tutte le osservazioni che l'azione potrebbe produrre. Misura quanto l'agente si aspetta di **cambiare idea**, cioè quanta informazione guadagnerà. È alto per le azioni che riducono l'incertezza
