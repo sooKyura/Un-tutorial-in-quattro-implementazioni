@@ -246,13 +246,7 @@ Valore pragmatico: quanto le osservazioni future attese sono compatibili con le 
 Entrambi i termini hanno il segno meno davanti, quindi minimizzare l'EFE significa massimizzare informazione e raggiungimento degli obiettivi insieme. Il bilanciamento tra esplorazione e sfruttamento non va progettato a mano, perché nasce dalla formula.
 
 
-## 1.5 Expected Free Energy (EFE)
 
-### 1.5.1 Dal passato al futuro
-
-
-
-La struttura è la stessa della VFE, con due differenze:
 
 | | VFE | EFE |
 |---|---|---|
