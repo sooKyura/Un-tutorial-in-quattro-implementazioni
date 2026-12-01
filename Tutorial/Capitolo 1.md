@@ -23,7 +23,7 @@ Come mostrato in [Figura 1.1](#figura-11), il ciclo si compone di quattro passi:
 3. EFE: per ogni azione possibile valuta quanta informazione otterrebbe e quanto si avvicinerebbe ai suoi obiettivi ([sezione 1.5](#15-expected-free-energy-efe)); 
 4. Azione: esegue l'azione migliore, che cambia il mondo e quindi la prossima osservazione (sezione 1.6).
 
-Nelle sezioni seguenti analizzeremo i quattro passi uno alla volta, introducendo man mano i concetti necessari per capirli
+Nelle sezioni seguenti analizzeremo i quattro passi uno alla volta, introducendo man mano i concetti necessari per capirli.
 
 ---
 
