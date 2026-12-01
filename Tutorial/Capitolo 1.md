@@ -259,7 +259,7 @@ A differenza del reinforcement learning, dove l'obiettivo si definisce con ricom
 
 Inserendo le preferenze nella formula si arriva alla forma con cui l'EFE viene usata nella pratica:
 
-$$G(a) = -\underbrace{\mathbb{E}_{Q(o \mid a)}\Big[D_{KL}\big[Q(s \mid o, a) \;\Vert\; q(s \mid a)\big]\Big]}_{\text{valore epistemico}} \;-\; \underbrace{\mathbb{E}_{Q(o \mid a)}\big[\ln P(o \mid C)\big]}_{\text{valore pragmatico}}$$
+$$G(a) = -\underbrace{\mathbb{E}_{Q(o \mid a)}\Big[D_{KL}\big[Q(s \mid o, a) \ \Vert\ q(s \mid a)\big]\Big]}_{\text{valore epistemico}} \ -\; \underbrace{\mathbb{E}_{Q(o \mid a)}\big[\ln P(o \mid C)\big]}_{\text{valore pragmatico}}$$
 
 > [!NOTE]
 > **Da dove viene questa forma.** Si parte dalla definizione e si scompone la congiunta partendo dall'osservazione, come per la VFE: $Q(o, s \mid a) = Q(s \mid o, a) \cdot Q(o \mid a)$. Prendendo il logaritmo e sostituendo:
