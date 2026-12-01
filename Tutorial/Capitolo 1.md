@@ -311,7 +311,7 @@ Alla fine del passo 3 l'agente ha un valore G(a) per ogni azione candidata. Rest
 
 ### 1.6.1 Dai valori G(a) alle probabilità: la softmax
 
-Alla fine del passo 3 l'agente ha un valore G(a) per ogni azione. Questi valori però non sono probabilità: possono essere positivi o negativi, non sommano a 1 e non dicono *quanto* un'azione è preferibile alle altre. Serve una funzione che li trasformi in una **distribuzione di probabilità sulle azioni**, rispettando tre requisiti:
+Questi valori però non sono probabilità: possono essere positivi o negativi, non sommano a 1 e non dicono *quanto* un'azione è preferibile alle altre. Serve una funzione che li trasformi in una **distribuzione di probabilità sulle azioni**, rispettando tre requisiti:
 
 1. le azioni con G **più basso** devono ricevere probabilità **più alta**, perché l'EFE va minimizzata;
 2. tutte le probabilità devono essere **positive**;
