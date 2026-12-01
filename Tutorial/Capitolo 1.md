@@ -351,9 +351,7 @@ Da notare che:
 
 - Il numeratore applica i passi 1, 2 e 4 all'azione a. Il denominatore somma lo stesso valore su tutte le azioni possibili al passo 3;
   
-- L'apice serve a distinguere due ruoli diversi della lettera "a" dove:
-      - Nel numeratore, a è l'azione specifica di cui stai calcolando la probabilità;
-      - Nel denominatore, a′ è una variabile che scorre su tutte le azioni possibili, una dopo l'altra, per sommarle.
+- L'apice serve a distinguere due ruoli diversi della lettera "a" dove: nel numeratore, a è l'azione specifica di cui stai calcolando la probabilità mentre nel denominatore, a′ è una variabile che scorre su tutte le azioni possibili, una dopo l'altra, per sommarle.
 
 > [!NOTE]
 > **Perché proprio l'esponenziale?** Per rendere i valori positivi si potrebbero usare anche altre funzioni, ma l'esponenziale ha una proprietà comoda: il rapporto tra le probabilità di due azioni dipende solo dalla **differenza** tra le loro EFE,
