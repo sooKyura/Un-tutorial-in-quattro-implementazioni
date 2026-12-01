@@ -319,15 +319,30 @@ Questa formula fa tre cose:
 
 - il **segno meno** davanti a G(a) serve perché l'EFE va *minimizzata*: un'azione con G basso deve ricevere una probabilità *alta*;
 - l'**esponenziale** rende tutti i valori positivi;
-- la **divisione per la somma** li normalizza, così le probabilità di tutte le azioni sommano a 1. È lo stesso principio della normalizzazione vista con l'evidenza nella sezione 1.3.
-
-
-Poi sceglie l'azione più probabile, cioè quella con EFE minima. Più γ è alto, più la scelta è decisa. L'azione viene eseguita, il mondo cambia, arriva una nuova osservazione e il ciclo ricomincia.
+- la **divisione per la somma** li normalizza, così le probabilità di tutte le azioni sommano a 1. È lo stesso principio della normalizzazione vista con l'evidenza nella sezione [sezioni 1.3](#13-inferenza-dalla-likelihood-alla-credenza).
 
 ---
 
+### 1.6.2 Il ruolo della precisione γ
+
+Il parametro **γ (precisione)** controlla quanto l'agente è "deciso" nella scelta. Moltiplica tutti i valori di G prima della softmax e quindi amplifica o riduce le differenze tra un'azione e l'altra.
+
+*Esempio.* Un agente ha tre azioni con questi valori di EFE: non fare nulla G = 2.0, attivare il sensore G = 1.5, intervenire G = 3.0. L'azione migliore è attivare il sensore, che ha la G più bassa. Le probabilità cambiano molto a seconda di γ:
+
+| azione | G(a) | γ = 0.1 | γ = 1 | γ = 5 |
+|---|---|---|---|---|
+| non fare nulla | 2.0 | 0.34 | 0.33 | 0.08 |
+| attivare il sensore | 1.5 | 0.36 | 0.55 | **0.92** |
+| intervenire | 3.0 | 0.31 | 0.12 | 0.00 |
+
+*Tabella 1.2 – Effetto della precisione γ sulla distribuzione delle azioni*
+
+- con **γ basso** le probabilità sono quasi uguali: l'agente è "indeciso" e le differenze tra le azioni contano poco;
+- con **γ alto** quasi tutta la probabilità va sull'azione migliore: l'agente è "sicuro" della sua scelta.
+---
 
 
+Poi sceglie l'azione più probabile, cioè quella con EFE minima. Più γ è alto, più la scelta è decisa. L'azione viene eseguita, il mondo cambia, arriva una nuova osservazione e il ciclo ricomincia.
 
 1.7 Dove intervengono i quattro metodi
 Passo del ciclo	Cosa si calcola	Metodi che lo modificano
