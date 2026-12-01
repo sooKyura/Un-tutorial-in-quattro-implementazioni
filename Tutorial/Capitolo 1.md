@@ -436,7 +436,18 @@ L'azione migliore resta la più frequente, ma anche le altre hanno qualche possi
 
 #### Il legame tra le due scelte
 
-Le due modalità non sono indipendenti: la scelta deterministica è il **caso limite** di quella stocastica. Come visto nella sezione 1.6.2, per γ → ∞ tutta la probabilità si concentra sull'azione con EFE minima, quindi estrarre a caso dà sempre la stessa azione, esattamente come l'argmax.
+Le due modalità sembrano diverse, ma in realtà la scelta deterministica è un **caso particolare** di quella stocastica. Per vederlo, immaginiamo di usare la scelta stocastica e di aumentare γ sempre di più, riprendendo l'esempio della [Tabella 1.2](#tabella-12):
+
+| γ | probabilità di scegliere il sensore | cosa succede estraendo a caso |
+|---|---|---|
+| 1 | 0.55 | il sensore esce poco più di una volta su due |
+| 5 | 0.92 | il sensore esce quasi sempre |
+| 20 | ≈ 1.00 | le alternative non escono praticamente mai |
+| → ∞ | 1 | esce **sempre** il sensore |
+
+Più γ cresce, più il "dado truccato" diventa sbilanciato verso l'azione migliore. Al limite, quando γ diventa infinitamente grande, l'azione con EFE minima ha probabilità 1 e tutte le altre probabilità 0: il dado ha in pratica **una sola faccia**. Estrarre a caso dà quindi sempre la stessa azione, cioè esattamente quella che sceglierebbe l'argmax.
+
+In altre parole, scegliere in modo deterministico equivale a usare la scelta stocastica con una precisione infinita. γ permette quindi di passare con continuità da un agente che sceglie quasi a caso (γ basso) a uno che sceglie sempre l'azione migliore (γ molto alto).
 
 
 ---
