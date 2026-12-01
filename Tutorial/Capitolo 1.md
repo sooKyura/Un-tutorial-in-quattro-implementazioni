@@ -247,17 +247,11 @@ In sintesi, VFE ed EFE hanno la stessa struttura ma ruoli diversi nel ciclo, com
 
 *Tabella 1.1 – Confronto tra Variational Free Energy ed Expected Free Energy*
 
-
-
-
-
-
-
 ### 1.5.1 Le preferenze: P(o | C)
 
 La formula precedente da sola non basta: un agente che minimizza solo quella cercherebbe di rendere il futuro *prevedibile*, ma non avrebbe nessun obiettivo. Serve qualcosa che dica **quali osservazioni sono desiderabili**.
 
-È qui che entra la distribuzione P(o | C) introdotta nella sezione 1.2. Per sopravvivere, un agente deve restare in un insieme di stati "vitali": un organismo deve mantenere la temperatura corporea vicina ai 37 °C, un pesce deve stare nell'acqua. P(o | C) descrive proprio le osservazioni compatibili con questa condizione: è alta per le osservazioni che l'agente vuole ricevere e bassa per quelle da evitare.
+È qui che entra la distribuzione P(o | C) introdotta nella sezione ([sezione 1.2](#12-processo-generativo-e-modello-generativo)). Per sopravvivere, un agente deve restare in un insieme di stati "vitali": un organismo deve mantenere la temperatura corporea vicina ai 37 °C, un pesce deve stare nell'acqua. P(o | C) descrive proprio le osservazioni compatibili con questa condizione: è alta per le osservazioni che l'agente vuole ricevere e bassa per quelle da evitare.
 
 A differenza del reinforcement learning, dove l'obiettivo si definisce con ricompense progettate a mano, in Active Inference l'obiettivo si codifica come **le osservazioni che l'agente si aspetta di ricevere se sta funzionando bene**. L'agente agisce per rendere vere queste aspettative, cioè per raccogliere evidenza a favore del proprio "essere in vita". Per questo si parla di **auto-evidenziazione** (*self-evidencing*).
 
