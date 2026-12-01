@@ -235,6 +235,10 @@ Per un'azione (o una sequenza di azioni) a, l'EFE è:
 
 $$G(a) \approx \mathbb{E}_{Q(o, s \mid a)}\big[\ln q(s \mid a) - \ln Q(o, s \mid a)\big]$$
 
+Il simbolo ≈ indica che questa non è ancora la forma definitiva: è il punto di partenza, che verrà completato introducendo le preferenze dell'agente.
+
+
+
 | | VFE | EFE |
 |---|---|---|
 | guarda | il passato (osservazione già ricevuta) | il futuro (osservazioni previste) |
@@ -256,7 +260,7 @@ Entrambi i termini hanno il segno meno davanti, quindi minimizzare l'EFE signifi
 
 
 
-Il simbolo ≈ indica che questa non è ancora la forma definitiva: è il punto di partenza, che verrà completato introducendo le preferenze dell'agente.
+
 
 ### 1.5.2 Le preferenze: P(o | C)
 
