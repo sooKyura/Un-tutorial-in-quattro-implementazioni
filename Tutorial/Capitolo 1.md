@@ -300,3 +300,30 @@ Per esempio, un agente che monitora un sistema può scegliere tra tre azioni: no
 | l'agente è sicuro che c'è un'anomalia | basso (non c'è più nulla da scoprire) | alto per l'intervento correttivo | **intervenire** |
 
 Lo stesso criterio produce comportamenti diversi a seconda di quanto l'agente sa: quando è incerto si informa, quando è sicuro agisce. Una regola a soglie fissa, come quella vista nella sezione [sezione 1.1](#11-Perché-non-bastano-le-regole-fisse), non può farlo: decide guardando solo il valore dell'osservazione e, non avendo una credenza, non sa distinguere quando le conviene raccogliere informazione e quando invece intervenire.
+
+---
+
+### 1.6 Dall'EFE all'azione
+
+Alla fine del passo 3 l'agente ha un valore G(a) per ogni azione candidata. Resta l'ultimo passo del ciclo: trasformare questi valori in una scelta concreta.
+
+---
+
+### 1.6.1 Dai valori G(a) alle probabilità: la softmax
+
+I valori di G(a) sono numeri qualsiasi: possono essere positivi o negativi e non sommano a 1. Per confrontarli in modo ordinato l'agente li trasforma in una **distribuzione di probabilità sulle azioni** con una funzione chiamata **softmax**:
+
+$$P(a) = \sigma\big(-\gamma\ G(a)\big) = \frac{e^{-\gamma\ G(a)}}{\sum_{a'} e^{-\gamma\, G(a')}}$$
+
+
+Poi sceglie l'azione più probabile, cioè quella con EFE minima. Più γ è alto, più la scelta è decisa. L'azione viene eseguita, il mondo cambia, arriva una nuova osservazione e il ciclo ricomincia.
+
+---
+
+
+
+
+1.7 Dove intervengono i quattro metodi
+Passo del ciclo	Cosa si calcola	Metodi che lo modificano
+Inferenza	la credenza q(sₜ)	Inferenza esplicita (aggiornamento bayesiano), PosteriorNet (inferenza ammortizzata)
+EFE, parte pragmatica	il valore pragmatico	Omeostatico (preferenze fisse), Estrinseco (valore appreso con TD Learning)
