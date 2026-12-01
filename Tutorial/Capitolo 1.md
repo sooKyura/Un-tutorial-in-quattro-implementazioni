@@ -235,6 +235,12 @@ Per un'azione (o una sequenza di azioni) a, l'EFE è:
 
 $$G(a) \approx \mathbb{E}_{Q(o, s \mid a)}\big[\ln q(s \mid a) - \ln Q(o, s \mid a)\big]$$
 
+| | VFE | EFE |
+|---|---|---|
+| guarda | il passato (osservazione già ricevuta) | il futuro (osservazioni previste) |
+| osservazione | fissa, quella reale | incerta, quindi si fa una media su tutte quelle possibili |
+| serve a | aggiornare la credenza (passo 2 del ciclo) | scegliere l'azione (passo 3 del ciclo) |
+
 Le preferenze: P(o | C). Per sopravvivere un agente deve restare in un insieme di stati "vitali", come un organismo che mantiene la temperatura vicina ai 37 °C. Questo si formalizza con una distribuzione di osservazioni preferite P(o | C), dove C indica la condizione "l'agente sta funzionando". Invece di definire ricompense a mano, come nel reinforcement learning, si codifica l'obiettivo come le osservazioni che l'agente vuole ricevere. Questo si chiama auto-evidenziazione. Sostituendo le preferenze al modello delle osservazioni si arriva alla forma finale:
 
 $$G(a) = -\underbrace{\mathbb{E}_{Q(o \mid a)}\Big[D_{KL}\big(Q(s \mid o, a) \,\|\, q(s \mid a)\big)\Big]}_{\text{valore epistemico (information gain)}} \;-\; \underbrace{\mathbb{E}_{Q(o \mid a)}\big[\ln P(o \mid C)\big]}_{\text{valore pragmatico}}$$
@@ -248,11 +254,7 @@ Entrambi i termini hanno il segno meno davanti, quindi minimizzare l'EFE signifi
 
 
 
-| | VFE | EFE |
-|---|---|---|
-| guarda | il passato (osservazione già ricevuta) | il futuro (osservazioni previste) |
-| osservazione | fissa, quella reale | incerta, quindi si fa una media su tutte quelle possibili |
-| serve a | aggiornare la credenza (passo 2 del ciclo) | scegliere l'azione (passo 3 del ciclo) |
+
 
 Il simbolo ≈ indica che questa non è ancora la forma definitiva: è il punto di partenza, che verrà completato introducendo le preferenze dell'agente.
 
