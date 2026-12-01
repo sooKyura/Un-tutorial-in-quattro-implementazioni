@@ -253,7 +253,7 @@ In sintesi, VFE ed EFE hanno la stessa struttura ma ruoli diversi nel ciclo, com
 
 
 
-### 1.5.2 Le preferenze: P(o | C)
+### 1.5.1 Le preferenze: P(o | C)
 
 La formula precedente da sola non basta: un agente che minimizza solo quella cercherebbe di rendere il futuro *prevedibile*, ma non avrebbe nessun obiettivo. Serve qualcosa che dica **quali osservazioni sono desiderabili**.
 
@@ -261,7 +261,7 @@ La formula precedente da sola non basta: un agente che minimizza solo quella cer
 
 A differenza del reinforcement learning, dove l'obiettivo si definisce con ricompense progettate a mano, in Active Inference l'obiettivo si codifica come **le osservazioni che l'agente si aspetta di ricevere se sta funzionando bene**. L'agente agisce per rendere vere queste aspettative, cioè per raccogliere evidenza a favore del proprio "essere in vita". Per questo si parla di **auto-evidenziazione** (*self-evidencing*).
 
-### 1.5.3 La forma finale dell'EFE
+### 1.5.2 La forma finale dell'EFE
 
 Inserendo le preferenze nella formula si arriva alla forma con cui l'EFE viene usata nella pratica:
 
