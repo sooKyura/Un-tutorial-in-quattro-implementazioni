@@ -305,7 +305,16 @@ Lo stesso criterio produce comportamenti diversi a seconda di quanto l'agente sa
 
 ### 1.6 Dall'EFE all'azione
 
-Alla fine del passo 3 l'agente ha un valore G(a) per ogni azione candidata. Resta l'ultimo passo del ciclo: trasformare questi valori in una scelta concreta.
+Alla fine del passo 3 l'agente ha valutato tutte le azioni candidate: per ciascuna ha calcolato un valore G(a), che riassume in un solo numero quanta informazione l'azione porterebbe (valore epistemico) e quanto avvicinerebbe l'agente ai suoi obiettivi (valore pragmatico). Più G(a) è bassa, più l'azione è conveniente.
+
+Resta l'ultimo passo del ciclo: passare da questi numeri a **una scelta concreta**, cioè decidere quale azione eseguire. A prima vista basterebbe prendere l'azione con la G più bassa. Nella pratica però conviene passare da un passaggio intermedio: trasformare i valori G(a) in **probabilità sulle azioni**. In questo modo l'agente non sa solo quale azione è la migliore, ma anche *di quanto* è migliore delle altre, e si può regolare quanto la scelta debba essere decisa o lasciare spazio alle alternative.
+
+La sezione è organizzata in quattro passaggi:
+
+- **1.6.1**: come trasformare i valori G(a) in probabilità, tramite la funzione softmax;
+- **1.6.2**: come la precisione γ regola quanto la scelta è decisa;
+- **1.6.3**: come si sceglie l'azione a partire dalle probabilità;
+- **1.6.4**: come l'azione eseguita chiude il ciclo e prepara l'istante successivo.
 
 ---
 
