@@ -368,3 +368,51 @@ L'azione appena eseguita non viene dimenticata: all'istante successivo entra nel
 Passo del ciclo	Cosa si calcola	Metodi che lo modificano
 Inferenza	la credenza q(sₜ)	Inferenza esplicita (aggiornamento bayesiano), PosteriorNet (inferenza ammortizzata)
 EFE, parte pragmatica	il valore pragmatico	Omeostatico (preferenze fisse), Estrinseco (valore appreso con TD Learning)
+
+
+### 1.6.1 Dai valori G(a) alle probabilità: la softmax
+
+Alla fine del passo 3 l'agente ha un valore G(a) per ogni azione. Questi valori però non sono probabilità: possono essere positivi o negativi, non sommano a 1 e non dicono *quanto* un'azione è preferibile alle altre. Serve una funzione che li trasformi in una **distribuzione di probabilità sulle azioni**, rispettando tre requisiti:
+
+1. le azioni con G **più basso** devono ricevere probabilità **più alta**, perché l'EFE va minimizzata;
+2. tutte le probabilità devono essere **positive**;
+3. devono **sommare a 1**.
+
+La funzione che li soddisfa si chiama **softmax**. Costruiamola un passo alla volta, seguendo un esempio con tre azioni: non fare nulla (G = 2.0), attivare il sensore (G = 1.5) e intervenire (G = 3.0).
+
+**Passo 1: cambiare segno.** Prendendo −G(a), l'ordine si inverte: l'azione migliore diventa quella con il valore più *alto*.
+
+| azione | G(a) | −G(a) |
+|---|---|---|
+| non fare nulla | 2.0 | −2.0 |
+| attivare il sensore | 1.5 | **−1.5** |
+| intervenire | 3.0 | −3.0 |
+
+**Passo 2: applicare l'esponenziale.** I valori sono ancora negativi, quindi non possono essere probabilità. L'esponenziale $e^{x}$ li rende tutti positivi **senza cambiarne l'ordine**: il valore più alto resta il più alto.
+
+| azione | −G(a) | $e^{-G(a)}$ |
+|---|---|---|
+| non fare nulla | −2.0 | 0.135 |
+| attivare il sensore | −1.5 | **0.223** |
+| intervenire | −3.0 | 0.050 |
+
+**Passo 3: normalizzare.** I valori sono positivi ma sommano a 0.408, non a 1. Dividendo ciascuno per la somma si ottengono probabilità vere. È lo stesso principio della normalizzazione vista con l'evidenza nella [sezione 1.3](#13-inferenza-dalla-likelihood-alla-credenza).
+
+| azione | $e^{-G(a)}$ | P(a) |
+|---|---|---|
+| non fare nulla | 0.135 | 0.135 / 0.408 = 0.33 |
+| attivare il sensore | 0.223 | 0.223 / 0.408 = **0.55** |
+| intervenire | 0.050 | 0.050 / 0.408 = 0.12 |
+
+**Passo 4: aggiungere la precisione γ.** Infine si moltiplica G(a) per un parametro γ, che regola quanto la scelta è decisa (sezione 1.6.2). Mettendo insieme i quattro passi si ottiene la formula completa:
+
+$$P(a) = \frac{e^{-\gamma\, G(a)}}{\sum_{a'} e^{-\gamma\, G(a')}}$$
+
+Il numeratore applica i passi 1, 2 e 4 all'azione a. Il denominatore somma lo stesso valore su tutte le azioni possibili a′ (passo 3). Spesso la si scrive in forma compatta come $P(a) = \sigma(-\gamma\, G(a))$, dove σ indica la softmax.
+
+> [!NOTE]
+> **Perché proprio l'esponenziale?** Per rendere i valori positivi si potrebbero usare anche altre funzioni, ma l'esponenziale ha una proprietà comoda: il rapporto tra le probabilità di due azioni dipende solo dalla **differenza** tra le loro EFE,
+>
+> $$\frac{P(a_1)}{P(a_2)} = e^{-\gamma\,(G(a_1) - G(a_2))}$$
+>
+> Conta quindi solo quanto un'azione è migliore dell'altra, non il valore assoluto di G. Inoltre, piccole differenze di EFE producono differenze di probabilità moderate, mentre differenze grandi le amplificano molto. Il nome *softmax* viene proprio da qui: è una versione "morbida" del massimo, che invece di scegliere solo il migliore assegna a ciascuna azione una probabilità proporzionale a quanto è buona.
