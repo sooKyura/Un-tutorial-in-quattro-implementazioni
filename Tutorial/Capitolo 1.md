@@ -311,10 +311,10 @@ Resta l'ultimo passo del ciclo: passare da questi numeri a **una scelta concreta
 
 La sezione è organizzata in quattro passaggi:
 
-- **1.6.1**: come trasformare i valori G(a) in probabilità, tramite la funzione softmax;
-- **1.6.2**: come la precisione γ regola quanto la scelta è decisa;
-- **1.6.3**: come si sceglie l'azione a partire dalle probabilità;
-- **1.6.4**: come l'azione eseguita chiude il ciclo e prepara l'istante successivo.
+- [sezione 1.6.1](#161-dall-efe-allazione): Come trasformare i valori G(a) in probabilità, tramite la funzione softmax;
+- [sezione 1.6.2](#162-Il-ruolo-della-precisione-γ): Come la precisione γ regola quanto la scelta è decisa;
+- [sezione 1.6.3](#163-La-scelta-dell-azione): Come si sceglie l'azione a partire dalle probabilità;
+- [sezione 1.6.4](#164-Chiusura-del-ciclo): Come l'azione eseguita chiude il ciclo e prepara l'istante successivo.
 
 ---
 
