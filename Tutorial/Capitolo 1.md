@@ -454,11 +454,31 @@ In altre parole, scegliere in modo deterministico equivale a usare la scelta sto
 
 ### 1.6.4 Chiusura del ciclo
 
-L'azione scelta viene eseguita e modifica il mondo: può cambiarne lo stato (per esempio un intervento correttivo) oppure cambiare quali osservazioni saranno disponibili (per esempio l'attivazione di un sensore). Il mondo produce una nuova osservazione e il ciclo della [Figura 1.1](#figura-11) ricomincia dal passo 1.
+L'azione scelta viene eseguita e modifica il mondo. Può farlo in due modi diversi, che corrispondono a due pezzi diversi del modello generativo:
 
-L'azione appena eseguita non viene dimenticata: all'istante successivo entra nel **prior predittivo** (sezione 1.3), perché l'agente la usa con il modello di transizione per prevedere dove si trova il mondo *prima* di guardare la nuova osservazione.
+- **azioni che cambiano lo stato**, come un intervento correttivo: modificano il modo in cui il mondo evolve, quindi agiscono sul **modello di transizione** Q(sₜ₊₁ | sₜ, aₜ);
+- **azioni che cambiano le osservazioni**, come l'attivazione di un sensore: non modificano lo stato del mondo, ma cambiano quali informazioni l'agente riceverà, quindi agiscono sulla **likelihood** Q(oₜ | sₜ).
 
-1.7 Dove intervengono i quattro metodi
+Le prime sono le azioni che portano verso gli obiettivi (valore pragmatico), le seconde quelle che servono a raccogliere informazione (valore epistemico).
+
+Dopo l'azione, il mondo produce una nuova osservazione e il ciclo della [Figura 1.1](#figura-11) ricomincia dal passo 1. L'azione appena eseguita però non viene dimenticata: all'istante successivo entra nel **prior predittivo** (sezione 1.3), perché l'agente la usa con il modello di transizione per prevedere dove si trova il mondo *prima* di guardare la nuova osservazione.
+
+#### Un giro completo del ciclo
+
+Per vedere come i pezzi del capitolo lavorano insieme, seguiamo l'agente per alcuni istanti:
+
+1. **Istante t.** Arriva un'osservazione ambigua, compatibile sia con lo stato normale sia con quello anomalo. L'inferenza produce una credenza incerta, ad esempio 50% e 50%. Calcolando l'EFE, attivare il sensore ha un valore epistemico alto, perché potrebbe chiarire la situazione: è l'azione con G più bassa e viene scelta.
+2. **Istante t+1.** Il sensore fornisce un'informazione in più. La nuova osservazione indica chiaramente un'anomalia e la credenza si sposta, ad esempio al 90% su "anomalo". Ora il valore epistemico è basso, perché non c'è più molto da scoprire, mentre il valore pragmatico dell'intervento è alto: l'agente sceglie di intervenire.
+3. **Istante t+2.** L'intervento riporta il sistema allo stato normale. Le osservazioni tornano compatibili con le preferenze P(o | C), la credenza si concentra su "normale" e l'azione migliore torna a essere non fare nulla.
+
+In tre giri del ciclo l'agente si è prima informato, poi ha agito e infine è tornato a una condizione stabile, **senza nessuna regola scritta a mano**: tutto è emerso dalla minimizzazione della VFE (per aggiornare le credenze) e dell'EFE (per scegliere le azioni).
+
+È questo ciclo che i quattro metodi dei capitoli successivi implementano, ciascuno modificando un passo diverso: l'inferenza delle credenze (passo 2) oppure il calcolo del valore pragmatico (passo 3).
+
+---
+
+### 1.7 Dove intervengono i quattro metodi
+
 Passo del ciclo	Cosa si calcola	Metodi che lo modificano
 Inferenza	la credenza q(sₜ)	Inferenza esplicita (aggiornamento bayesiano), PosteriorNet (inferenza ammortizzata)
 EFE, parte pragmatica	il valore pragmatico	Omeostatico (preferenze fisse), Estrinseco (valore appreso con TD Learning)
