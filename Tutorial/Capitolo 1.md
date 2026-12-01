@@ -349,7 +349,7 @@ $$P(a) = \sigma\big(-\gamma\ G(a)\big) = \frac{e^{-\gamma\ G(a)}}{\sum_{a'} e^{-
 
 Da notare che:
 
-- Il numeratore applica i passi 1, 2 e 4 all'azione a. Il denominatore somma lo stesso valore su tutte le azioni possibili al passo 3;
+- Il numeratore applica i passi 1, 2 e 4 all'azione a. Il denominatore somma lo stesso valore su tutte le azioni possibili (passo 3);
   
 - L'apice serve a distinguere due ruoli diversi della lettera "a" dove: nel numeratore, a è l'azione specifica di cui stai calcolando la probabilità mentre nel denominatore, a′ è una variabile che scorre su tutte le azioni possibili, una dopo l'altra, per sommarle.
 
@@ -358,15 +358,22 @@ Da notare che:
 >
 > $$\frac{P(a_1)}{P(a_2)} = e^{-\gamma\ (G(a_1) - G(a_2))}$$
 >
-> Conta quindi solo quanto un'azione è migliore dell'altra, non il valore assoluto di G. Inoltre, piccole differenze di EFE producono differenze di probabilità moderate, mentre differenze grandi le amplificano molto. Il nome *softmax* viene proprio da qui: è una versione "morbida" del massimo, che invece di scegliere solo il migliore assegna a ciascuna azione una probabilità proporzionale a quanto è buona.
+> Conta quindi solo quanto un'azione è migliore dell'altra, non il valore assoluto di G. Inoltre, piccole differenze di EFE producono differenze di probabilità moderate, mentre differenze grandi le amplificano molto. Il nome *softmax* viene proprio da qui: è una versione "morbida" del massimo, che invece di scegliere solo il migliore assegna a ogni azione una probabilità tanto più alta quanto più bassa è la sua EFE.
 
 ---
 
 ### 1.6.2 Il ruolo della precisione γ
 
-Il parametro **γ (precisione)** controlla quanto l'agente è "deciso" nella scelta. Moltiplica tutti i valori di G prima della softmax e quindi amplifica o riduce le differenze tra un'azione e l'altra.
+Il parametro **γ (precisione)** controlla quanto l'agente è "deciso" nella scelta. Per capire come, ricordiamo dalla sezione 1.6.1 che il rapporto tra le probabilità di due azioni dipende dalla differenza tra le loro EFE, **moltiplicata per γ**:
 
-*Esempio.* Un agente ha tre azioni con questi valori di EFE: non fare nulla G = 2.0, attivare il sensore G = 1.5, intervenire G = 3.0. L'azione migliore è attivare il sensore, che ha la G più bassa. Le probabilità cambiano molto a seconda di γ:
+$$\frac{P(a_1)}{P(a_2)} = e^{-\gamma\,(G(a_1) - G(a_2))}$$
+
+γ agisce quindi come una "lente" sulle differenze tra le azioni. Nell'esempio, attivare il sensore ha un'EFE più bassa di 0.5 rispetto a non fare nulla:
+
+- con **γ = 0.1** la differenza diventa 0.1 × 0.5 = 0.05, quindi il sensore è preferito solo di $e^{0.05} \approx 1.05$ volte: quasi niente;
+- con **γ = 5** la differenza diventa 5 × 0.5 = 2.5, quindi il sensore è preferito di $e^{2.5} \approx 12$ volte.
+
+Riprendendo l'esempio della sezione precedente, le probabilità delle tre azioni cambiano così:
 
 | azione | G(a) | γ = 0.1 | γ = 1 | γ = 5 |
 |---|---|---|---|---|
@@ -376,8 +383,15 @@ Il parametro **γ (precisione)** controlla quanto l'agente è "deciso" nella sce
 
 *Tabella 1.2 – Effetto della precisione γ sulla distribuzione delle azioni*
 
-- con **γ basso** le probabilità sono quasi uguali: l'agente è "indeciso" e le differenze tra le azioni contano poco;
-- con **γ alto** quasi tutta la probabilità va sull'azione migliore: l'agente è "sicuro" della sua scelta.
+- con **γ basso** le differenze tra le EFE vengono "schiacciate" e le probabilità diventano quasi uguali: l'agente è indeciso e sceglierebbe quasi a caso;
+- con **γ alto** le differenze vengono amplificate e quasi tutta la probabilità va sull'azione migliore: l'agente è sicuro della sua scelta.
+
+Nei due casi estremi:
+
+- per **γ → 0** tutte le azioni hanno la stessa probabilità, cioè la scelta è completamente casuale;
+- per **γ → ∞** tutta la probabilità va sull'azione con EFE minima, cioè la scelta coincide con l'**argmin** di G.
+
+Il nome "precisione" si può leggere anche così: γ esprime **quanto l'agente si fida delle proprie stime di EFE**. Se il modello è affidabile ha senso un γ alto e si segue la stima; se è ancora impreciso, ad esempio all'inizio dell'apprendimento, un γ più basso lascia spazio anche ad azioni che sembrano peggiori. Nelle implementazioni di questo tutorial γ è un parametro fissato a mano.
   
 ---
 
@@ -408,6 +422,4 @@ Passo del ciclo	Cosa si calcola	Metodi che lo modificano
 Inferenza	la credenza q(sₜ)	Inferenza esplicita (aggiornamento bayesiano), PosteriorNet (inferenza ammortizzata)
 EFE, parte pragmatica	il valore pragmatico	Omeostatico (preferenze fisse), Estrinseco (valore appreso con TD Learning)
 
-
-### 1.6.1 Dai valori G(a) alle probabilità: la softmax
 
