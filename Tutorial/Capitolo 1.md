@@ -366,7 +366,7 @@ Da notare che:
 
 Il parametro **γ (precisione)** controlla quanto l'agente è "deciso" nella scelta. Per capire come, ricordiamo dalla sezione [sezione 1.6.1](#161-dall-efe-allazione) che il rapporto tra le probabilità di due azioni dipende dalla differenza tra le loro EFE, **moltiplicata per γ**:
 
-$$\frac{P(a_1)}{P(a_2)} = e^{-\gamma\,(G(a_1) - G(a_2))}$$
+$$\frac{P(a_1)}{P(a_2)} = e^{-\gamma\ (G(a_1) - G(a_2))}$$
 
 γ agisce quindi come una "lente" sulle differenze tra le azioni. Nell'esempio, attivare il sensore ha un'EFE più bassa di 0.5 rispetto a non fare nulla:
 
