@@ -473,8 +473,6 @@ Per vedere come i pezzi del capitolo lavorano insieme, seguiamo l'agente per alc
 
 In tre giri del ciclo l'agente si è prima informato, poi ha agito e infine è tornato a una condizione stabile, **senza nessuna regola scritta a mano**: tutto è emerso dalla minimizzazione della VFE (per aggiornare le credenze) e dell'EFE (per scegliere le azioni).
 
-È questo ciclo che i quattro metodi dei capitoli successivi implementano, ciascuno modificando un passo diverso: l'inferenza delle credenze (passo 2) oppure il calcolo del valore pragmatico (passo 3).
-
 ---
 
 ### 1.7 Dove intervengono i quattro metodi
