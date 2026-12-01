@@ -244,6 +244,7 @@ In sintesi, VFE ed EFE hanno la stessa struttura ma ruoli diversi nel ciclo, com
 | guarda | il passato (osservazione già ricevuta) | il futuro (osservazioni previste) |
 | osservazione | fissa, quella reale | incerta, quindi si fa una media su tutte quelle possibili |
 | serve a | aggiornare la credenza (passo 2 del ciclo) | scegliere l'azione (passo 3 del ciclo) |
+
 *Tabella 1.1 – Confronto tra Variational Free Energy ed Expected Free Energy*
 
 
