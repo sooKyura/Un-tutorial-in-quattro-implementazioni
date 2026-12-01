@@ -370,8 +370,8 @@ $$\frac{P(a_1)}{P(a_2)} = e^{-\gamma\,(G(a_1) - G(a_2))}$$
 
 γ agisce quindi come una "lente" sulle differenze tra le azioni. Nell'esempio, attivare il sensore ha un'EFE più bassa di 0.5 rispetto a non fare nulla:
 
-- con **γ = 0.1** la differenza diventa 0.1 × 0.5 = 0.05, quindi il sensore è preferito solo di $e^{0.05} \approx 1.05$ volte: quasi niente;
-- con **γ = 5** la differenza diventa 5 × 0.5 = 2.5, quindi il sensore è preferito di $e^{2.5} \approx 12$ volte.
+- Con **γ = 0.1** la differenza diventa 0.1 × 0.5 = 0.05, quindi il sensore è preferito solo di $e^{0.05} \approx 1.05$ volte: quasi niente;
+- Con **γ = 5** la differenza diventa 5 × 0.5 = 2.5, quindi il sensore è preferito di $e^{2.5} \approx 12$ volte.
 
 Riprendendo l'esempio della sezione precedente, le probabilità delle tre azioni cambiano così:
 
@@ -383,15 +383,15 @@ Riprendendo l'esempio della sezione precedente, le probabilità delle tre azioni
 
 *Tabella 1.2 – Effetto della precisione γ sulla distribuzione delle azioni*
 
-- con **γ basso** le differenze tra le EFE vengono "schiacciate" e le probabilità diventano quasi uguali: l'agente è indeciso e sceglierebbe quasi a caso;
-- con **γ alto** le differenze vengono amplificate e quasi tutta la probabilità va sull'azione migliore: l'agente è sicuro della sua scelta.
+- Con **γ basso** le differenze tra le EFE vengono "schiacciate" e le probabilità diventano quasi uguali: l'agente è indeciso e sceglierebbe quasi a caso;
+- Con **γ alto** le differenze vengono amplificate e quasi tutta la probabilità va sull'azione migliore: l'agente è sicuro della sua scelta.
 
 Nei due casi estremi:
 
-- per **γ → 0** tutte le azioni hanno la stessa probabilità, cioè la scelta è completamente casuale;
-- per **γ → ∞** tutta la probabilità va sull'azione con EFE minima, cioè la scelta coincide con l'**argmin** di G.
+- Per **γ → 0** tutte le azioni hanno la stessa probabilità, cioè la scelta è completamente casuale;
+- Per **γ → ∞** tutta la probabilità va sull'azione con EFE minima, cioè la scelta coincide con l'**argmin** di G.
 
-Il nome "precisione" si può leggere anche così: γ esprime **quanto l'agente si fida delle proprie stime di EFE**. Se il modello è affidabile ha senso un γ alto e si segue la stima; se è ancora impreciso, ad esempio all'inizio dell'apprendimento, un γ più basso lascia spazio anche ad azioni che sembrano peggiori. Nelle implementazioni di questo tutorial γ è un parametro fissato a mano.
+Il nome "precisione" si può leggere anche così: γ esprime **quanto l'agente si fida delle proprie stime di EFE**. Se il modello è affidabile ha senso un γ alto e si segue la stima; se è ancora impreciso, ad esempio all'inizio dell'apprendimento, un γ più basso lascia spazio anche ad azioni che sembrano peggiori. 
   
 ---
 
