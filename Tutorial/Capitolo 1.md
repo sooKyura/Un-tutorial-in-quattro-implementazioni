@@ -299,4 +299,4 @@ Per esempio, un agente che monitora un sistema può scegliere tra tre azioni: no
 | l'agente è incerto: normale o anomalo? | alto per il sensore aggiuntivo | simile per tutte le azioni | **attivare il sensore** |
 | l'agente è sicuro che c'è un'anomalia | basso (non c'è più nulla da scoprire) | alto per l'intervento correttivo | **intervenire** |
 
-Lo stesso criterio produce comportamenti diversi a seconda di quanto l'agente sa: prima si informa, poi agisce. Una regola a soglie fissa, come quella vista nella sezione 1.1, non ha questa capacità.
+Lo stesso criterio produce comportamenti diversi a seconda di quanto l'agente sa: quando è incerto si informa, quando è sicuro agisce. Una regola a soglie fissa, come quella vista nella sezione [sezione 1.1](#11-Perché-non-bastano-le-regole-fisse), non può farlo: decide guardando solo il valore dell'osservazione e, non avendo una credenza, non sa distinguere quando le conviene raccogliere informazione e quando invece intervenire.
