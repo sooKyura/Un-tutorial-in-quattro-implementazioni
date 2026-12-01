@@ -492,9 +492,9 @@ Il resto del ciclo, cioè l'osservazione, il valore epistemico e la selezione de
 
 I metodi sono presentati in ordine di difficoltà di implementazione crescente:
 
-1. **Capitolo 2** – EFE con valore pragmatico omeostatico;
-2. **Capitolo 3** – Inferenza esplicita delle credenze tramite aggiornamento bayesiano;
-3. **Capitolo 4** – EFE con valore pragmatico estrinseco appreso con TD Learning;
-4. **Capitolo 5** – Inferenza ammortizzata tramite rete neurale (PosteriorNet).
+---
+
+> [!TIP]
+> **Per approfondire.** Questo capitolo ha introdotto solo i concetti necessari a seguire le implementazioni. Chi vuole approfondire la teoria trova una trattazione più completa nel tutorial [*Titolo del tutorial*](LINK), su cui si basa questo capitolo. Lì sono trattati in dettaglio anche argomenti che qui abbiamo solo accennato o tralasciato: le diverse interpretazioni della probabilità, i Markov Decision Process (MDP e POMDP), il Markov blanket e la derivazione completa dell'Expected Free Energy.
 
 
