@@ -479,8 +479,24 @@ In tre giri del ciclo l'agente si è prima informato, poi ha agito e infine è t
 
 ### 1.7 Dove intervengono i quattro metodi
 
-Passo del ciclo	Cosa si calcola	Metodi che lo modificano
-Inferenza	la credenza q(sₜ)	Inferenza esplicita (aggiornamento bayesiano), PosteriorNet (inferenza ammortizzata)
-EFE, parte pragmatica	il valore pragmatico	Omeostatico (preferenze fisse), Estrinseco (valore appreso con TD Learning)
+Il ciclo descritto in questo capitolo è comune a tutti gli agenti di Active Inference. I quattro metodi presentati nei capitoli successivi non lo cambiano nella struttura: ciascuno modifica **uno solo dei passi**, scegliendo un modo diverso di calcolare una delle quantità introdotte finora. La [Tabella 1.3](#tabella-13) riassume quale passo modifica ciascun metodo.
+
+<a id="tabella-13"></a>
+
+| Passo del ciclo | Cosa si calcola | Metodi che lo modificano |
+|---|---|---|
+| **Inferenza** (passo 2) | la credenza q(sₜ) | **Inferenza esplicita**: aggiornamento bayesiano (sezione 1.3)<br>**PosteriorNet**: inferenza ammortizzata con una rete neurale |
+| **EFE, parte pragmatica** (passo 3) | il valore pragmatico | **Omeostatico**: preferenze fisse definite a priori<br>**Estrinseco**: valore appreso dall'esperienza con TD Learning |
+
+*Tabella 1.3 – Passi del ciclo modificati dai quattro metodi*
+
+Il resto del ciclo, cioè l'osservazione, il valore epistemico e la selezione dell'azione tramite softmax, resta invariato in tutti i metodi. Così ogni capitolo successivo può concentrarsi solo sulla parte che cambia, e il confronto tra i metodi mette in evidenza l'effetto di quella singola scelta.
+
+I metodi sono presentati in ordine di difficoltà di implementazione crescente:
+
+1. **Capitolo 2** – EFE con valore pragmatico omeostatico;
+2. **Capitolo 3** – Inferenza esplicita delle credenze tramite aggiornamento bayesiano;
+3. **Capitolo 4** – EFE con valore pragmatico estrinseco appreso con TD Learning;
+4. **Capitolo 5** – Inferenza ammortizzata tramite rete neurale (PosteriorNet).
 
 
