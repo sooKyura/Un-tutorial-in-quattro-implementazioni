@@ -339,10 +339,30 @@ Il parametro **γ (precisione)** controlla quanto l'agente è "deciso" nella sce
 
 - con **γ basso** le probabilità sono quasi uguali: l'agente è "indeciso" e le differenze tra le azioni contano poco;
 - con **γ alto** quasi tutta la probabilità va sull'azione migliore: l'agente è "sicuro" della sua scelta.
+  
 ---
 
+### 1.6.3 La scelta dell'azione
 
-Poi sceglie l'azione più probabile, cioè quella con EFE minima. Più γ è alto, più la scelta è decisa. L'azione viene eseguita, il mondo cambia, arriva una nuova osservazione e il ciclo ricomincia.
+Dalla distribuzione P(a) l'azione si può scegliere in due modi:
+
+- **in modo deterministico**, prendendo l'azione più probabile, cioè quella con EFE minima:
+
+  $$a_t = \arg\max_a P(a) = \arg\min_a G(a)$$
+
+  È la scelta più semplice e rende il comportamento riproducibile e facile da analizzare;
+
+- **in modo stocastico**, estraendo l'azione a caso secondo le probabilità P(a). Così anche le azioni non ottimali hanno qualche possibilità di essere scelte, e γ decide quanto spesso succede.
+
+Nelle implementazioni di questo tutorial si usa la scelta deterministica. La softmax resta comunque utile, perché le probabilità P(a) mostrano quanto l'agente era convinto della sua scelta e si possono registrare per analizzarne il comportamento.
+
+---
+
+### 1.6.4 Chiusura del ciclo
+
+L'azione scelta viene eseguita e modifica il mondo: può cambiarne lo stato (per esempio un intervento correttivo) oppure cambiare quali osservazioni saranno disponibili (per esempio l'attivazione di un sensore). Il mondo produce una nuova osservazione e il ciclo della [Figura 1.1](#figura-11) ricomincia dal passo 1.
+
+L'azione appena eseguita non viene dimenticata: all'istante successivo entra nel **prior predittivo** (sezione 1.3), perché l'agente la usa con il modello di transizione per prevedere dove si trova il mondo *prima* di guardare la nuova osservazione.
 
 1.7 Dove intervengono i quattro metodi
 Passo del ciclo	Cosa si calcola	Metodi che lo modificano
