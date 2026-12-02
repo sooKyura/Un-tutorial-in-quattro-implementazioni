@@ -125,3 +125,32 @@ Questa struttura rende il confronto con gli altri metodi molto diretto. Il metod
 
 # 2.3 Esempio di riferimento: un termostato intelligente
 
+Per rendere concreto il metodo usiamo come esempio un **termostato intelligente**, che deve mantenere la temperatura di una stanza vicina a un valore desiderato. È l'esempio ideale per il metodo omeostatico, perché l'obiettivo è esattamente quello descritto nella [sezione 2.1](#21-L-idea-:-l-omeostasi): mantenere una grandezza vicina a un valore di riferimento.
+
+**Stato nascosto.** È la temperatura reale della stanza insieme alla sua velocità di variazione, $s = [T, \dot{T}]$. Il simbolo $\dot{T}$ (con il punto sopra) indica quanto velocemente la temperatura sta cambiando: se è positivo la stanza si sta scaldando, se è negativo si sta raffreddando. Conoscerlo aiuta l'agente a prevedere dove sarà la temperatura tra qualche istante. L'agente non conosce lo stato esattamente, ma solo attraverso le osservazioni.
+
+**Osservazione.** È la lettura di un sensore di temperatura, affetta da rumore.
+
+**Azioni pragmatiche.** Sono le azioni che contano per questo metodo, perché sono quelle che avvicinano o allontanano la temperatura dal target. Il termostato ne ha due:
+
+- **accendere il riscaldamento**: la temperatura prevista sale, quindi conviene quando la stanza è sotto il target;
+- **spegnere il riscaldamento**: la temperatura scende verso quella esterna, quindi conviene quando la stanza è sopra il target o sta per superarlo.
+
+Per ciascuna delle due azioni l'agente prevede la temperatura futura $\hat{T}(a)$ e calcola il costo quadratico $\big(\hat{T}(a) - T^*\big)^2$ della sezione 2.1.1. L'azione con costo più basso è quella che porta la stanza più vicino al target. Accendere il riscaldamento ha anche un **costo energetico**: l'agente ha un budget limitato, e se lo esaurisce la simulazione termina. Un buon agente deve quindi scaldare quando serve, senza sprecare energia.
+
+**Azioni epistemiche.** L'agente può anche scegliere ogni quanto leggere il sensore: più spesso quando è incerto, più raramente quando è sicuro. Queste azioni non cambiano la temperatura e quindi non contribuiscono al valore pragmatico. Servono solo a ridurre l'incertezza, e il loro calcolo è lo stesso in tutti i metodi (sezione 2.4).
+
+**Target.** È la temperatura desiderata, che cambia con la stagione. Questo mostra che "target fisso" non significa "sempre lo stesso numero": il target può cambiare, purché cambi in modo noto all'agente.
+
+<a id="tabella-24"></a>
+
+| Stagione | Temperatura esterna | Target interno |
+|---|---|---|
+| Inverno | 0 °C | 20.0 °C |
+| Primavera | 15 °C | 21.0 °C |
+| Estate | 35 °C | 24.0 °C |
+| Autunno | 12 °C | 20.5 °C |
+
+*Tabella 2.3 – Target del termostato nelle diverse stagioni*
+
+A differenza dell'esempio del Capitolo 1, qui lo stato è **continuo**: la temperatura può assumere qualsiasi valore, non solo "normale" o "anomalo". Le idee restano le stesse, cambia solo la forma della credenza: invece di una probabilità per ciascuno stato, l'agente mantiene una **distribuzione gaussiana**, descritta da una **media** (la temperatura più probabile) e da una **varianza** (quanto l'agente è incerto).
