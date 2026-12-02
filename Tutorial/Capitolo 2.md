@@ -256,3 +256,43 @@ L'EFE è quindi la somma di due "costi", e l'agente sceglie l'azione con G più 
 - lascia l'agente **il meno incerto possibile** (primo termine piccolo).
 
 Quando l'agente è sicuro della temperatura, il primo termine è simile per tutte le azioni e la scelta dipende soprattutto dalla distanza dal target. Quando è incerto, le azioni che riducono la varianza guadagnano importanza. È lo stesso bilanciamento tra esplorazione e sfruttamento visto nella [sezione 1.5.3](./Capitolo%201.md#153-esplorazione-e-sfruttamento).
+
+---
+
+# 2.5 Esempio numerico
+
+Prima di passare al codice, applichiamo le formule della [sezione 2.4](#24-formule-chiave) a un caso concreto, facendo i calcoli a mano.
+
+**Situazione 1: la stanza è fredda.** Siamo in inverno, quindi il target è $T^* = 20$ °C. La credenza attuale dell'agente è una temperatura di 18.5 °C. Per semplicità supponiamo che entrambe le azioni lascino la stessa varianza prevista, $\sigma^2_{\text{pred}} = 1$: il termine epistemico vale $\tfrac{1}{2}\ln 1 = 0$ per tutte e due, quindi conta solo la parte pragmatica.
+
+| Azione | Temperatura prevista $\hat{T}$ | Costo pragmatico $(\hat{T} - 20)^2$ | G(a) | P(a) con γ = 1 |
+|---|---|---|---|---|
+| spegnere | 18.0 °C | 4.00 | 4.00 | 0.02 |
+| accendere | 19.5 °C | 0.25 | **0.25** | **0.98** |
+
+*Tabella 2.5 – EFE delle due azioni quando la stanza è sotto il target*
+
+Accendere porta la temperatura molto più vicina al target, quindi ha la G più bassa e quasi tutta la probabilità: l'agente **accende il riscaldamento**.
+
+**Situazione 2: la stanza sta per superare il target.** Qualche istante dopo la temperatura è salita a 20.3 °C, e la situazione si ribalta:
+
+| Azione | Temperatura prevista $\hat{T}$ | Costo pragmatico $(\hat{T} - 20)^2$ | G(a) | P(a) con γ = 1 |
+|---|---|---|---|---|
+| spegnere | 19.8 °C | 0.04 | **0.04** | **0.84** |
+| accendere | 21.3 °C | 1.69 | 1.69 | 0.16 |
+
+*Tabella 2.6 – EFE delle due azioni quando la stanza è vicina al target*
+
+Ora conviene **spegnere**: continuare a scaldare porterebbe la temperatura oltre il target. Il costo quadratico produce quindi in modo naturale un comportamento di **regolazione**: l'agente accende quando è sotto il target e spegne quando sta per superarlo, senza che nessuno abbia scritto una regola del tipo "se T < 20 accendi".
+
+**Situazione 3: il ruolo del termine epistemico.** Il termine epistemico entra in gioco quando le azioni portano a incertezze diverse. Supponiamo che l'agente debba scegliere ogni quanto leggere il sensore e che le due opzioni lascino la stessa temperatura prevista, quindi lo stesso costo pragmatico. Cambia solo la varianza prevista:
+
+| Azione | Varianza prevista $\sigma^2_{\text{pred}}$ | Termine epistemico $\tfrac{1}{2}\ln \sigma^2_{\text{pred}}$ |
+|---|---|---|
+| leggere il sensore spesso | 0.5 | **−0.35** |
+| leggere il sensore raramente | 2.0 | +0.35 |
+
+*Tabella 2.7 – Contributo del termine epistemico all'EFE*
+
+Leggere il sensore spesso mantiene la credenza più precisa, quindi abbassa la G dell'azione: a parità di temperatura prevista, l'agente preferisce **informarsi** quando questo riduce la sua incertezza, anche se l'azione non cambia la temperatura della stanza.
+
