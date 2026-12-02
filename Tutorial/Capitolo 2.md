@@ -225,7 +225,7 @@ Il valore epistemico misura **quanto un'azione aiuta l'agente a ridurre la propr
 
 Il metodo usa una versione **semplificata**: invece di chiedersi *"quanto cambierò idea?"*, si chiede *"quanto sarò incerto dopo l'azione?"*. L'idea è che un'azione utile per informarsi è quella che lascia l'agente con una credenza più precisa.
 
-Per misurare l'incertezza di una credenza gaussiana si usa la sua **entropia** (sezione 1.4.1), che dipende solo dalla varianza:
+Per misurare l'incertezza di una credenza gaussiana si usa la sua **entropia** [sezione 1.4.1](#241-Il-valore-pragmatico), che dipende solo dalla varianza:
 
 $$H = \tfrac{1}{2}\ln\big(2 \pi e \sigma^2\big)$$
 
@@ -233,7 +233,7 @@ Più la varianza è grande, più la gaussiana è "larga" e più l'entropia è al
 
 $$V_{\text{epist}}(a) = -\tfrac{1}{2}\ln \sigma^2_{\text{pred}}(a)$$
 
-dove $\sigma^2_{\text{pred}}(a)$ è la varianza della temperatura prevista dopo l'azione, calcolata con la fase di predizione del filtro di Kalman (sezione 2.3.1).
+dove $\sigma^2_{\text{pred}}(a)$ è la varianza della temperatura prevista dopo l'azione, calcolata con la fase di predizione del filtro di Kalman [sezione 2.3.1](#231-Inferenza-con-il-filtro-di-Kalman).
 
 **Un esempio.** Se l'agente legge il sensore più spesso, la credenza viene corretta più frequentemente e la varianza prevista resta piccola, quindi il valore epistemico è alto. Se legge il sensore raramente, la varianza cresce tra una lettura e l'altra, quindi il valore epistemico è basso. Quando l'agente è molto incerto, le azioni che riducono la varianza diventano quindi più convenienti.
 
@@ -255,4 +255,4 @@ L'EFE è quindi la somma di due "costi", e l'agente sceglie l'azione con G più 
 - porta la temperatura **vicino al target** (secondo termine piccolo);
 - lascia l'agente **il meno incerto possibile** (primo termine piccolo).
 
-Quando l'agente è sicuro della temperatura, il primo termine è simile per tutte le azioni e la scelta dipende soprattutto dalla distanza dal target. Quando è incerto, le azioni che riducono la varianza guadagnano importanza. È lo stesso bilanciamento tra esplorazione e sfruttamento visto nella [sezione 1.5.3](./Capitolo%201.md#153-esplorazione-e-sfruttamento), qui in una forma molto semplice.
+Quando l'agente è sicuro della temperatura, il primo termine è simile per tutte le azioni e la scelta dipende soprattutto dalla distanza dal target. Quando è incerto, le azioni che riducono la varianza guadagnano importanza. È lo stesso bilanciamento tra esplorazione e sfruttamento visto nella [sezione 1.5.3](./Capitolo%201.md#153-esplorazione-e-sfruttamento).
