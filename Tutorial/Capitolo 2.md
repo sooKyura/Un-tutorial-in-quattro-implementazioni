@@ -188,4 +188,4 @@ dove:
 Dopo l'aggiornamento l'incertezza **diminuisce**, perché l'osservazione ha portato nuova informazione.
 
 > [!NOTE]
-> **Kalman e la VFE.** Nel caso gaussiano lineare il filtro di Kalman calcola il posterior **esatto**: la credenza q coincide con il posterior vero, quindi l'errore di approssimazione della [sezione 1.4](./Capitolo%201.md#14-variational-free-energy-vfe) è zero e la VFE è uguale alla sorpresa. Il termine $o - H \mu^-$ è l'**errore di predizione**, cioè la differenza tra ciò che l'agente si aspettava di osservare e ciò che ha osservato davvero: è proprio la quantità che la minimizzazione della VFE cerca di ridurre.
+> **Kalman e la VFE.** Nel caso gaussiano lineare il filtro di Kalman calcola il posterior **esatto**: la credenza q coincide con il posterior vero, quindi l'errore di approssimazione è zero e la VFE è uguale alla sorpresa. Il termine $o - H \mu^-$ è l'**errore di predizione**, cioè la differenza tra ciò che l'agente si aspettava di osservare e ciò che ha osservato davvero: è proprio la quantità che la minimizzazione della VFE cerca di ridurre.
