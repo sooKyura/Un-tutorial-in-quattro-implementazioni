@@ -92,16 +92,17 @@ Quando invece l'obiettivo è più complesso, ad esempio se essere troppo caldi �
 
 # 2.2 Dove si colloca nel ciclo
 
-La Tabella 2.1 mostra come si realizza ogni passo del ciclo in questo metodo. L'unico passo che lo caratterizza è la parte pragmatica dell'EFE; gli altri sono le scelte più semplici compatibili con l'esempio usato.
+Come visto nella [sezione 1.7](./Capitolo%201.md#17-dove-intervengono-i-quattro-metodi), ogni metodo modifica un solo passo del ciclo dell'Active Inference. La [Tabella 2.2](#tabella-22) mostra come si realizza ciascun passo in questo metodo. L'unico che lo caratterizza è la **parte pragmatica dell'EFE**; gli altri sono le scelte più semplici compatibili con l'esempio usato in questo capitolo.
 
-<a id="tabella-21"></a>
+<a id="tabella-22"></a>
 
-Passo del ciclo	In questo metodo
-1. Osservazione	una misura rumorosa della grandezza da controllare (es. la temperatura)
-2. Inferenza	credenza gaussiana aggiornata con un filtro di Kalman
-3. EFE – epistemico	quanto l'azione riduce l'incertezza prevista
-3. EFE – pragmatico	costo quadratico della distanza dal target ← ciò che caratterizza il metodo
-4. Azione	l'azione con EFE minima
+| Passo del ciclo | In questo metodo |
+|---|---|
+| **1. Osservazione** | una misura rumorosa della grandezza da controllare (es. la temperatura) |
+| **2. Inferenza** | credenza gaussiana aggiornata con un filtro di Kalman |
+| **3. EFE – epistemico** | quanto l'azione riduce l'incertezza prevista |
+| **3. EFE – pragmatico** | **costo quadratico della distanza dal target** ← *ciò che caratterizza il metodo* |
+| **4. Azione** | l'azione con EFE minima |
 
-Tabella 2.1 – Il ciclo dell'Active Inference nel metodo omeostatico
+*Tabella 2.2 – Il ciclo dell'Active Inference nel metodo omeostatico*
 
