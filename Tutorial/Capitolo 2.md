@@ -221,7 +221,7 @@ Che è il valore pragmatico cambiato di segno: più la temperatura prevista è l
 
 ## 2.4.2 Il valore epistemico
 
-Il valore epistemico misura **quanto un'azione aiuta l'agente a ridurre la propria incertezza**. Nella sezione 1.5 è stato definito come *information gain*, cioè quanto l'agente si aspetta di cambiare idea dopo aver osservato. Calcolarlo esattamente richiede però di considerare tutte le osservazioni possibili e, per ciascuna, la credenza che ne deriverebbe.
+Il valore epistemico misura **quanto un'azione aiuta l'agente a ridurre la propria incertezza**. Nella [sezione 1.5](./Capitolo%201.md#15-expected-free-energy-efe) è stato definito come *information gain*, cioè quanto l'agente si aspetta di cambiare idea dopo aver osservato. Calcolarlo esattamente richiede però di considerare tutte le osservazioni possibili e, per ciascuna, la credenza che ne deriverebbe.
 
 Il metodo usa una versione **semplificata**: invece di chiedersi *"quanto cambierò idea?"*, si chiede *"quanto sarò incerto dopo l'azione?"*. L'idea è che un'azione utile per informarsi è quella che lascia l'agente con una credenza più precisa.
 
