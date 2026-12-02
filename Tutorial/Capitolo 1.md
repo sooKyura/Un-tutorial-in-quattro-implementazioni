@@ -15,6 +15,7 @@ L'Active Inference affronta entrambi i problemi. L'agente mantiene una credenza 
 
 ![ciclo_active_inference](./Image/ciclo_active_inference.png)
 <a id="figura-11"></a>
+![Figura 1.1](./immagini/figura-1-1.png)
 *Figura 1.1 – Il ciclo dell'Active Inference*
 
 Come mostrato in [Figura 1.1](#figura-11), il ciclo si compone di quattro passi:
