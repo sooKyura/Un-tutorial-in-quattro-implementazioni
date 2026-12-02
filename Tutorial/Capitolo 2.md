@@ -125,7 +125,7 @@ Questa struttura rende il confronto con gli altri metodi molto diretto. Il metod
 
 # 2.3 Esempio di riferimento: un termostato intelligente
 
-Per rendere concreto il metodo usiamo come esempio un **termostato intelligente**, che deve mantenere la temperatura di una stanza vicina a un valore desiderato. È l'esempio ideale per il metodo omeostatico, perché l'obiettivo è esattamente quello descritto nella [sezione 2.1](#21-L-idea-:-l-omeostasi): mantenere una grandezza vicina a un valore di riferimento.
+Per rendere concreto il metodo usiamo come esempio un **termostato intelligente**, che deve mantenere la temperatura di una stanza vicina a un valore desiderato. È l'esempio ideale per il metodo omeostatico, perché l'obiettivo è esattamente quello descritto nella [sezione 2.1](#21-lidea-lomeostasi): mantenere una grandezza vicina a un valore di riferimento.
 
 **Stato nascosto.** È la temperatura reale della stanza insieme alla sua velocità di variazione, $s = [T, \dot{T}]$. Il simbolo $\dot{T}$ (con il punto sopra) indica quanto velocemente la temperatura sta cambiando: se è positivo la stanza si sta scaldando, se è negativo si sta raffreddando. Conoscerlo aiuta l'agente a prevedere dove sarà la temperatura tra qualche istante. L'agente non conosce lo stato esattamente, ma solo attraverso le osservazioni.
 
