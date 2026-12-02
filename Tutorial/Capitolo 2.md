@@ -33,10 +33,6 @@ Le preferenze sono quindi **fisse**: vengono definite una volta da chi progetta 
 
 ## 2.1.1 Perché un costo quadratico
 
-Per misurare quanto una previsione è lontana dal target si usa il **quadrato della distanza**:
-
-$$C_{\text{prag}}(a) = \big(\hat{T}(a) - T^*\big)^2$$
-
 Per decidere quale azione è migliore, l'agente deve misurare **quanto ogni azione lo allontana dal target**. Costruiamo questa misura un passo alla volta.
 
 **Passo 1: la previsione.** Per ogni azione candidata a, l'agente usa il suo modello generativo per prevedere quale valore avrà la grandezza controllata dopo l'azione. Nel caso del termostato, è la temperatura prevista, che indichiamo con $\hat{T}(a)$ (il "cappello" indica che è una stima, non il valore reale).
@@ -47,7 +43,7 @@ $$\hat{T}(a) - T^*$$
 
 Questa differenza però ha un segno: è positiva se la temperatura prevista è sopra il target, negativa se è sotto. Un errore di +2 °C e uno di −2 °C sono ugualmente sbagliati, ma come numeri sono diversi.
 
-**Passo 3: il quadrato.** Elevando al quadrato la differenza, il segno sparisce e si ottiene il **costo pragmatico**:
+**Passo 3: il quadrato.** Elevando al quadrato la differenza, il segno sparisce e si ottiene il **costo pragmatico**: 
 
 $$C_{\text{prag}}(a) = \big(\hat{T}(a) - T^*\big)^2$$
 
@@ -212,7 +208,7 @@ Il valore pragmatico è già stato ricavato nella [sezione 2.1.1](#211-perché-u
 
 $$C_{\text{prag}}(a) = \big(\hat{T}(a) - T^*\big)^2$$
 
-Che è il valore pragmatico cambiato di segno: più la temperatura prevista è lontana dal target, più il costo è alto.
+che è il valore pragmatico cambiato di segno: più la temperatura prevista è lontana dal target, più il costo è alto.
 
 > [!NOTE]
 > **Perché è un'approssimazione.** La formula esatta del valore pragmatico fa la media del logaritmo su **tutte** le temperature possibili dopo l'azione, non solo su quella più probabile. Per una gaussiana questa media vale $(\hat{T} - T^*)^2 + \sigma^2_{\text{pred}}$, cioè aggiunge anche la varianza prevista. Usare solo la temperatura più probabile $\hat{T}$ è una semplificazione molto comune: ignora quanto la previsione è incerta nella parte pragmatica, ma l'incertezza viene comunque considerata nella parte epistemica.
@@ -274,7 +270,7 @@ Per isolare il termine pragmatico, supponiamo che entrambe le azioni lascino la 
 | spegnere | 18.0 °C | 4.00 | 4.00 | 0.02 |
 | accendere | 19.5 °C | 0.25 | **0.25** | **0.98** |
 
-*Tabella 2.5 – EFE delle due azioni quando la stanza è sotto il target*
+*Tabella 2.4 – EFE delle due azioni quando la stanza è sotto il target*
 
 Accendere porta la temperatura molto più vicina al target, quindi ha la G più bassa e quasi tutta la probabilità: l'agente **accende il riscaldamento**.
 
@@ -285,7 +281,7 @@ Accendere porta la temperatura molto più vicina al target, quindi ha la G più 
 | spegnere | 19.8 °C | 0.04 | **0.04** | **0.84** |
 | accendere | 21.3 °C | 1.69 | 1.69 | 0.16 |
 
-*Tabella 2.6 – EFE delle due azioni quando la stanza è vicina al target*
+*Tabella 2.5 – EFE delle due azioni quando la stanza è vicina al target*
 
 Ora conviene **spegnere**: continuare a scaldare porterebbe la temperatura oltre il target. Il costo quadratico produce quindi in modo naturale un comportamento di **regolazione**: l'agente accende quando è sotto il target e spegne quando sta per superarlo, senza che nessuno abbia scritto una regola del tipo "se T < 20 accendi".
 
@@ -300,7 +296,7 @@ Per capire il suo effetto facciamo il contrario di quanto fatto nella [sezione 2
 | leggere il sensore spesso | 0.5 | **−0.35** |
 | leggere il sensore raramente | 2.0 | +0.35 |
 
-*Tabella 2.7 – Contributo del termine epistemico all'EFE*
+*Tabella 2.6 – Contributo del termine epistemico all'EFE*
 
 Leggere il sensore spesso mantiene la credenza più precisa, quindi abbassa la G dell'azione: a parità di temperatura prevista, l'agente preferisce **informarsi** quando questo riduce la sua incertezza, anche se l'azione non cambia la temperatura della stanza.
 
@@ -388,7 +384,7 @@ Per valutare il comportamento dell'agente si usa anche una **ricompensa esterna*
 | Budget residuo | €58.80 |
 | Ricompensa totale | +241.8 |
 
-*Tabella 2.8 – Risultati dell'agente omeostatico*
+*Tabella 2.7 – Risultati dell'agente omeostatico*
 
 L'agente riesce a completare tutta la simulazione **senza esaurire il budget**: scalda quando la stanza è sotto il target e spegne quando sta per superarlo, come visto nell'esempio della sezione 2.5, evitando sprechi. Tutto questo **dal primo istante**, senza nessuna fase di apprendimento: le preferenze sono già scritte nel costo quadratico, quindi l'agente non deve scoprire per tentativi cosa è buono e cosa no.
 
@@ -401,4 +397,25 @@ I risultati sono buoni perché in questo scenario il costo quadratico descrive b
 - **Forma del costo fissa.** Non può rappresentare preferenze più complesse, come penalità che crescono in modo esponenziale, soglie oltre le quali il danno è grave o bonus per la stabilità nel tempo;
 - **Valore epistemico approssimato.** La varianza prevista è un'approssimazione dell'information gain: funziona bene con credenze gaussiane, ma non misura direttamente quanto un'osservazione farebbe cambiare idea all'agente.
 
+Questi limiti sono il punto di partenza dei metodi successivi. In particolare, il metodo estrinseco del Capitolo 4 sostituisce il costo quadratico con un valore appreso dall'esperienza, in grado di catturare preferenze asimmetriche o non note a priori. Il confronto diretto tra i quattro metodi è presentato nel Capitolo 6.
 
+---
+
+# 2.9 Riepilogo
+
+La [Tabella 2.8](#tabella-28) riassume le caratteristiche principali del metodo omeostatico.
+
+<a id="tabella-28"></a>
+
+| | Metodo omeostatico |
+|---|---|
+| **Passo modificato** | EFE, parte pragmatica |
+| **Valore pragmatico** | costo quadratico della distanza dal target, $(\hat{T} - T^*)^2$ |
+| **Serve training?** | No |
+| **Punti di forza** | semplice, immediato, efficiente, interpretabile |
+| **Limiti** | preferenze simmetriche, target fisso e noto a priori |
+| **Quando usarlo** | obiettivo chiaro e ben definito, deviazioni ugualmente gravi in entrambe le direzioni, risorse computazionali limitate |
+
+*Tabella 2.8 – Riepilogo del metodo omeostatico*
+
+Il metodo omeostatico è la base su cui si costruiscono gli altri: il [Capitolo 3](./Capitolo%203.md) mantiene preferenze fisse ma rende esplicita l'inferenza su stati discreti, mentre il [Capitolo 4](./Capitolo%204.md) sostituisce il costo quadratico con un valore appreso dall'esperienza, superando proprio il limite della simmetria.
