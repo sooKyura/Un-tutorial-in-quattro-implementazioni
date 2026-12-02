@@ -96,11 +96,11 @@ Come visto nella [sezione 1.7](./Capitolo%201.md#17-dove-intervengono-i-quattro-
 
 **1. Osservazione.** L'agente riceve una misura della grandezza che deve controllare, ad esempio la temperatura letta da un sensore. Come sempre, la misura è affetta da rumore: l'agente non vede il valore reale, ma solo una sua stima imprecisa.
 
-**2. Inferenza.** Per aggiornare la credenza a partire dall'osservazione si usa il **filtro di Kalman**. Non è una scelta specifica del metodo omeostatico, ma la conseguenza del tipo di problema: la temperatura è una grandezza **continua**, quindi la credenza non è una probabilità per ciascuno stato (come nell'esempio normale/anomalo del Capitolo 1) ma una **distribuzione gaussiana**, descritta da una media e da una varianza. In questo caso il filtro di Kalman è il modo più semplice ed efficiente di applicare il teorema di Bayes della [sezione 1.3](./Capitolo%201.md#13-inferenza-dalla-likelihood-alla-credenza). Lo vedremo nella sezione 2.3.1.
+**2. Inferenza.** Per aggiornare la credenza a partire dall'osservazione si usa il **filtro di Kalman**. Non è una scelta specifica del metodo omeostatico, ma la conseguenza del tipo di problema: la temperatura è una grandezza **continua**, quindi la credenza non è una probabilità per ciascuno stato (come nell'esempio normale/anomalo del Capitolo 1) ma una **distribuzione gaussiana**, descritta da una media e da una varianza. In questo caso il filtro di Kalman è il modo più semplice ed efficiente di applicare il teorema di Bayes della [sezione 1.3](./Capitolo%201.md#13-inferenza-dalla-likelihood-alla-credenza). Lo vedremo nella [sezione 2.3.1](#231-Inferenza-con-il-filtro-di-Kalman).
 
 **3. EFE.** Per ogni azione candidata l'agente calcola i due termini dell'EFE:
 
-- il **valore epistemico**, che misura quanto l'azione riduce l'incertezza prevista. Qui si usa una versione semplificata dell'information gain, basata sulla varianza della credenza prevista (sezione 2.4);
+- il **valore epistemico**, che misura quanto l'azione riduce l'incertezza prevista. Qui si usa una versione semplificata dell'information gain, basata sulla varianza della credenza prevista [sezione 2.4.2](#242-Il-valore-epistemico);
 - il **valore pragmatico**, calcolato con il **costo quadratico della distanza dal target** visto nella [sezione 2.1.1](#211-Perché-un-costo-quadratico). È **l'unico elemento che caratterizza questo metodo**: è qui che il metodo omeostatico si distingue da quello estrinseco del Capitolo 4.
 
 **4. Azione.** L'agente sceglie l'azione con EFE minima, come descritto nella [sezione 1.6](./Capitolo%201.md#16-dallefe-allazione), e la esegue: accende o spegne il riscaldamento, oppure decide ogni quanto leggere il sensore.
