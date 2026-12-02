@@ -101,11 +101,11 @@ Come visto nella [sezione 1.7](./Capitolo%201.md#17-dove-intervengono-i-quattro-
 **3. EFE.** Per ogni azione candidata l'agente calcola i due termini dell'EFE:
 
 - il **valore epistemico**, che misura quanto l'azione riduce l'incertezza prevista. Qui si usa una versione semplificata dell'information gain, basata sulla varianza della credenza prevista (sezione 2.4);
-- il **valore pragmatico**, calcolato con il **costo quadratico della distanza dal target** visto nella sezione 2.1.1. È **l'unico elemento che caratterizza questo metodo**: è qui che il metodo omeostatico si distingue da quello estrinseco del Capitolo 4.
+- il **valore pragmatico**, calcolato con il **costo quadratico della distanza dal target** visto nella [sezione 2.1.1](./Capitolo-2.md#211). È **l'unico elemento che caratterizza questo metodo**: è qui che il metodo omeostatico si distingue da quello estrinseco del Capitolo 4.
 
 **4. Azione.** L'agente sceglie l'azione con EFE minima, come descritto nella [sezione 1.6](./Capitolo%201.md#16-dallefe-allazione), e la esegue: accende o spegne il riscaldamento, oppure decide ogni quanto leggere il sensore.
 
-La [Tabella 2.3](#tabella-22) riassume queste scelte.
+La [Tabella 2.2](#tabella-22) riassume queste scelte.
 
 <a id="tabella-22"></a>
 
