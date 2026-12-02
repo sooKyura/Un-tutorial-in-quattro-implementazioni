@@ -364,7 +364,7 @@ La funzione restituisce anche le probabilità `probs`, utili da registrare per a
 
 # 2.7 Difficoltà di implementazione
 
-Il metodo è il più semplice dei quattro, ma qualche scelta richiede attenzione.
+Il metodo è il più semplice dei quattro, ma qualche scelta richiede attenzione:
 
 - Nessun training. L'agente funziona bene dal primo istante: non c'è una fase iniziale in cui si comporta male mentre impara. È il vantaggio principale del metodo;
 - Il modello del mondo va scritto a mano. Le matrici $A$ e $B$ della dinamica e i rumori $\Sigma_w$ e $\sigma_v^2$ vanno scelti da chi progetta l'agente. Se sono sbagliati, la credenza sarà imprecisa e lo saranno anche le previsioni usate nell'EFE.
