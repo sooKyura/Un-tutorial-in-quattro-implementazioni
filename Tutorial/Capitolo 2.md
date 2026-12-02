@@ -7,15 +7,15 @@ In questo capitolo vedremo questo primo metodo che è anche il più semplice da 
 
 Il termine **omeostasi** viene dalla biologia e indica la capacità di un organismo di mantenere stabili alcune grandezze interne, nonostante i cambiamenti dell'ambiente esterno. Alcuni esempi:
 
-- il corpo umano mantiene la temperatura vicina ai **37 °C**: se fa caldo suda, se fa freddo trema;
-- la concentrazione di zucchero nel sangue resta in un intervallo ristretto grazie all'insulina e al glucagone;
-- la pressione sanguigna viene regolata continuamente dal sistema nervoso.
+- Il corpo umano mantiene la temperatura vicina ai **37 °C**: se fa caldo suda, se fa freddo trema;
+- La concentrazione di zucchero nel sangue resta in un intervallo ristretto grazie all'insulina e al glucagone;
+- La pressione sanguigna viene regolata continuamente dal sistema nervoso.
 
 In tutti questi casi compaiono sempre tre elementi:
 
-1. un **valore di riferimento** (*set point*), cioè il valore "giusto" della grandezza;
-2. una **deviazione**, cioè quanto la grandezza si è allontanata dal riferimento;
-3. un'**azione correttiva**, che riporta la grandezza verso il riferimento.
+1. Un **valore di riferimento** (*set point*), cioè il valore "giusto" della grandezza;
+2. Una **deviazione**, cioè quanto la grandezza si è allontanata dal riferimento;
+3. Un'**azione correttiva**, che riporta la grandezza verso il riferimento.
 
 L'organismo non ha bisogno di imparare che 37 °C è la temperatura giusta: è un'informazione già "scritta" nel suo funzionamento. Il suo compito è solo accorgersi delle deviazioni e correggerle.
 
@@ -23,25 +23,41 @@ Questa idea si collega direttamente all'Active Inference. Nella [sezione 1.5](./
 
 L'approccio omeostatico traduce questa idea nel modo più diretto possibile:
 
-- il valore di riferimento diventa un **target** $T^*$, noto all'agente fin dall'inizio;
-- per ogni azione l'agente prevede dove si troverà la grandezza controllata e valuta quanto la previsione è **vicina al target**: più è vicina, migliore è l'azione;
-- la distanza dal target si misura con un **costo quadratico**, per cui essere lontani il doppio costa quattro volte tanto.
+- Il valore di riferimento diventa un **target** $T^*$, noto all'agente fin dall'inizio;
+- Per ogni azione l'agente prevede dove si troverà la grandezza controllata e valuta quanto la previsione è **vicina al target**: più è vicina, migliore è l'azione;
+- La distanza dal target si misura con un **costo quadratico**, per cui essere lontani il doppio costa quattro volte tanto.
 
 Le preferenze sono quindi **fisse**: vengono definite una volta da chi progetta l'agente e non cambiano durante l'esecuzione. Come l'organismo con i suoi 37 °C, l'agente non deve imparare cosa vuole, perché lo sa già.
 
 ---
 
-## 2.1.3 Perché un costo quadratico
+## 2.1.1 Perché un costo quadratico
 
 Per misurare quanto una previsione è lontana dal target si usa il **quadrato della distanza**:
 
 $$C_{\text{prag}}(a) = \big(\hat{T}(a) - T^*\big)^2$$
 
-La scelta non è casuale. Il costo quadratico ha tre proprietà utili:
+Per decidere quale azione è migliore, l'agente deve misurare **quanto ogni azione lo allontana dal target**. Costruiamo questa misura un passo alla volta.
 
-- **le piccole deviazioni costano poco, quelle grandi molto.** Un errore di 1 °C costa 1, uno di 2 °C costa 4, uno di 4 °C costa 16. L'agente tollera piccole oscillazioni attorno al target, ma reagisce con decisione quando la grandezza si allontana troppo;
-- **è simmetrico.** Un grado sopra e un grado sotto il target costano allo stesso modo;
-- **corrisponde a preferenze gaussiane.** Come vedremo nella sezione 2.4, il costo quadratico è esattamente ciò che si ottiene scegliendo per P(o | C) una gaussiana centrata sul target. Non è quindi un "trucco" esterno all'Active Inference, ma un caso particolare del valore pragmatico definito nella sezione 1.5.
+**Passo 1: la previsione.** Per ogni azione candidata a, l'agente usa il suo modello generativo per prevedere quale valore avrà la grandezza controllata dopo l'azione. Nel caso del termostato, è la temperatura prevista, che indichiamo con $\hat{T}(a)$ (il "cappello" indica che è una stima, non il valore reale).
+
+**Passo 2: la distanza dal target.** Il modo più semplice di confrontare la previsione con il target $T^*$ è farne la differenza:
+
+$$\hat{T}(a) - T^*$$
+
+Questa differenza però ha un segno: è positiva se la temperatura prevista è sopra il target, negativa se è sotto. Un errore di +2 °C e uno di −2 °C sono ugualmente sbagliati, ma come numeri sono diversi.
+
+**Passo 3: il quadrato.** Elevando al quadrato la differenza, il segno sparisce e si ottiene il **costo pragmatico**:
+
+$$C_{\text{prag}}(a) = \big(\hat{T}(a) - T^*\big)^2$$
+
+Il costo è sempre positivo o nullo, vale zero solo quando la previsione coincide con il target e cresce man mano che ci si allontana. L'agente preferisce le azioni con costo più basso.
+
+Il quadrato non serve solo a togliere il segno. Ha tre proprietà utili:
+
+- **Le piccole deviazioni costano poco, quelle grandi molto.** Un errore di 1 °C costa 1, uno di 2 °C costa 4, uno di 4 °C costa 16. L'agente tollera piccole oscillazioni attorno al target, ma reagisce con decisione quando la grandezza si allontana troppo;
+- **È simmetrico.** Un grado sopra e un grado sotto il target costano allo stesso modo;
+- **Corrisponde a preferenze gaussiane**, come mostrato nel riquadro qui sotto.
 
 | Distanza dal target | Costo quadratico |
 |---|---|
@@ -52,6 +68,26 @@ La scelta non è casuale. Il costo quadratico ha tre proprietà utili:
 | 4 °C | 16 |
 
 *Tabella 2.1 – Come cresce il costo quadratico con la distanza dal target*
+
+> [!NOTE]
+> **Il legame con P(o | C).** Nella [sezione 1.5](./Capitolo%201.md#15-expected-free-energy-efe) il valore pragmatico è definito come $\mathbb{E}\big[\ln P(o \mid C)\big]$. Il costo quadratico non è una scelta esterna all'Active Inference: è ciò che si ottiene scegliendo per le preferenze una **gaussiana centrata sul target**, con tolleranza $\sigma_C$:
+>
+> $$P(o \mid C) = \mathcal{N}(o;\; T^*,\; \sigma_C^2)$$
+>
+> Il logaritmo di una gaussiana è un termine quadratico più una costante:
+>
+> $$\ln P(o \mid C) = -\frac{(o - T^*)^2}{2\sigma_C^2} + \text{costante}$$
+>
+> Valutandolo nella temperatura prevista $\hat{T}(a)$, la costante e il fattore $\frac{1}{2\sigma_C^2}$ sono uguali per tutte le azioni e non cambiano quale sia la migliore, quindi si possono trascurare. Quello che resta è proprio $-\big(\hat{T}(a) - T^*\big)^2$, cioè il costo quadratico cambiato di segno. Massimizzare il valore pragmatico equivale quindi a minimizzare il costo quadratico
+---
+
+## 2.1.2 Cosa distingue questo approccio
+
+Il metodo omeostatico si basa su un'ipotesi forte: **chi progetta l'agente sa esattamente cosa l'agente deve ottenere**, e può scriverlo come una distanza da un valore fisso. Quando questa ipotesi è vera, il metodo è difficile da battere: è semplice, funziona dal primo istante e il suo comportamento è facile da interpretare.
+
+Quando invece l'obiettivo è più complesso, ad esempio se essere troppo caldi è molto peggio che essere troppo freddi, o se il target non è noto in anticipo, una formula fissa non basta più. È il limite che affronterà il metodo **estrinseco** del Capitolo 4, in cui il valore pragmatico non viene scritto a mano ma **appreso dall'esperienza**.
+
+---
 
 # 2.2 Dove si colloca nel ciclo
 
