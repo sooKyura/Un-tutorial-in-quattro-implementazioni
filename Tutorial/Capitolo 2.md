@@ -328,11 +328,11 @@ def compute_efe_homeostatic(action, target_temp, predicted_mean, predicted_cov):
     return efe
 ```
 
-- `predicted_mean` e `predicted_cov` sono la media e la covarianza della credenza dopo la **fase di predizione** del filtro di Kalman (sezione 2.3.1), calcolate per l'azione candidata;
+- `predicted_mean` e `predicted_cov` sono la media e la covarianza della credenza dopo la **fase di predizione** del filtro di Kalman ([sezione 2.3.1](#231-Inferenza-con-il-filtro-di-Kalman)), calcolate per l'azione candidata;
 - `predicted_cov[0, 0]` è la varianza della temperatura, cioè $\sigma^2_{\text{pred}}(a)$, il primo elemento dello stato;
 - `predicted_mean[0]` è la temperatura prevista $\hat{T}(a)$;
-- `epistemic_value` corrisponde a $V_{\text{epist}}(a) = -\tfrac{1}{2}\ln \sigma^2_{\text{pred}}(a)$ della sezione 2.4.2;
-- `pragmatic_cost` corrisponde al costo quadratico $\big(\hat{T}(a) - T^*\big)^2$ della sezione 2.4.1;
+- `epistemic_value` corrisponde a $V_{\text{epist}}(a) = -\tfrac{1}{2}\ln \sigma^2_{\text{pred}}(a)$ della [sezione 2.4.2](#242-Il-valore-epistemico);
+- `pragmatic_cost` corrisponde al costo quadratico $\big(\hat{T}(a) - T^*\big)^2$ della [sezione 2.4.1](#241-Il-valore-pragmatico);
 - il `+ 1e-6` evita di calcolare il logaritmo di zero se la varianza diventa molto piccola.
 
 La selezione dell'azione ripete questo calcolo per ogni azione candidata e sceglie quella con EFE minima. In forma semplificata:
@@ -354,9 +354,9 @@ def select_action(belief_mean, belief_cov, target_temp, actions, gamma=1.0):
 
 La funzione segue esattamente i passi 3 e 4 del ciclo:
 
-1. per ogni azione, la funzione `kalman_predict` applica la fase di predizione del filtro di Kalman e restituisce la credenza prevista;
-2. su quella credenza si calcola l'EFE con `compute_efe_homeostatic`;
-3. i valori di EFE vengono trasformati in probabilità con la softmax e si sceglie l'azione più probabile, cioè quella con EFE minima.
+1. Per ogni azione, la funzione `kalman_predict` applica la fase di predizione del filtro di Kalman e restituisce la credenza prevista;
+2. Su quella credenza si calcola l'EFE con `compute_efe_homeostatic`;
+3. I valori di EFE vengono trasformati in probabilità con la softmax e si sceglie l'azione più probabile, cioè quella con EFE minima.
 
 La funzione restituisce anche le probabilità `probs`, utili da registrare per analizzare quanto l'agente era convinto di ciascuna scelta.
 
