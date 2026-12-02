@@ -1,1 +1,1 @@
-EFE con valore pragmatico omeostatico
+# EFE con valore pragmatico omeostatico
