@@ -293,7 +293,7 @@ Ora conviene **spegnere**: continuare a scaldare porterebbe la temperatura oltre
 
 Il termine pragmatico da solo guarda solo **dove** l'agente prevede di trovarsi. Il termine epistemico aggiunge un'altra domanda: **quanto è sicuro** di quella previsione?
 
-Per vederlo, isoliamo questa volta il termine epistemico. Supponiamo che l'agente debba scegliere ogni quanto leggere il sensore e che le due opzioni lascino la stessa temperatura prevista, quindi lo stesso costo pragmatico. Cambia solo la varianza prevista:
+Per capire il suo effetto facciamo il contrario di quanto fatto nella sezione 2.5.1: lasciamo uguale per tutte le azioni il termine pragmatico e facciamo cambiare solo quello epistemico. Supponiamo che l'agente debba scegliere ogni quanto leggere il sensore. Leggere il sensore non cambia la temperatura della stanza, quindi entrambe le opzioni portano alla stessa temperatura prevista e allo stesso costo pragmatico. L'unica differenza è quanto l'agente sarà incerto dopo l'azione, cioè la varianza prevista:
 
 | Azione | Varianza prevista $\sigma^2_{\text{pred}}$ | Termine epistemico $\tfrac{1}{2}\ln \sigma^2_{\text{pred}}$ |
 |---|---|---|
