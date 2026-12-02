@@ -138,7 +138,7 @@ Per rendere concreto il metodo usiamo come esempio un **termostato intelligente*
 
 Per ciascuna delle due azioni l'agente prevede la temperatura futura $\hat{T}(a)$ e calcola il costo quadratico $\big(\hat{T}(a) - T^*\big)^2$ . L'azione con costo più basso è quella che porta la stanza più vicino al target. Accendere il riscaldamento ha anche un **costo energetico**: l'agente ha un budget limitato, e se lo esaurisce la simulazione termina. Un buon agente deve quindi scaldare quando serve, senza sprecare energia.
 
-**Azioni epistemiche.** L'agente può anche scegliere ogni quanto leggere il sensore: più spesso quando è incerto, più raramente quando è sicuro. Queste azioni non cambiano la temperatura e quindi non contribuiscono al valore pragmatico. Servono solo a ridurre l'incertezza, e il loro calcolo è lo stesso in tutti i metodi [sezione 2.4.2](#242-Il-valore-epistemico).
+**Azioni epistemiche.** L'agente può anche scegliere ogni quanto leggere il sensore: più spesso quando è incerto, più raramente quando è sicuro. Queste azioni non cambiano la temperatura e quindi non contribuiscono al valore pragmatico. Servono solo a ridurre l'incertezza, e il loro calcolo è lo stesso anche nel metodo estrinseco del Capitolo 4 [sezione 2.4.2](#242-Il-valore-epistemico).
 
 **Target.** È la temperatura desiderata, che cambia con la stagione. Questo mostra che "target fisso" non significa "sempre lo stesso numero": il target può cambiare, purché cambi in modo noto all'agente.
 
@@ -370,3 +370,35 @@ Il metodo è il più semplice dei quattro, ma qualche scelta richiede attenzione
 - Il modello del mondo va scritto a mano. Le matrici $A$ e $B$ della dinamica e i rumori $\Sigma_w$ e $\sigma_v^2$ vanno scelti da chi progetta l'agente. Se sono sbagliati, la credenza sarà imprecisa e lo saranno anche le previsioni usate nell'EFE.
 - Il bilanciamento tra i due termini. Il valore epistemico è un logaritmo di una varianza, il costo pragmatico è in gradi al quadrato: sono grandezze con scale diverse. Se uno dei due domina sempre, l'agente diventa solo "curioso" o solo "regolatore". Nel codice il peso è implicitamente 1 per entrambi, ma in pratica può servire un coefficiente che li bilanci, equivalente a scegliere la tolleranza $\sigma_C$ delle preferenze.
 - Stabilità numerica. Il logaritmo della varianza richiede un piccolo valore aggiunto (1e-6) per evitare problemi quando la varianza tende a zero.
+
+---
+
+# 2.8 Risultati e limiti
+
+## 2.8.1 Come si comporta l'agente
+
+L'agente omeostatico è stato testato in una simulazione di un'ora (3600 secondi), in cui la temperatura esterna cambia con le stagioni e l'agente dispone di un budget energetico limitato: ogni volta che accende il riscaldamento consuma una parte del budget, e se lo esaurisce la simulazione termina.
+
+Per valutare il comportamento dell'agente si usa anche una **ricompensa esterna**, che l'agente non conosce e non usa per decidere: serve solo a chi analizza i risultati per misurare quanto bene ha lavorato. La ricompensa assegna +0.3 a ogni passo in cui la temperatura è nella zona di comfort (±2 °C dal target), −0.5 quando è fuori e −0.2 ogni volta che il riscaldamento è acceso.
+
+| Metrica | Risultato |
+|---|---|
+| Tempo di funzionamento | 3601 s, cioè tutta la simulazione, senza esaurire il budget |
+| Tempo nella zona di comfort (±2 °C) | 51.5% |
+| Budget residuo | €58.80 |
+| Ricompensa totale | +241.8 |
+
+*Tabella 2.8 – Risultati dell'agente omeostatico*
+
+L'agente riesce a completare tutta la simulazione **senza esaurire il budget**: scalda quando la stanza è sotto il target e spegne quando sta per superarlo, come visto nell'esempio della sezione 2.5, evitando sprechi. Tutto questo **dal primo istante**, senza nessuna fase di apprendimento: le preferenze sono già scritte nel costo quadratico, quindi l'agente non deve scoprire per tentativi cosa è buono e cosa no.
+
+## 2.8.2 Limiti del metodo
+
+I risultati sono buoni perché in questo scenario il costo quadratico descrive bene l'obiettivo: essere troppo caldi o troppo freddi è ugualmente sbagliato. Quando questa ipotesi non vale, emergono i limiti del metodo:
+
+- **Simmetria.** Il costo quadratico penalizza allo stesso modo le deviazioni sopra e sotto il target. Se essere troppo caldi fosse molto più grave che essere troppo freddi, l'agente non potrebbe accorgersene;
+- **Target fisso e noto.** L'agente deve sapere in anticipo dove vuole andare. Se l'obiettivo non è noto o cambia in modo non previsto, il metodo non ha modo di adattarsi;
+- **Forma del costo fissa.** Non può rappresentare preferenze più complesse, come penalità che crescono in modo esponenziale, soglie oltre le quali il danno è grave o bonus per la stabilità nel tempo;
+- **Valore epistemico approssimato.** La varianza prevista è un'approssimazione dell'information gain: funziona bene con credenze gaussiane, ma non misura direttamente quanto un'osservazione farebbe cambiare idea all'agente.
+
+
