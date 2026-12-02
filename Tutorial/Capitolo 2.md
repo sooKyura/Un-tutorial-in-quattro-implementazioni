@@ -261,9 +261,13 @@ Quando l'agente è sicuro della temperatura, il primo termine è simile per tutt
 
 # 2.5 Esempio numerico
 
-Prima di passare al codice, applichiamo le formule della [sezione 2.4](#24-formule-chiave) a un caso concreto, facendo i calcoli a mano.
+Prima di passare al codice, applichiamo le formule della [sezione 2.4](#24-formule-chiave) a un caso concreto, facendo i calcoli a mano. Guardiamo i due termini dell'EFE uno alla volta.
 
-**Situazione 1: la stanza è fredda.** Siamo in inverno, quindi il target è $T^* = 20$ °C. La credenza attuale dell'agente è una temperatura di 18.5 °C. Per semplicità supponiamo che entrambe le azioni lascino la stessa varianza prevista, $\sigma^2_{\text{pred}} = 1$: il termine epistemico vale $\tfrac{1}{2}\ln 1 = 0$ per tutte e due, quindi conta solo la parte pragmatica.
+## 2.5.1 Il termine pragmatico: regolare la temperatura
+
+Per isolare il termine pragmatico, supponiamo che entrambe le azioni lascino la stessa varianza prevista, $\sigma^2_{\text{pred}} = 1$. Il termine epistemico vale allora $\tfrac{1}{2}\ln 1 = 0$ per tutte e due, e la scelta dipende solo dalla distanza dal target.
+
+**La stanza è fredda.** Siamo in inverno, quindi il target è $T^* = 20$ °C, e la credenza attuale dell'agente è una temperatura di 18.5 °C.
 
 | Azione | Temperatura prevista $\hat{T}$ | Costo pragmatico $(\hat{T} - 20)^2$ | G(a) | P(a) con γ = 1 |
 |---|---|---|---|---|
@@ -274,7 +278,7 @@ Prima di passare al codice, applichiamo le formule della [sezione 2.4](#24-formu
 
 Accendere porta la temperatura molto più vicina al target, quindi ha la G più bassa e quasi tutta la probabilità: l'agente **accende il riscaldamento**.
 
-**Situazione 2: la stanza sta per superare il target.** Qualche istante dopo la temperatura è salita a 20.3 °C, e la situazione si ribalta:
+**La stanza sta per superare il target.** Qualche istante dopo la temperatura è salita a 20.3 °C, e la situazione si ribalta:
 
 | Azione | Temperatura prevista $\hat{T}$ | Costo pragmatico $(\hat{T} - 20)^2$ | G(a) | P(a) con γ = 1 |
 |---|---|---|---|---|
@@ -285,7 +289,11 @@ Accendere porta la temperatura molto più vicina al target, quindi ha la G più 
 
 Ora conviene **spegnere**: continuare a scaldare porterebbe la temperatura oltre il target. Il costo quadratico produce quindi in modo naturale un comportamento di **regolazione**: l'agente accende quando è sotto il target e spegne quando sta per superarlo, senza che nessuno abbia scritto una regola del tipo "se T < 20 accendi".
 
-**Situazione 3: il ruolo del termine epistemico.** Il termine epistemico entra in gioco quando le azioni portano a incertezze diverse. Supponiamo che l'agente debba scegliere ogni quanto leggere il sensore e che le due opzioni lascino la stessa temperatura prevista, quindi lo stesso costo pragmatico. Cambia solo la varianza prevista:
+## 2.5.2 A cosa serve il termine epistemico
+
+Il termine pragmatico da solo guarda solo **dove** l'agente prevede di trovarsi. Il termine epistemico aggiunge un'altra domanda: **quanto è sicuro** di quella previsione?
+
+Per vederlo, isoliamo questa volta il termine epistemico. Supponiamo che l'agente debba scegliere ogni quanto leggere il sensore e che le due opzioni lascino la stessa temperatura prevista, quindi lo stesso costo pragmatico. Cambia solo la varianza prevista:
 
 | Azione | Varianza prevista $\sigma^2_{\text{pred}}$ | Termine epistemico $\tfrac{1}{2}\ln \sigma^2_{\text{pred}}$ |
 |---|---|---|
@@ -293,6 +301,10 @@ Ora conviene **spegnere**: continuare a scaldare porterebbe la temperatura oltre
 | leggere il sensore raramente | 2.0 | +0.35 |
 
 *Tabella 2.7 – Contributo del termine epistemico all'EFE*
+
+Leggere il sensore spesso mantiene la credenza più precisa e quindi abbassa la G dell'azione. A parità di temperatura prevista, l'agente preferisce **informarsi**, anche se questa azione non cambia la temperatura della stanza.
+
+In pratica i due termini lavorano insieme: il termine pragmatico decide **se scaldare o no**, quello epistemico decide **quanto spesso controllare** se la decisione era giusta.
 
 Leggere il sensore spesso mantiene la credenza più precisa, quindi abbassa la G dell'azione: a parità di temperatura prevista, l'agente preferisce **informarsi** quando questo riduce la sua incertezza, anche se l'azione non cambia la temperatura della stanza.
 
