@@ -136,7 +136,7 @@ Per rendere concreto il metodo usiamo come esempio un **termostato intelligente*
 - **accendere il riscaldamento**: la temperatura prevista sale, quindi conviene quando la stanza è sotto il target;
 - **spegnere il riscaldamento**: la temperatura scende verso quella esterna, quindi conviene quando la stanza è sopra il target o sta per superarlo.
 
-Per ciascuna delle due azioni l'agente prevede la temperatura futura $\hat{T}(a)$ e calcola il costo quadratico $\big(\hat{T}(a) - T^*\big)^2$ della sezione 2.1.1. L'azione con costo più basso è quella che porta la stanza più vicino al target. Accendere il riscaldamento ha anche un **costo energetico**: l'agente ha un budget limitato, e se lo esaurisce la simulazione termina. Un buon agente deve quindi scaldare quando serve, senza sprecare energia.
+Per ciascuna delle due azioni l'agente prevede la temperatura futura $\hat{T}(a)$ e calcola il costo quadratico $\big(\hat{T}(a) - T^*\big)^2$ . L'azione con costo più basso è quella che porta la stanza più vicino al target. Accendere il riscaldamento ha anche un **costo energetico**: l'agente ha un budget limitato, e se lo esaurisce la simulazione termina. Un buon agente deve quindi scaldare quando serve, senza sprecare energia.
 
 **Azioni epistemiche.** L'agente può anche scegliere ogni quanto leggere il sensore: più spesso quando è incerto, più raramente quando è sicuro. Queste azioni non cambiano la temperatura e quindi non contribuiscono al valore pragmatico. Servono solo a ridurre l'incertezza, e il loro calcolo è lo stesso in tutti i metodi (sezione 2.4).
 
