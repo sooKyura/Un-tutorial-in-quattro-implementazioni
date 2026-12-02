@@ -1,1 +1,242 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capitolo 1 – Softmax e precisione γ (interattivo)</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1B2436; --muted: #5B6577; --line: #E1E4E9; --soft: #F7F9FC;
+    --c0: #8A5A2B; --c1: #3E5C8A; --c2: #7A8394; --accent: #2F7D5B;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9aa4b2; --line: #30363d; --soft: #161b22; --c2: #9aa4b2; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); }
+  main { max-width: 1000px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  p.sub { color: var(--muted); margin: 0 0 24px; line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: 290px 1fr; gap: 24px; }
+  @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  .panel { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .ctrl { margin-bottom: 16px; }
+  .ctrl label { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+  .ctrl label b { font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; }
+  .hint { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .sep { border-top: 1px solid var(--line); margin: 16px 0; }
+  svg { width: 100%; height: auto; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+  tr.best td { font-weight: 700; }
+  .step { color: var(--muted); font-weight: 400; font-size: 11.5px; display: block; }
+  .formula { font-family: "Cambria Math", Georgia, serif; font-size: 15px; text-align: center; margin: 10px 0 4px; }
+  .note { margin-top: 12px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); font-size: 14.5px; line-height: 1.5; }
+  button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+  button:hover { border-color: var(--c1); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .tick { fill: var(--muted); font-size: 11px; }
+  .gridline { stroke: var(--line); stroke-width: 1; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dai valori G(a) alla scelta dell'azione: la softmax</h1>
+  <p class="sub">Imposta l'EFE delle tre azioni e la precisione γ. La pagina mostra i passaggi della softmax (sezione 1.6.1),
+  le probabilità risultanti (sezione 1.6.2) e cosa succede scegliendo l'azione in modo deterministico o stocastico (sezione 1.6.3).</p>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="ctrl">
+        <label><span style="color:var(--c0)">G(non fare nulla)</span><b id="v0">2.0</b></label>
+        <input id="g0" type="range" min="0" max="5" step="0.1" value="2.0">
+      </div>
+      <div class="ctrl">
+        <label><span style="color:var(--c1)">G(attivare il sensore)</span><b id="v1">1.5</b></label>
+        <input id="g1" type="range" min="0" max="5" step="0.1" value="1.5">
+      </div>
+      <div class="ctrl">
+        <label><span style="color:var(--c2)">G(intervenire)</span><b id="v2">3.0</b></label>
+        <input id="g2" type="range" min="0" max="5" step="0.1" value="3.0">
+      </div>
+      <div class="sep"></div>
+      <div class="ctrl">
+        <label>Precisione γ <b id="vg">1.0</b></label>
+        <input id="gamma" type="range" min="-1.3" max="1.3" step="0.01" value="0">
+        <div class="hint">Scala logaritmica da 0.05 a 20. Prova γ basso (agente indeciso) e γ alto (agente deciso).</div>
+      </div>
+      <div class="row">
+        <button data-g="0.1">γ = 0.1</button>
+        <button data-g="1">γ = 1</button>
+        <button data-g="5">γ = 5</button>
+        <button data-g="20">γ = 20</button>
+      </div>
+    </div>
+
+    <div>
+      <svg id="chart" viewBox="0 0 640 260" role="img" aria-label="Probabilità delle azioni"></svg>
+      <div class="formula">P(a) = e<sup>−γ G(a)</sup> / Σ<sub>a′</sub> e<sup>−γ G(a′)</sup></div>
+      <table>
+        <thead><tr>
+          <th>Azione</th>
+          <th>G(a)<span class="step">valore EFE</span></th>
+          <th>−γ G(a)<span class="step">passi 1 e 4</span></th>
+          <th>e<sup>−γ G(a)</sup><span class="step">passo 2</span></th>
+          <th>P(a)<span class="step">passo 3: ÷ somma</span></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+        <tfoot><tr><td>somma</td><td></td><td></td><td id="sum"></td><td>1.000</td></tr></tfoot>
+      </table>
+      <div class="note" id="note"></div>
+    </div>
+  </div>
+
+  <h2>Scelta deterministica e scelta stocastica</h2>
+  <div class="grid">
+    <div class="panel">
+      <p class="hint" style="margin-top:0">La scelta <b>deterministica</b> prende sempre l'azione con P(a) più alta (argmax).
+      La scelta <b>stocastica</b> estrae l'azione a caso secondo P(a), come un dado truccato.
+      Simula 100 scelte e confronta.</p>
+      <div class="row">
+        <button id="sim">Simula 100 scelte</button>
+        <button id="reset">Azzera</button>
+      </div>
+    </div>
+    <div>
+      <svg id="sims" viewBox="0 0 640 196" role="img" aria-label="Risultato delle 100 scelte simulate"></svg>
+      <div class="note" id="simnote">Premi «Simula 100 scelte» per vedere quante volte viene scelta ciascuna azione.</div>
+    </div>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const names = ['non fare nulla', 'attivare il sensore', 'intervenire'];
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const colors = () => [css('--c0'), css('--c1'), css('--c2')];
+let gammaVal = 1, counts = null;
+
+function gammaFromSlider() { return Math.pow(10, +$('gamma').value); }
+function sliderFromGamma(g) { return Math.log10(g); }
+function fmtG(g) { return g < 1 ? g.toFixed(2) : g < 10 ? g.toFixed(1) : g.toFixed(0); }
+
+function probs() {
+  const G = [0, 1, 2].map(i => +$('g' + i).value);
+  const z = G.map(g => -gammaVal * g);
+  const m = Math.max(...z);
+  const e = z.map(v => Math.exp(v));
+  const s = e.reduce((a, b) => a + b, 0);
+  const eStable = z.map(v => Math.exp(v - m));
+  const sStable = eStable.reduce((a, b) => a + b, 0);
+  const P = eStable.map(v => v / sStable);
+  return { G, z, e, s, P };
+}
+
+function render() {
+  gammaVal = gammaFromSlider();
+  $('vg').textContent = fmtG(gammaVal);
+  [0, 1, 2].forEach(i => $('v' + i).textContent = (+$('g' + i).value).toFixed(1));
+  const { G, z, e, s, P } = probs();
+  const col = colors();
+  const best = P.indexOf(Math.max(...P));
+
+  // grafico a barre
+  const W = 640, H = 260, L = 44, R = 12, T = 14, B = 46;
+  const bw = (W - L - R) / 3;
+  const Y = p => T + (1 - p) * (H - T - B);
+  let svg = '';
+  for (let v = 0; v <= 1.0001; v += 0.25) {
+    svg += `<line class="gridline" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>`;
+    svg += `<text class="tick" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(2)}</text>`;
+  }
+  const u = 1 / 3;
+  svg += `<line x1="${L}" x2="${W - R}" y1="${Y(u)}" y2="${Y(u)}" stroke="${css('--muted')}" stroke-dasharray="4 4"/>`;
+  svg += `<text class="tick" x="${W - R}" y="${Y(u) - 5}" text-anchor="end">scelta a caso (1/3)</text>`;
+  P.forEach((p, i) => {
+    const x = L + i * bw + bw * 0.2, w = bw * 0.6;
+    svg += `<rect x="${x}" y="${Y(p)}" width="${w}" height="${Y(0) - Y(p)}" rx="6" fill="${col[i]}" opacity="${i === best ? 1 : 0.65}"/>`;
+    svg += `<text x="${x + w / 2}" y="${Y(p) - 8}" text-anchor="middle" font-size="14" font-weight="700" fill="${css('--fg')}">${p.toFixed(2)}</text>`;
+    svg += `<text x="${x + w / 2}" y="${H - B + 18}" text-anchor="middle" font-size="13" fill="${col[i]}" font-weight="600">${names[i]}</text>`;
+    svg += `<text class="tick" x="${x + w / 2}" y="${H - B + 34}" text-anchor="middle">G = ${G[i].toFixed(1)}</text>`;
+  });
+  $('chart').innerHTML = svg;
+
+  // tabella dei passaggi
+  $('rows').innerHTML = [0, 1, 2].map(i => `
+    <tr class="${i === best ? 'best' : ''}">
+      <td style="color:${col[i]}">${names[i]}</td>
+      <td>${G[i].toFixed(2)}</td>
+      <td>${z[i].toFixed(2)}</td>
+      <td>${e[i] < 0.001 ? e[i].toExponential(1) : e[i].toFixed(3)}</td>
+      <td>${P[i].toFixed(3)}</td>
+    </tr>`).join('');
+  $('sum').textContent = s < 0.001 ? s.toExponential(1) : s.toFixed(3);
+
+  // commento
+  const pmax = P[best];
+  let msg;
+  if (pmax < 0.45) msg = `Con γ = ${fmtG(gammaVal)} le probabilità sono quasi uguali: l'agente è <b>indeciso</b> e le differenze tra le EFE contano poco.`;
+  else if (pmax < 0.9) msg = `Con γ = ${fmtG(gammaVal)} l'azione migliore, <b style="color:${col[best]}">${names[best]}</b>, è la più probabile, ma le alternative hanno ancora una possibilità concreta.`;
+  else msg = `Con γ = ${fmtG(gammaVal)} quasi tutta la probabilità va su <b style="color:${col[best]}">${names[best]}</b>: l'agente è <b>deciso</b>. Al crescere di γ la softmax tende all'argmin di G.`;
+  msg += ` In ogni caso la scelta deterministica è sempre <b style="color:${col[best]}">${names[best]}</b>, cioè l'azione con G più bassa.`;
+  $('note').innerHTML = msg;
+
+  drawSims();
+}
+
+function drawSims() {
+  const col = colors();
+  const W = 640, H = 196, L = 150, R = 50, rowH = 26, gap = 26;
+  let svg = '';
+  const groups = [
+    { title: 'deterministica', data: counts ? counts.det : null, y: 18 },
+    { title: 'stocastica', data: counts ? counts.sto : null, y: 18 + 3 * rowH + gap }
+  ];
+  if (!counts) { $('sims').innerHTML = ''; return; }
+  const X = n => L + n / 100 * (W - L - R);
+  groups.forEach(gr => {
+    svg += `<text x="0" y="${gr.y - 4}" font-size="12.5" font-weight="700" fill="${css('--muted')}">${gr.title}</text>`;
+    gr.data.forEach((n, i) => {
+      const y = gr.y + i * rowH * 0.85;
+      svg += `<text x="${L - 8}" y="${y + 14}" text-anchor="end" font-size="12" fill="${col[i]}">${names[i]}</text>`;
+      svg += `<rect x="${L}" y="${y + 2}" width="${Math.max(0, X(n) - L)}" height="16" rx="4" fill="${col[i]}"/>`;
+      svg += `<text x="${X(n) + 6}" y="${y + 14}" font-size="12" fill="${css('--fg')}">${n}</text>`;
+    });
+  });
+  $('sims').innerHTML = svg;
+}
+
+function simulate() {
+  const { P } = probs();
+  const best = P.indexOf(Math.max(...P));
+  const det = [0, 0, 0], sto = [0, 0, 0];
+  for (let k = 0; k < 100; k++) {
+    det[best]++;
+    let r = Math.random(), i = 0;
+    while (i < 2 && r > P[i]) { r -= P[i]; i++; }
+    sto[i]++;
+  }
+  counts = { det, sto };
+  drawSims();
+  const col = colors();
+  $('simnote').innerHTML = `Deterministica: <b style="color:${col[best]}">${names[best]}</b> scelta ${det[best]} volte su 100. ` +
+    `Stocastica: ` + sto.map((n, i) => `<span style="color:${col[i]}">${names[i]}</span> ${n}`).join(', ') +
+    `. Con la scelta stocastica i conteggi seguono le probabilità P(a) ma cambiano a ogni simulazione; aumentando γ si avvicinano a quelli della scelta deterministica.`;
+}
+
+['g0', 'g1', 'g2', 'gamma'].forEach(id => $(id).addEventListener('input', () => { counts = null; $('simnote').textContent = 'Premi «Simula 100 scelte» per vedere quante volte viene scelta ciascuna azione.'; render(); }));
+document.querySelectorAll('button[data-g]').forEach(b => b.addEventListener('click', () => {
+  $('gamma').value = sliderFromGamma(+b.dataset.g); counts = null; render();
+}));
+$('sim').addEventListener('click', simulate);
+$('reset').addEventListener('click', () => { counts = null; $('simnote').textContent = 'Premi «Simula 100 scelte» per vedere quante volte viene scelta ciascuna azione.'; drawSims(); });
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
 
