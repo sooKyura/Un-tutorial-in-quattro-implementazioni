@@ -451,9 +451,9 @@ Più γ cresce, più il "dado truccato" diventa sbilanciato verso l'azione migli
 In altre parole, scegliere in modo deterministico equivale a usare la scelta stocastica con una precisione infinita. γ permette quindi di passare con continuità da un agente che sceglie quasi a caso (γ basso) a uno che sceglie sempre l'azione migliore (γ molto alto).
 
 > [!TIP]
-> **Prova tu.** Nella [versione interattiva](https://sookyura.github.io/Un-tutorial-in-quattro-implementazioni/capitolo1-softmax.html) puoi cambiare l'EFE delle azioni e la precisione γ, vedere passo per passo come la softmax calcola le probabilità e simulare 100 scelte deterministiche e stocastiche.
+> **Prova tu.** Nella [versione interattiva](https://sookyura.github.io/Un-tutorial-in-quattro-implementazioni/Capitolo1-softmax.html) puoi cambiare l'EFE delle azioni e la precisione γ, vedere passo per passo come la softmax calcola le probabilità e simulare 100 scelte deterministiche e stocastiche.
 
-[![Grafico interattivo della softmax](./Image/anteprima_capitolo1.png)](https://sookyura.github.io/Un-tutorial-in-quattro-implementazioni/capitolo1-softmax.html)
+[![Grafico interattivo della softmax](./Image/anteprima_capitolo1.png)](https://sookyura.github.io/Un-tutorial-in-quattro-implementazioni/Capitolo1-softmax.html)
 
 
 ---
