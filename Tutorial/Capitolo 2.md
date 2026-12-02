@@ -285,6 +285,11 @@ Accendere porta la temperatura molto più vicina al target, quindi ha la G più 
 
 Ora conviene **spegnere**: continuare a scaldare porterebbe la temperatura oltre il target. Il costo quadratico produce quindi in modo naturale un comportamento di **regolazione**: l'agente accende quando è sotto il target e spegne quando sta per superarlo, senza che nessuno abbia scritto una regola del tipo "se T < 20 accendi".
 
+> [!TIP]
+> **Prova tu.** Nella [versione interattiva](https://sookyura.github.io/Un-tutorial-in-quattro-implementazioni/Capitolo2-costo.html) puoi cambiare temperatura, target e precisione γ e vedere come cambia la scelta dell'agente.
+
+[![Grafico interattivo del costo quadratico](./Image/anteprima_capitolo2.png)](https://sookyura.github.io/Un-tutorial-in-quattro-implementazioni/Capitolo2-costo.html)
+
 ## 2.5.2 A cosa serve il termine epistemico
 
 Il termine pragmatico da solo guarda solo **dove** l'agente prevede di trovarsi. Il termine epistemico aggiunge un'altra domanda: **quanto è sicuro** di quella previsione?
