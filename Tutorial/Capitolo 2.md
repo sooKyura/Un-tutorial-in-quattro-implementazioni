@@ -189,3 +189,70 @@ Dopo l'aggiornamento l'incertezza **diminuisce**, perché l'osservazione ha port
 
 > [!NOTE]
 > **Kalman e la VFE.** Nel caso gaussiano lineare il filtro di Kalman calcola il posterior **esatto**: la credenza q coincide con il posterior vero, quindi l'errore di approssimazione è zero e la VFE è uguale alla sorpresa. Il termine $o - H \mu^-$ è l'**errore di predizione**, cioè la differenza tra ciò che l'agente si aspettava di osservare e ciò che ha osservato davvero: è proprio la quantità che la minimizzazione della VFE cerca di ridurre.
+
+---
+
+# 2.4 Formule chiave
+
+Nella [sezione 1.5](./Capitolo%201.md#15-expected-free-energy-efe) abbiamo visto che l'EFE di un'azione è composta da due termini:
+
+$$G(a) = -\text{valore epistemico} - \text{valore pragmatico}$$
+
+Per implementare il metodo bisogna quindi decidere **come calcolare concretamente ciascuno dei due termini** nel caso del termostato. Questa sezione li costruisce uno alla volta e poi li mette insieme:
+
+- **2.4.1**: Il valore pragmatico, cioè il termine che caratterizza il metodo omeostatico;
+- **2.4.2**: Il valore epistemico, calcolato a partire dall'incertezza della credenza;
+- **2.4.3**: L 'EFE completa, ottenuta sommando i due termini.
+
+---
+
+## 2.4.1 Il valore pragmatico
+
+Il valore pragmatico è già stato ricavato nella [sezione 2.1.1](#211-perché-un-costo-quadratico): scegliendo per le preferenze una gaussiana centrata sul target, si riduce al **costo quadratico**
+
+$$C_{\text{prag}}(a) = \big(\hat{T}(a) - T^*\big)^2$$
+
+Che è il valore pragmatico cambiato di segno: più la temperatura prevista è lontana dal target, più il costo è alto.
+
+> [!NOTE]
+> **Perché è un'approssimazione.** La formula esatta del valore pragmatico fa la media del logaritmo su **tutte** le temperature possibili dopo l'azione, non solo su quella più probabile. Per una gaussiana questa media vale $(\hat{T} - T^*)^2 + \sigma^2_{\text{pred}}$, cioè aggiunge anche la varianza prevista. Usare solo la temperatura più probabile $\hat{T}$ è una semplificazione molto comune: ignora quanto la previsione è incerta nella parte pragmatica, ma l'incertezza viene comunque considerata nella parte epistemica.
+
+---
+
+## 2.4.2 Il valore epistemico
+
+Il valore epistemico misura **quanto un'azione aiuta l'agente a ridurre la propria incertezza**. Nella sezione 1.5 è stato definito come *information gain*, cioè quanto l'agente si aspetta di cambiare idea dopo aver osservato. Calcolarlo esattamente richiede però di considerare tutte le osservazioni possibili e, per ciascuna, la credenza che ne deriverebbe.
+
+Il metodo usa una versione **semplificata**: invece di chiedersi *"quanto cambierò idea?"*, si chiede *"quanto sarò incerto dopo l'azione?"*. L'idea è che un'azione utile per informarsi è quella che lascia l'agente con una credenza più precisa.
+
+Per misurare l'incertezza di una credenza gaussiana si usa la sua **entropia** (sezione 1.4.1), che dipende solo dalla varianza:
+
+$$H = \tfrac{1}{2}\ln\big(2 \pi e \sigma^2\big)$$
+
+Più la varianza è grande, più la gaussiana è "larga" e più l'entropia è alta. Il valore epistemico si definisce come l'**entropia cambiata di segno**, perché meno incertezza significa più valore. Trascurando le costanti $2\pi e$, che sono uguali per tutte le azioni, si ottiene:
+
+$$V_{\text{epist}}(a) = -\tfrac{1}{2}\ln \sigma^2_{\text{pred}}(a)$$
+
+dove $\sigma^2_{\text{pred}}(a)$ è la varianza della temperatura prevista dopo l'azione, calcolata con la fase di predizione del filtro di Kalman (sezione 2.3.1).
+
+**Un esempio.** Se l'agente legge il sensore più spesso, la credenza viene corretta più frequentemente e la varianza prevista resta piccola, quindi il valore epistemico è alto. Se legge il sensore raramente, la varianza cresce tra una lettura e l'altra, quindi il valore epistemico è basso. Quando l'agente è molto incerto, le azioni che riducono la varianza diventano quindi più convenienti.
+
+---
+
+## 2.4.3 L'EFE completa
+
+Ora basta sostituire i due termini nella formula dell'EFE. Facendo attenzione ai segni:
+
+- il valore epistemico ha il **meno** davanti, quindi diventa $-V_{\text{epist}}(a) = +\tfrac{1}{2}\ln \sigma^2_{\text{pred}}(a)$;
+- il valore pragmatico ha il **meno** davanti, e siccome il costo quadratico è già il valore pragmatico cambiato di segno, compare con il **più**.
+
+Si ottiene:
+
+$$G(a) = \underbrace{\tfrac{1}{2}\ln \sigma^2_{\text{pred}}(a)}_{\text{incertezza prevista}} + \underbrace{\big(\hat{T}(a) - T^*\big)^2}_{\text{distanza dal target}}$$
+
+L'EFE è quindi la somma di due "costi", e l'agente sceglie l'azione con G più bassa, cioè quella che:
+
+- porta la temperatura **vicino al target** (secondo termine piccolo);
+- lascia l'agente **il meno incerto possibile** (primo termine piccolo).
+
+Quando l'agente è sicuro della temperatura, il primo termine è simile per tutte le azioni e la scelta dipende soprattutto dalla distanza dal target. Quando è incerto, le azioni che riducono la varianza guadagnano importanza. È lo stesso bilanciamento tra esplorazione e sfruttamento visto nella [sezione 1.5.3](./Capitolo%201.md#153-esplorazione-e-sfruttamento), qui in una forma molto semplice.
