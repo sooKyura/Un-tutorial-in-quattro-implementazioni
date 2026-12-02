@@ -1,1 +1,2 @@
 # EFE con valore pragmatico omeostatico
+In questo capitolo vedremo questo primo metodo che è anche il più semplice da implementare. Rispetto al ciclo descritto nel Capitolo 1 modifica un solo punto: il modo in cui si calcola il valore pragmatico dell'EFE (passo 3). Le preferenze dell'agente sono fisse e definite a priori: l'agente sa fin dall'inizio quale valore vuole osservare e misura quanto ogni azione lo avvicina a quel valore. Non c'è nessuna fase di apprendimento e nessun parametro da addestrare.
