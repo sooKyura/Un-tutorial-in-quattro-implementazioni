@@ -200,9 +200,10 @@ $$G(a) = -\text{valore epistemico} - \text{valore pragmatico}$$
 
 Per implementare il metodo bisogna quindi decidere **come calcolare concretamente ciascuno dei due termini** nel caso del termostato. Questa sezione li costruisce uno alla volta e poi li mette insieme:
 
-- **2.4.1**: Il valore pragmatico, cioè il termine che caratterizza il metodo omeostatico;
-- **2.4.2**: Il valore epistemico, calcolato a partire dall'incertezza della credenza;
-- **2.4.3**: L 'EFE completa, ottenuta sommando i due termini.
+- [sezione 2.4.1](#241-Il-valore-pragmatico), cioè il termine che caratterizza il metodo omeostatico;
+- [sezione 2.4.2](#242-Il-valore-epistemico), calcolato a partire dall'incertezza della credenza;
+- [sezione 2.4.3](#243-l-EFE-completo), ottenuta sommando i due termini.
+- 
 
 ---
 
@@ -293,7 +294,7 @@ Ora conviene **spegnere**: continuare a scaldare porterebbe la temperatura oltre
 
 Il termine pragmatico da solo guarda solo **dove** l'agente prevede di trovarsi. Il termine epistemico aggiunge un'altra domanda: **quanto è sicuro** di quella previsione?
 
-Per capire il suo effetto facciamo il contrario di quanto fatto nella sezione 2.5.1: lasciamo uguale per tutte le azioni il termine pragmatico e facciamo cambiare solo quello epistemico. Supponiamo che l'agente debba scegliere ogni quanto leggere il sensore. Leggere il sensore non cambia la temperatura della stanza, quindi entrambe le opzioni portano alla stessa temperatura prevista e allo stesso costo pragmatico. L'unica differenza è quanto l'agente sarà incerto dopo l'azione, cioè la varianza prevista:
+Per capire il suo effetto facciamo il contrario di quanto fatto nella [sezione 2.5.1](#251-il-termine-pragmatico-regolare-la-temperatura): lasciamo uguale per tutte le azioni il termine pragmatico e facciamo cambiare solo quello epistemico. Supponiamo che l'agente debba scegliere ogni quanto leggere il sensore. Leggere il sensore non cambia la temperatura della stanza, quindi entrambe le opzioni portano alla stessa temperatura prevista e allo stesso costo pragmatico. L'unica differenza è quanto l'agente sarà incerto dopo l'azione, cioè la varianza prevista:
 
 | Azione | Varianza prevista $\sigma^2_{\text{pred}}$ | Termine epistemico $\tfrac{1}{2}\ln \sigma^2_{\text{pred}}$ |
 |---|---|---|
