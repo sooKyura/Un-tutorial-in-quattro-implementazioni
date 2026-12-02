@@ -92,7 +92,20 @@ Quando invece l'obiettivo è più complesso, ad esempio se essere troppo caldi �
 
 # 2.2 Dove si colloca nel ciclo
 
-Come visto nella [sezione 1.7](./Capitolo%201.md#17-dove-intervengono-i-quattro-metodi), ogni metodo modifica un solo passo del ciclo dell'Active Inference. La [Tabella 2.2](#tabella-22) mostra come si realizza ciascun passo in questo metodo. L'unico che lo caratterizza è la **parte pragmatica dell'EFE**; gli altri sono le scelte più semplici compatibili con l'esempio usato in questo capitolo.
+Come visto nella [sezione 1.7](./Capitolo%201.md#17-dove-intervengono-i-quattro-metodi), ogni metodo modifica un solo passo del ciclo dell'Active Inference e lascia invariati gli altri. Prima di entrare nei dettagli, vediamo come si realizza ciascun passo in questo metodo, seguendo lo schema della [Figura 1.1](./Capitolo%201.md#figura-11).
+
+**1. Osservazione.** L'agente riceve una misura della grandezza che deve controllare, ad esempio la temperatura letta da un sensore. Come sempre, la misura è affetta da rumore: l'agente non vede il valore reale, ma solo una sua stima imprecisa.
+
+**2. Inferenza.** Per aggiornare la credenza a partire dall'osservazione si usa il **filtro di Kalman**. Non è una scelta specifica del metodo omeostatico, ma la conseguenza del tipo di problema: la temperatura è una grandezza **continua**, quindi la credenza non è una probabilità per ciascuno stato (come nell'esempio normale/anomalo del Capitolo 1) ma una **distribuzione gaussiana**, descritta da una media e da una varianza. In questo caso il filtro di Kalman è il modo più semplice ed efficiente di applicare il teorema di Bayes della [sezione 1.3](./Capitolo%201.md#13-inferenza-dalla-likelihood-alla-credenza). Lo vedremo nella sezione 2.3.1.
+
+**3. EFE.** Per ogni azione candidata l'agente calcola i due termini dell'EFE:
+
+- il **valore epistemico**, che misura quanto l'azione riduce l'incertezza prevista. Qui si usa una versione semplificata dell'information gain, basata sulla varianza della credenza prevista (sezione 2.4);
+- il **valore pragmatico**, calcolato con il **costo quadratico della distanza dal target** visto nella sezione 2.1.1. È **l'unico elemento che caratterizza questo metodo**: è qui che il metodo omeostatico si distingue da quello estrinseco del Capitolo 4.
+
+**4. Azione.** L'agente sceglie l'azione con EFE minima, come descritto nella [sezione 1.6](./Capitolo%201.md#16-dallefe-allazione), e la esegue: accende o spegne il riscaldamento, oppure decide ogni quanto leggere il sensore.
+
+La [Tabella 2.3](#tabella-22) riassume queste scelte.
 
 <a id="tabella-22"></a>
 
@@ -105,4 +118,10 @@ Come visto nella [sezione 1.7](./Capitolo%201.md#17-dove-intervengono-i-quattro-
 | **4. Azione** | l'azione con EFE minima |
 
 *Tabella 2.2 – Il ciclo dell'Active Inference nel metodo omeostatico*
+
+Questa struttura rende il confronto con gli altri metodi molto diretto. Il metodo estrinseco del Capitolo 4 userà lo **stesso** filtro di Kalman, lo **stesso** valore epistemico e la **stessa** selezione dell'azione, e cambierà **solo** il calcolo del valore pragmatico. Qualunque differenza nel comportamento dei due agenti dipenderà quindi solo da quella scelta.
+
+---
+
+# 2.3 Esempio di riferimento: un termostato intelligente
 
