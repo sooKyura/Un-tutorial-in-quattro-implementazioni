@@ -72,13 +72,14 @@ Il quadrato non serve solo a togliere il segno. Ha tre proprietà utili:
 > [!NOTE]
 > **Il legame con P(o | C).** Nella [sezione 1.5](./Capitolo%201.md#15-expected-free-energy-efe) il valore pragmatico è definito come $\mathbb{E}\big[\ln P(o \mid C)\big]$. Il costo quadratico non è una scelta esterna all'Active Inference: è ciò che si ottiene scegliendo per le preferenze una **gaussiana centrata sul target**, con tolleranza $\sigma_C$:
 >
-> $$P(o \mid C) = \mathcal{N}(o,\ T^*, \sigma_C^2)$$
+> $$P(o \mid C) = \mathcal{N}(o ;\ T^*, \sigma_C^2)$$
 >
 > Il logaritmo di una gaussiana è un termine quadratico più una costante:
 >
 > $$\ln P(o \mid C) = -\frac{(o - T^*)^2}{2\sigma_C^2} + \text{costante}$$
 >
-> Valutandolo nella temperatura prevista $\hat{T}(a)$, la costante e il fattore $\frac{1}{2\sigma_C^2}$ sono uguali per tutte le azioni e non cambiano quale sia la migliore, quindi si possono trascurare. Quello che resta è proprio $-\big(\hat{T}(a) - T^*\big)^2$, cioè il costo quadratico cambiato di segno. Massimizzare il valore pragmatico equivale quindi a minimizzare il costo quadratico
+> Valutandolo nella temperatura prevista $\hat{T}(a)$, la costante e il fattore $\frac{1}{2\sigma_C^2}$ sono uguali per tutte le azioni e non cambiano quale sia la migliore, quindi si possono trascurare. Quello che resta è proprio $-\big(\hat{T}(a) - T^*\big)^2$, cioè il costo quadratico cambiato di segno. Massimizzare il valore pragmatico equivale quindi a minimizzare il costo quadratico.
+
 ---
 
 ## 2.1.2 Cosa distingue questo approccio
