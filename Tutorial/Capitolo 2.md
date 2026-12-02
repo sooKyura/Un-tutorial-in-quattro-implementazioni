@@ -202,7 +202,7 @@ Per implementare il metodo bisogna quindi decidere **come calcolare concretament
 
 - [sezione 2.4.1](#241-Il-valore-pragmatico), cioè il termine che caratterizza il metodo omeostatico;
 - [sezione 2.4.2](#242-Il-valore-epistemico), calcolato a partire dall'incertezza della credenza;
-- [sezione 2.4.3](#243-l-EFE-completa), ottenuta sommando i due termini.
+- [sezione 2.4.3](#243-lefe-completa), ottenuta sommando i due termini.
 
 ---
 
