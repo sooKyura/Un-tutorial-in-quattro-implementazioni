@@ -18,4 +18,4 @@ Questo tutorial presenta quattro implementazioni di un agente di Active Inferenc
 Il tutorial è organizzato così: 
 
 [Capitolo 1](./Capitolo%201.md) Introduzione del ciclo osservazione → inferenza → EFE → azione e i concetti di base: modello generativo, credenza, Variational Free Energy ed Expected Free Energy.
-
+[Capitolo 2](./Capitolo%202.md) EFE con valore pragmatico omeostatico: il metodo più semplice, in cui le preferenze dell'agente sono fisse e definite a priori. Il valore pragmatico si calcola come costo quadratico della distanza da un target noto, senza nessuna fase di apprendimento. Il metodo è illustrato con l'esempio di un termostato intelligente, con inferenza tramite filtro di Kalman, formule, esempio numerico, codice e limiti.
