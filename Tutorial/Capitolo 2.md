@@ -72,7 +72,7 @@ Il quadrato non serve solo a togliere il segno. Ha tre proprietà utili:
 > [!NOTE]
 > **Il legame con P(o | C).** Nella [sezione 1.5](./Capitolo%201.md#15-expected-free-energy-efe) il valore pragmatico è definito come $\mathbb{E}\big[\ln P(o \mid C)\big]$. Il costo quadratico non è una scelta esterna all'Active Inference: è ciò che si ottiene scegliendo per le preferenze una **gaussiana centrata sul target**, con tolleranza $\sigma_C$:
 >
-> $$P(o \mid C) = \mathcal{N}(o;\; T^*,\; \sigma_C^2)$$
+> > $$P(o \mid C) = \mathcal{N}(o, T^*, \sigma_C^2)$$
 >
 > Il logaritmo di una gaussiana è un termine quadratico più una costante:
 >
