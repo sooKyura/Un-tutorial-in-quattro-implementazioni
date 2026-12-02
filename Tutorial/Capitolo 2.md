@@ -360,3 +360,13 @@ La funzione segue esattamente i passi 3 e 4 del ciclo:
 
 La funzione restituisce anche le probabilità `probs`, utili da registrare per analizzare quanto l'agente era convinto di ciascuna scelta.
 
+---
+
+# 2.7 Difficoltà di implementazione
+
+Il metodo è il più semplice dei quattro, ma qualche scelta richiede attenzione.
+
+- Nessun training. L'agente funziona bene dal primo istante: non c'è una fase iniziale in cui si comporta male mentre impara. È il vantaggio principale del metodo;
+- Il modello del mondo va scritto a mano. Le matrici $A$ e $B$ della dinamica e i rumori $\Sigma_w$ e $\sigma_v^2$ vanno scelti da chi progetta l'agente. Se sono sbagliati, la credenza sarà imprecisa e lo saranno anche le previsioni usate nell'EFE.
+- Il bilanciamento tra i due termini. Il valore epistemico è un logaritmo di una varianza, il costo pragmatico è in gradi al quadrato: sono grandezze con scale diverse. Se uno dei due domina sempre, l'agente diventa solo "curioso" o solo "regolatore". Nel codice il peso è implicitamente 1 per entrambi, ma in pratica può servire un coefficiente che li bilanci, equivalente a scegliere la tolleranza $\sigma_C$ delle preferenze.
+- Stabilità numerica. Il logaritmo della varianza richiede un piccolo valore aggiunto (1e-6) per evitare problemi quando la varianza tende a zero.
