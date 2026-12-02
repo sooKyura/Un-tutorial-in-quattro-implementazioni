@@ -302,9 +302,9 @@ Per vederlo, isoliamo questa volta il termine epistemico. Supponiamo che l'agent
 
 *Tabella 2.7 – Contributo del termine epistemico all'EFE*
 
-Leggere il sensore spesso mantiene la credenza più precisa e quindi abbassa la G dell'azione. A parità di temperatura prevista, l'agente preferisce **informarsi**, anche se questa azione non cambia la temperatura della stanza.
+Leggere il sensore spesso mantiene la credenza più precisa, quindi abbassa la G dell'azione: a parità di temperatura prevista, l'agente preferisce **informarsi** quando questo riduce la sua incertezza, anche se l'azione non cambia la temperatura della stanza.
 
 In pratica i due termini lavorano insieme: il termine pragmatico decide **se scaldare o no**, quello epistemico decide **quanto spesso controllare** se la decisione era giusta.
 
-Leggere il sensore spesso mantiene la credenza più precisa, quindi abbassa la G dell'azione: a parità di temperatura prevista, l'agente preferisce **informarsi** quando questo riduce la sua incertezza, anche se l'azione non cambia la temperatura della stanza.
+
 
