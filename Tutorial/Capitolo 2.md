@@ -154,3 +154,38 @@ Per ciascuna delle due azioni l'agente prevede la temperatura futura $\hat{T}(a)
 *Tabella 2.3 – Target del termostato nelle diverse stagioni*
 
 A differenza dell'esempio del Capitolo 1, qui lo stato è **continuo**: la temperatura può assumere qualsiasi valore, non solo "normale" o "anomalo". Le idee restano le stesse, cambia solo la forma della credenza: invece di una probabilità per ciascuno stato, l'agente mantiene una **distribuzione gaussiana**, descritta da una **media** (la temperatura più probabile) e da una **varianza** (quanto l'agente è incerto).
+
+---
+
+## 2.3.1 Inferenza con il filtro di Kalman
+
+Quando stati e osservazioni sono gaussiani e le dinamiche sono lineari, il teorema di Bayes della [sezione 1.3](./Capitolo%201.md#13-inferenza-dalla-likelihood-alla-credenza) ha una soluzione esatta in forma chiusa: il **filtro di Kalman**. Il filtro alterna due fasi, che corrispondono esattamente ai due ingredienti di Bayes: il prior predittivo e la correzione con l'osservazione.
+
+**Fase 1: predizione → prior predittivo.** Prima di guardare la nuova osservazione, l'agente fa avanzare la credenza con il modello di transizione, tenendo conto dell'azione compiuta (riscaldamento acceso o spento):
+
+$$\mu^- = A \mu + B u \qquad\qquad \Sigma^- = A \Sigma A^\top + \Sigma_w$$
+
+dove:
+
+- $\mu$ e $\Sigma$ sono la media e la varianza della credenza all'istante precedente;
+- $u$ è l'azione compiuta;
+- $A$ e $B$ descrivono la dinamica termica, cioè come la temperatura evolve da sola e come cambia per effetto del riscaldamento;
+- $\Sigma_w$ è il rumore del processo, cioè quanto il mondo può cambiare in modo imprevisto;
+- l'apice $^-$ indica che si tratta della previsione, fatta *prima* di guardare l'osservazione.
+
+Dopo la predizione l'incertezza **aumenta**, perché il mondo può essere cambiato in modo imprevisto.
+
+**Fase 2: aggiornamento → correzione con l'osservazione.** Quando arriva la lettura $o$ del sensore, la credenza viene corretta:
+
+$$K = \frac{\Sigma^- H^\top}{H \Sigma^- H^\top + \sigma_v^2} \qquad \mu = \mu^- + K (o - H \mu^-) \qquad \Sigma = (I - K H) \Sigma^-$$
+
+dove:
+
+- $H$ estrae la temperatura dallo stato, perché il sensore misura solo $T$ e non $\dot{T}$;
+- $\sigma_v^2$ è il rumore del sensore;
+- $K$ è il **guadagno di Kalman**, che decide quanto fidarsi dell'osservazione rispetto alla predizione. Se il sensore è molto rumoroso, $K$ è piccolo e la credenza cambia poco; se il sensore è preciso, $K$ è grande e la credenza si sposta molto verso l'osservazione.
+
+Dopo l'aggiornamento l'incertezza **diminuisce**, perché l'osservazione ha portato nuova informazione.
+
+> [!NOTE]
+> **Kalman e la VFE.** Nel caso gaussiano lineare il filtro di Kalman calcola il posterior **esatto**: la credenza q coincide con il posterior vero, quindi l'errore di approssimazione della [sezione 1.4](./Capitolo%201.md#14-variational-free-energy-vfe) è zero e la VFE è uguale alla sorpresa. Il termine $o - H \mu^-$ è l'**errore di predizione**, cioè la differenza tra ciò che l'agente si aspettava di osservare e ciò che ha osservato davvero: è proprio la quantità che la minimizzazione della VFE cerca di ridurre.
