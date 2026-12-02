@@ -306,5 +306,57 @@ Leggere il sensore spesso mantiene la credenza più precisa, quindi abbassa la G
 
 In pratica i due termini lavorano insieme: il termine pragmatico decide **se scaldare o no**, quello epistemico decide **quanto spesso controllare** se la decisione era giusta.
 
+---
 
+# 2.6 Codice essenziale
+
+La funzione centrale del metodo calcola l'EFE di un'azione a partire dalla credenza prevista dopo quell'azione. Ogni riga corrisponde a un termine della formula della [sezione 2.4.3](#243-lefe-completa):
+
+```python
+import numpy as np
+
+def compute_efe_homeostatic(action, target_temp, predicted_mean, predicted_cov):
+    # Valore epistemico: meno incertezza prevista = valore più alto
+    epistemic_value = -0.5 * np.log(predicted_cov[0, 0] + 1e-6)
+
+    # Costo pragmatico: distanza quadratica (simmetrica) dal target
+    predicted_temp = predicted_mean[0]
+    pragmatic_cost = (predicted_temp - target_temp) ** 2
+
+    # EFE da minimizzare
+    efe = -epistemic_value + pragmatic_cost
+    return efe
+```
+
+- `predicted_mean` e `predicted_cov` sono la media e la covarianza della credenza dopo la **fase di predizione** del filtro di Kalman (sezione 2.3.1), calcolate per l'azione candidata;
+- `predicted_cov[0, 0]` è la varianza della temperatura, cioè $\sigma^2_{\text{pred}}(a)$, il primo elemento dello stato;
+- `predicted_mean[0]` è la temperatura prevista $\hat{T}(a)$;
+- `epistemic_value` corrisponde a $V_{\text{epist}}(a) = -\tfrac{1}{2}\ln \sigma^2_{\text{pred}}(a)$ della sezione 2.4.2;
+- `pragmatic_cost` corrisponde al costo quadratico $\big(\hat{T}(a) - T^*\big)^2$ della sezione 2.4.1;
+- il `+ 1e-6` evita di calcolare il logaritmo di zero se la varianza diventa molto piccola.
+
+La selezione dell'azione ripete questo calcolo per ogni azione candidata e sceglie quella con EFE minima. In forma semplificata:
+
+```python
+def select_action(belief_mean, belief_cov, target_temp, actions, gamma=1.0):
+    efe_values = []
+    for action in actions:
+        # 1. Predizione di Kalman: dove sarà la temperatura se eseguo l'azione?
+        pred_mean, pred_cov = kalman_predict(belief_mean, belief_cov, action)
+        # 2. EFE dell'azione
+        efe_values.append(compute_efe_homeostatic(action, target_temp, pred_mean, pred_cov))
+
+    efe_values = np.array(efe_values)
+    # 3. Softmax (sezione 1.6.1) e scelta deterministica (sezione 1.6.3)
+    probs = np.exp(-gamma * efe_values) / np.sum(np.exp(-gamma * efe_values))
+    return actions[np.argmax(probs)], probs
+```
+
+La funzione segue esattamente i passi 3 e 4 del ciclo:
+
+1. per ogni azione, la funzione `kalman_predict` applica la fase di predizione del filtro di Kalman e restituisce la credenza prevista;
+2. su quella credenza si calcola l'EFE con `compute_efe_homeostatic`;
+3. i valori di EFE vengono trasformati in probabilità con la softmax e si sceglie l'azione più probabile, cioè quella con EFE minima.
+
+La funzione restituisce anche le probabilità `probs`, utili da registrare per analizzare quanto l'agente era convinto di ciascuna scelta.
 
