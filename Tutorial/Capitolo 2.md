@@ -418,4 +418,4 @@ La [Tabella 2.8](#tabella-28) riassume le caratteristiche principali del metodo 
 
 *Tabella 2.8 – Riepilogo del metodo omeostatico*
 
-Il metodo omeostatico è la base su cui si costruiscono gli altri: il [Capitolo 3](./Capitolo%203.md) mantiene preferenze fisse ma rende esplicita l'inferenza su stati discreti, mentre il [Capitolo 4](./Capitolo%204.md) sostituisce il costo quadratico con un valore appreso dall'esperienza, superando proprio il limite della simmetria.
+Il metodo omeostatico è il punto di partenza della prima coppia di metodi, quelli che modificano il **valore pragmatico**: il [Capitolo 4](./Capitolo%204.md) userà lo stesso termostato e lo stesso filtro di Kalman, ma sostituirà il costo quadratico con un valore appreso dall'esperienza, superando proprio il limite della simmetria. Prima, però, il [Capitolo 3](./Capitolo%203.md) affronta l'altro passo del ciclo che i metodi possono modificare, l'**inferenza**: le preferenze restano fisse, come in questo capitolo, ma l'attenzione si sposta su come l'agente aggiorna le proprie credenze quando gli stati sono discreti.
